@@ -1,0 +1,1097 @@
+<!doctype html>
+<html lang="en" data-roast="dark" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cafffe UI — Sensory Web Framework</title>
+    <meta
+      name="description"
+      content="Zero-dependency sensory UI framework built on Visual Brownian Noise, OKLCH roast profiles, RK4 spring physics, procedural acoustics, and a 3D tactile material conservatory."
+    />
+    <meta property="og:title" content="Cafffe UI — Sensory Web Framework" />
+    <meta
+      property="og:description"
+      content="Zero-dependency sensory UI framework built on Visual Brownian Noise, OKLCH roast profiles, RK4 spring physics, procedural acoustics, and a 3D tactile material conservatory."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/src/cafffe.css" />
+    <link rel="stylesheet" href="/src/showcase/cafffe-showcase.css" />
+  </head>
+  <body>
+    <div class="showcase-shell">
+      <!-- TOP BAR: Strict 1-Row, 3-Zone Contract -->
+      <header class="showcase-header">
+        <div class="showcase-container showcase-header-inner">
+          <a href="#hero" class="showcase-brand">Cafffe UI</a>
+
+          <nav class="showcase-nav" aria-label="Primary sections">
+            <a href="#materials">Materials</a>
+            <a href="#studio-3d">3D Studio</a>
+            <a href="#controls">Controls</a>
+            <a href="#sandbox">Sandbox</a>
+            <a href="#intelligence">Intelligence</a>
+          </nav>
+
+          <a href="#adopt" class="cafffe-btn cafffe-btn--primary cafffe-btn--sm">Get Started</a>
+        </div>
+      </header>
+
+      <main>
+        <!-- ================================================================
+             HERO: Editorial Introduction & Live Sensory Console
+             ================================================================ -->
+        <section id="hero" class="showcase-section">
+          <div class="showcase-container hero-grid">
+            <div class="hero-copy">
+              <div class="cafffe-meta">
+                <span>Sensory UI Framework</span>
+                <span aria-hidden="true">·</span>
+                <span>Zero Dependencies</span>
+                <span aria-hidden="true">·</span>
+                <span>Visual Brownian Noise (1/f²)</span>
+              </div>
+
+              <h1 class="cafffe-display">
+                Interfaces steeped in warm optics, real physics, and quiet rain.
+              </h1>
+
+              <p class="cafffe-lead">
+                Cafffe UI translates acoustic Brownian noise into software craft: bounded OKLCH
+                luminance free of pure black or stark white, four tactile materials, interruptible
+                RK4 springs, and mathematically synthesized rain acoustics.
+              </p>
+
+              <div class="hero-actions">
+                <a href="#materials" class="cafffe-btn cafffe-btn--primary">
+                  <span data-cafffe-icon="fern-leaf" data-cafffe-icon-size="18"></span>
+                  <span>Explore Materials</span>
+                </a>
+                <button
+                  type="button"
+                  class="cafffe-btn cafffe-btn--ceramic"
+                  data-cafffe-modal-open="folio-manifesto-modal"
+                >
+                  <span data-cafffe-icon="open-book" data-cafffe-icon-size="18"></span>
+                  <span>Read Manifesto</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Live Atmospheric & Roast Control Console -->
+            <div class="cafffe-glass hero-console" aria-label="Live Sensory Controls">
+              <div class="console-row">
+                <div class="console-row-head">
+                  <span class="console-label">Roast Profile (OKLCH Swirl Transition)</span>
+                  <div class="cafffe-segment" role="group" aria-label="Text direction">
+                    <button type="button" class="cafffe-segment-btn" data-dir-btn="ltr" aria-pressed="true">
+                      LTR
+                    </button>
+                    <button type="button" class="cafffe-segment-btn" data-dir-btn="rtl" aria-pressed="false">
+                      RTL
+                    </button>
+                  </div>
+                </div>
+
+                <div class="cafffe-segment" role="group" aria-label="Roast profile">
+                  <button type="button" class="cafffe-segment-btn" data-roast-btn="dark" aria-pressed="true">
+                    <span data-cafffe-icon="moon" data-cafffe-icon-size="15"></span>
+                    <span>Dark</span>
+                  </button>
+                  <button type="button" class="cafffe-segment-btn" data-roast-btn="medium" aria-pressed="false">
+                    <span data-cafffe-icon="espresso-cup" data-cafffe-icon-size="15"></span>
+                    <span>Medium</span>
+                  </button>
+                  <button type="button" class="cafffe-segment-btn" data-roast-btn="light" aria-pressed="false">
+                    <span data-cafffe-icon="sun" data-cafffe-icon-size="15"></span>
+                    <span>Light</span>
+                  </button>
+                  <button type="button" class="cafffe-segment-btn" data-roast-btn="circadian" aria-pressed="false">
+                    <span data-cafffe-icon="compass" data-cafffe-icon-size="15"></span>
+                    <span>Circadian</span>
+                  </button>
+                </div>
+              </div>
+
+              <hr class="console-divider" />
+
+              <!-- Houdini Optical Sliders -->
+              <div class="cafffe-slider" data-variant="mocha" data-snaps="-10,-5,0,5,10">
+                <div class="cafffe-slider-header">
+                  <label class="cafffe-slider-label" for="slider-warmth">Color Warmth</label>
+                  <span class="cafffe-slider-readout">0.0</span>
+                </div>
+                <div class="cafffe-slider-stage">
+                  <div class="cafffe-slider-tube">
+                    <div class="cafffe-slider-liquid"></div>
+                    <div class="cafffe-slider-notches" aria-hidden="true">
+                      <span class="cafffe-slider-notch"></span>
+                      <span class="cafffe-slider-notch"></span>
+                      <span class="cafffe-slider-notch"></span>
+                      <span class="cafffe-slider-notch"></span>
+                      <span class="cafffe-slider-notch"></span>
+                    </div>
+                  </div>
+                  <div class="cafffe-slider-handle" aria-hidden="true"></div>
+                  <div class="cafffe-slider-droplet" aria-hidden="true">0.0</div>
+                  <input
+                    id="slider-warmth"
+                    class="cafffe-slider-native"
+                    type="range"
+                    min="-10"
+                    max="10"
+                    step="0.5"
+                    value="0"
+                  />
+                </div>
+              </div>
+
+              <div class="cafffe-slider" data-snaps="0,0.4,0.75,1.1,1.5">
+                <div class="cafffe-slider-header">
+                  <label class="cafffe-slider-label" for="slider-steam">Thermal Steam Density</label>
+                  <span class="cafffe-slider-readout">0.72</span>
+                </div>
+                <div class="cafffe-slider-stage">
+                  <div class="cafffe-slider-tube">
+                    <div class="cafffe-slider-liquid"></div>
+                    <div class="cafffe-slider-notches" aria-hidden="true">
+                      <span class="cafffe-slider-notch"></span>
+                      <span class="cafffe-slider-notch"></span>
+                      <span class="cafffe-slider-notch"></span>
+                      <span class="cafffe-slider-notch"></span>
+                      <span class="cafffe-slider-notch"></span>
+                    </div>
+                  </div>
+                  <div class="cafffe-slider-handle" aria-hidden="true"></div>
+                  <div class="cafffe-slider-droplet" aria-hidden="true">0.72</div>
+                  <input
+                    id="slider-steam"
+                    class="cafffe-slider-native"
+                    type="range"
+                    min="0"
+                    max="1.5"
+                    step="0.02"
+                    value="0.72"
+                  />
+                </div>
+              </div>
+
+              <hr class="console-divider" />
+
+              <!-- Living Atmosphere Toggles -->
+              <div class="console-inline-controls">
+                <button
+                  id="toggle-rain"
+                  type="button"
+                  class="cafffe-toggle"
+                  role="switch"
+                  aria-checked="true"
+                >
+                  <span class="cafffe-toggle-track">
+                    <span class="cafffe-toggle-goo">
+                      <span class="cafffe-toggle-anchor"></span>
+                      <span class="cafffe-toggle-anchor cafffe-toggle-anchor--end"></span>
+                      <span class="cafffe-toggle-thumb"></span>
+                    </span>
+                    <span class="cafffe-toggle-sheen"></span>
+                  </span>
+                  <span>Glass Raindrops</span>
+                </button>
+
+                <button
+                  id="toggle-foliage"
+                  type="button"
+                  class="cafffe-toggle"
+                  role="switch"
+                  aria-checked="true"
+                >
+                  <span class="cafffe-toggle-track">
+                    <span class="cafffe-toggle-goo">
+                      <span class="cafffe-toggle-anchor"></span>
+                      <span class="cafffe-toggle-anchor cafffe-toggle-anchor--end"></span>
+                      <span class="cafffe-toggle-thumb"></span>
+                    </span>
+                    <span class="cafffe-toggle-sheen"></span>
+                  </span>
+                  <span>Dappled Foliage</span>
+                </button>
+              </div>
+
+              <hr class="console-divider" />
+
+              <!-- Pack 8: Web Audio Brownian Rain & Micro-Foley Controller -->
+              <div class="audio-bar">
+                <button
+                  id="btn-audio-toggle"
+                  type="button"
+                  class="cafffe-btn cafffe-btn--ceramic cafffe-btn--sm"
+                  aria-pressed="false"
+                >
+                  Enable Rain Audio
+                </button>
+
+                <div class="cafffe-slider" data-variant="mocha" data-unit="%">
+                  <div class="cafffe-slider-header">
+                    <label class="cafffe-slider-label" for="slider-ambience">Ambience</label>
+                    <span class="cafffe-slider-readout">42%</span>
+                  </div>
+                  <div class="cafffe-slider-stage">
+                    <div class="cafffe-slider-tube"><div class="cafffe-slider-liquid"></div></div>
+                    <div class="cafffe-slider-handle" aria-hidden="true"></div>
+                    <div class="cafffe-slider-droplet" aria-hidden="true">42%</div>
+                    <input
+                      id="slider-ambience"
+                      class="cafffe-slider-native"
+                      type="range"
+                      min="0"
+                      max="100"
+                      step="1"
+                      value="42"
+                    />
+                  </div>
+                </div>
+
+                <div class="cafffe-slider" data-unit="%">
+                  <div class="cafffe-slider-header">
+                    <label class="cafffe-slider-label" for="slider-foley">UI Foley</label>
+                    <span class="cafffe-slider-readout">55%</span>
+                  </div>
+                  <div class="cafffe-slider-stage">
+                    <div class="cafffe-slider-tube"><div class="cafffe-slider-liquid"></div></div>
+                    <div class="cafffe-slider-handle" aria-hidden="true"></div>
+                    <div class="cafffe-slider-droplet" aria-hidden="true">55%</div>
+                    <input
+                      id="slider-foley"
+                      class="cafffe-slider-native"
+                      type="range"
+                      min="0"
+                      max="100"
+                      step="1"
+                      value="55"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             01. MATERIAL OBSERVATORY (4 Physical Surface Optics)
+             ================================================================ -->
+        <section id="materials" class="showcase-section">
+          <div class="showcase-container">
+            <div class="section-head">
+              <div class="section-head-copy">
+                <div class="cafffe-kicker">01. Physical Surface Optics</div>
+                <h2 class="cafffe-h1">Material Observatory</h2>
+                <p class="cafffe-prose">
+                  Every surface in Cafffe UI physically belongs to one of four tactile materials.
+                  Glide your pointer across the Thermal Steam Glass card to wipe away warm
+                  condensation and watch it organically re-fog over 2.5 seconds.
+                </p>
+              </div>
+            </div>
+
+            <div class="materials-grid">
+              <!-- Material 1: Thermal Steam Glass + Thermal Finger-Wipe -->
+              <article class="cafffe-glass cafffe-condensation material-card">
+                <div class="cafffe-card-content">
+                  <div class="cafffe-meta" style="margin-block-end:0.65rem;">
+                    <span>Material 01</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Interactive Finger-Wipe</span>
+                  </div>
+                  <h3 class="cafffe-h2">Thermal Steam Glass</h3>
+                  <p class="cafffe-prose">
+                    Warm-tinted backdrop blur driven continuously by <code>--cafffe-steam</code>,
+                    framed by a masked specular dew rim and an inline SVG fractal noise grain.
+                    Move your pointer here to clear a warm halo and tilt with RK4 spring optics.
+                  </p>
+                </div>
+                <div class="cafffe-card-content material-spec-list">
+                  <span>.cafffe-glass</span>
+                  <span>.cafffe-condensation</span>
+                  <span>Re-condense: 2.5s</span>
+                </div>
+              </article>
+
+              <!-- Material 2: Cotton Book Paper -->
+              <article class="cafffe-paper material-card">
+                <div>
+                  <div class="cafffe-meta" style="margin-block-end:0.65rem;">
+                    <span>Material 02</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Archival Reading Surface</span>
+                  </div>
+                  <h3 class="cafffe-h2">Cotton Book Paper</h3>
+                  <p class="cafffe-prose cafffe-dropcap">
+                    Calibrated for long-form prose and thoughtful input forms. Fine horizontal
+                    cotton-fiber micro-texture softens glare while generous 1.75 book leading keeps
+                    the eye relaxed during extended evening sessions.
+                  </p>
+                </div>
+                <div class="material-spec-list">
+                  <span>.cafffe-paper</span>
+                  <span>Leading: 1.75</span>
+                  <span>Measure: 66ch</span>
+                </div>
+              </article>
+
+              <!-- Material 3: Warm Matte Ceramic -->
+              <article class="cafffe-ceramic material-card">
+                <div>
+                  <div class="cafffe-meta" style="margin-block-end:0.65rem;">
+                    <span>Material 03</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Handmade Stoneware</span>
+                  </div>
+                  <h3 class="cafffe-h2">Warm Matte Ceramic</h3>
+                  <p class="cafffe-prose">
+                    Sculpted inner top-rim luminance paired with a deep grounded mocha bottom
+                    shadow. Designed for tactile controls, active dock pills, and durable stoneware
+                    toolbars that reward a physical press.
+                  </p>
+                </div>
+                <div class="material-spec-list">
+                  <span>.cafffe-ceramic</span>
+                  <span>Inner Rim + Grounded Cast</span>
+                  <span>Matte Speckle</span>
+                </div>
+              </article>
+
+              <!-- Material 4: Botanical Subsurface Leaf -->
+              <article class="cafffe-ceramic cafffe-leaf-glow material-card">
+                <div>
+                  <div class="cafffe-meta" style="margin-block-end:0.65rem;">
+                    <span>Material 04</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Pointer Subsurface Bleed</span>
+                  </div>
+                  <h3 class="cafffe-h2">Botanical Subsurface Leaf</h3>
+                  <p class="cafffe-prose">
+                    Hover across this specimen to awaken a translucent sunlit-fern light bleed onto
+                    surrounding walnut and espresso surfaces—emulating afternoon sun passing through
+                    living greenhouse chlorophyll without harsh neon saturation.
+                  </p>
+                </div>
+                <div class="material-spec-list">
+                  <span>.cafffe-leaf-glow</span>
+                  <span>OKLCH Hue: 140deg</span>
+                  <span>Subsurface Scatter</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             02. 3D TACTILE MATERIAL CONSERVATORY (Three.js)
+             ================================================================ -->
+        <section id="studio-3d" class="showcase-section">
+          <div class="showcase-container">
+            <div class="section-head">
+              <div class="section-head-copy">
+                <div class="cafffe-kicker">02. Spatial Material Study</div>
+                <h2 class="cafffe-h1">3D Tactile Material Conservatory</h2>
+                <p class="cafffe-prose">
+                  Inspect our four materials in real-time PBR lighting: a wheel-thrown stoneware
+                  espresso cup, borosilicate pour-over glass with unbleached cotton paper filter,
+                  and a potted botanical fern. Syncs live with your active Roast, Warmth, and Steam.
+                </p>
+              </div>
+            </div>
+
+            <div class="studio-3d-frame" data-testid="studio-3d-viewport">
+              <div id="studio-3d-mount" class="studio-3d-canvas-host"></div>
+
+              <div class="studio-3d-caption">
+                Drag to orbit · Scroll to zoom · Press H to toggle controls
+              </div>
+
+              <div id="studio-3d-dock-wrap" class="studio-3d-dock-wrap" data-collapsed="false">
+                <button
+                  id="studio-3d-collapse"
+                  type="button"
+                  class="studio-3d-collapse-btn"
+                  aria-expanded="true"
+                >
+                  Hide Controls
+                </button>
+                <div class="studio-3d-dock-body">
+                  <div class="studio-3d-presets" role="group" aria-label="3D Camera Viewpoints">
+                    <button
+                      type="button"
+                      class="studio-3d-preset-btn"
+                      data-camera-preset="overview"
+                      aria-pressed="true"
+                    >
+                      Still Life
+                    </button>
+                    <button
+                      type="button"
+                      class="studio-3d-preset-btn"
+                      data-camera-preset="ceramic"
+                      aria-pressed="false"
+                    >
+                      Stoneware Cup
+                    </button>
+                    <button
+                      type="button"
+                      class="studio-3d-preset-btn"
+                      data-camera-preset="carafe"
+                      aria-pressed="false"
+                    >
+                      Pour-Over Glass
+                    </button>
+                    <button
+                      type="button"
+                      class="studio-3d-preset-btn"
+                      data-camera-preset="fern"
+                      aria-pressed="false"
+                    >
+                      Botanical Fern
+                    </button>
+                  </div>
+
+                  <div class="studio-3d-explode">
+                    <label for="studio-3d-explode">Exploded Layers</label>
+                    <input
+                      id="studio-3d-explode"
+                      type="range"
+                      min="0"
+                      max="1"
+                      step="0.02"
+                      value="0"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             03. INTERACTIVE CONTROLS LAB (Pack 6)
+             ================================================================ -->
+        <section id="controls" class="showcase-section">
+          <div class="showcase-container">
+            <div class="section-head">
+              <div class="section-head-copy">
+                <div class="cafffe-kicker">03. Tactile Interaction Primitives</div>
+                <h2 class="cafffe-h1">Interactive Controls Lab</h2>
+                <p class="cafffe-prose">
+                  Every control responds with spring-damper mass, liquid surface tension, and
+                  optional matte-ceramic or droplet micro-foley synthesis.
+                </p>
+              </div>
+            </div>
+
+            <div class="controls-lab-grid">
+              <!-- Crema Press Buttons -->
+              <div class="cafffe-paper lab-panel">
+                <div>
+                  <h3 class="cafffe-h3">Crema Press Buttons</h3>
+                  <p class="cafffe-prose">
+                    Click anywhere on a button to bloom a milky-caramel diffusion cloud from the
+                    exact pointer coordinate with ceramic compression physics.
+                  </p>
+                </div>
+                <div class="btn-cluster">
+                  <button type="button" class="cafffe-btn cafffe-btn--primary">
+                    <span data-cafffe-icon="fern-leaf" data-cafffe-icon-size="16"></span>
+                    <span>Botanical Leaf</span>
+                  </button>
+                  <button type="button" class="cafffe-btn cafffe-btn--ceramic">
+                    <span data-cafffe-icon="espresso-cup" data-cafffe-icon-size="16"></span>
+                    <span>Ceramic Mocha</span>
+                  </button>
+                  <button type="button" class="cafffe-btn cafffe-btn--glass">
+                    <span data-cafffe-icon="steam-swirls" data-cafffe-icon-size="16"></span>
+                    <span>Steam Glass</span>
+                  </button>
+                  <button type="button" class="cafffe-btn cafffe-btn--paper">
+                    <span data-cafffe-icon="open-book" data-cafffe-icon-size="16"></span>
+                    <span>Subtle Paper</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Raindrop Gooey Toggles -->
+              <div class="cafffe-paper lab-panel">
+                <div>
+                  <h3 class="cafffe-h3">Raindrop Gooey Toggles</h3>
+                  <p class="cafffe-prose">
+                    Driven by an inline SVG <code>feGaussianBlur</code> + <code>feColorMatrix</code>
+                    surface-tension bridge and Raindrop Tension RK4 spring stretching.
+                  </p>
+                </div>
+                <div class="toggle-stack">
+                  <button type="button" class="cafffe-toggle" role="switch" aria-checked="true">
+                    <span class="cafffe-toggle-track">
+                      <span class="cafffe-toggle-goo">
+                        <span class="cafffe-toggle-anchor"></span>
+                        <span class="cafffe-toggle-anchor cafffe-toggle-anchor--end"></span>
+                        <span class="cafffe-toggle-thumb"></span>
+                      </span>
+                      <span class="cafffe-toggle-sheen"></span>
+                    </span>
+                    <span>Pre-Infusion Bloom Timer</span>
+                  </button>
+
+                  <button type="button" class="cafffe-toggle" role="switch" aria-checked="false">
+                    <span class="cafffe-toggle-track">
+                      <span class="cafffe-toggle-goo">
+                        <span class="cafffe-toggle-anchor"></span>
+                        <span class="cafffe-toggle-anchor cafffe-toggle-anchor--end"></span>
+                        <span class="cafffe-toggle-thumb"></span>
+                      </span>
+                      <span class="cafffe-toggle-sheen"></span>
+                    </span>
+                    <span>Evening Reading Paper Warmth</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Pour-Over Sliders -->
+              <div class="cafffe-paper lab-panel">
+                <div>
+                  <h3 class="cafffe-h3">Pour-Over Sliders</h3>
+                  <p class="cafffe-prose">
+                    Translucent glass tubes filled with smooth viscous liquid, magnetic snap
+                    notches, and a floating droplet value readout while dragging.
+                  </p>
+                </div>
+
+                <div class="cafffe-slider" data-variant="mocha" data-unit="°C" data-snaps="88,90,93,96">
+                  <div class="cafffe-slider-header">
+                    <label class="cafffe-slider-label" for="lab-slider-temp">Extraction Temperature</label>
+                    <span class="cafffe-slider-readout">93°C</span>
+                  </div>
+                  <div class="cafffe-slider-stage">
+                    <div class="cafffe-slider-tube">
+                      <div class="cafffe-slider-liquid"></div>
+                      <div class="cafffe-slider-notches" aria-hidden="true">
+                        <span class="cafffe-slider-notch"></span>
+                        <span class="cafffe-slider-notch"></span>
+                        <span class="cafffe-slider-notch"></span>
+                        <span class="cafffe-slider-notch"></span>
+                      </div>
+                    </div>
+                    <div class="cafffe-slider-handle" aria-hidden="true"></div>
+                    <div class="cafffe-slider-droplet" aria-hidden="true">93°C</div>
+                    <input
+                      id="lab-slider-temp"
+                      class="cafffe-slider-native"
+                      type="range"
+                      min="85"
+                      max="98"
+                      step="0.5"
+                      value="93"
+                    />
+                  </div>
+                </div>
+
+                <div class="cafffe-slider" data-unit="g" data-snaps="15,18,22,26">
+                  <div class="cafffe-slider-header">
+                    <label class="cafffe-slider-label" for="lab-slider-dose">Botanical Grind Dose</label>
+                    <span class="cafffe-slider-readout">18g</span>
+                  </div>
+                  <div class="cafffe-slider-stage">
+                    <div class="cafffe-slider-tube">
+                      <div class="cafffe-slider-liquid"></div>
+                      <div class="cafffe-slider-notches" aria-hidden="true">
+                        <span class="cafffe-slider-notch"></span>
+                        <span class="cafffe-slider-notch"></span>
+                        <span class="cafffe-slider-notch"></span>
+                        <span class="cafffe-slider-notch"></span>
+                      </div>
+                    </div>
+                    <div class="cafffe-slider-handle" aria-hidden="true"></div>
+                    <div class="cafffe-slider-droplet" aria-hidden="true">18g</div>
+                    <input
+                      id="lab-slider-dose"
+                      class="cafffe-slider-native"
+                      type="range"
+                      min="12"
+                      max="30"
+                      step="1"
+                      value="18"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Paper Ink Inputs -->
+              <div class="cafffe-paper lab-panel">
+                <div>
+                  <h3 class="cafffe-h3">Paper Ink Inputs</h3>
+                  <p class="cafffe-prose">
+                    Cotton-paper fields with floating editorial serif labels and a center-expanding
+                    organic ink-bleed underline on focus.
+                  </p>
+                </div>
+
+                <div class="cafffe-input">
+                  <input
+                    id="lab-input-origin"
+                    class="cafffe-input-field"
+                    type="text"
+                    placeholder="Single-Origin Tasting Note"
+                    value="Washed Ethiopian Yirgacheffe"
+                  />
+                  <label class="cafffe-input-label" for="lab-input-origin">
+                    Single-Origin Tasting Note
+                  </label>
+                  <span class="cafffe-input-inkline" aria-hidden="true"></span>
+                </div>
+
+                <div class="cafffe-input">
+                  <input
+                    id="lab-input-journal"
+                    class="cafffe-input-field"
+                    type="text"
+                    placeholder="Greenhouse Margin Note"
+                  />
+                  <label class="cafffe-input-label" for="lab-input-journal">
+                    Greenhouse Margin Note
+                  </label>
+                  <span class="cafffe-input-inkline" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             04. SPATIAL & MOTION SANDBOX (Dock, Modal, Toasts, RK4 Visualizer, Icons)
+             ================================================================ -->
+        <section id="sandbox" class="showcase-section">
+          <div class="showcase-container">
+            <div class="section-head">
+              <div class="section-head-copy">
+                <div class="cafffe-kicker">04. Spatial Choreography & RK4 Physics</div>
+                <h2 class="cafffe-h1">Spatial & Motion Sandbox</h2>
+                <p class="cafffe-prose">
+                  Compare all three interruptible RK4 spring profiles side by side, glide across
+                  the Floating Steam Dock, summon a Folio Book Modal, or stack Coaster Toasts.
+                </p>
+              </div>
+            </div>
+
+            <div class="sandbox-grid">
+              <!-- Live RK4 Spring Physics Visualizer -->
+              <div class="cafffe-ceramic lab-panel">
+                <div class="console-row-head">
+                  <div>
+                    <h3 class="cafffe-h3" style="margin-block-end:0.2rem;">
+                      Live RK4 Spring Physics Visualizer
+                    </h3>
+                    <div id="spring-status-readout" class="cafffe-meta">
+                      Engine asleep (0% idle CPU)
+                    </div>
+                  </div>
+                </div>
+
+                <div class="spring-canvas-wrap">
+                  <canvas
+                    id="spring-visualizer-canvas"
+                    aria-label="Live RK4 spring comparison canvas showing Viscous Fluid, Raindrop Tension, and Heavy Paper trajectories"
+                  ></canvas>
+                </div>
+
+                <div class="btn-cluster">
+                  <button
+                    id="btn-spring-trigger"
+                    type="button"
+                    class="cafffe-btn cafffe-btn--primary cafffe-btn--sm"
+                  >
+                    <span data-cafffe-icon="arrow" data-cafffe-icon-size="16"></span>
+                    <span>Launch Impulse</span>
+                  </button>
+                  <button
+                    id="btn-spring-interrupt"
+                    type="button"
+                    class="cafffe-btn cafffe-btn--glass cafffe-btn--sm"
+                  >
+                    <span data-cafffe-icon="sliders" data-cafffe-icon-size="16"></span>
+                    <span>Interrupt Mid-Flight</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Floating Steam Dock + Folio Modal + Coaster Toasts -->
+              <div class="cafffe-glass lab-panel dock-preview-stage">
+                <div>
+                  <h3 class="cafffe-h3">Floating Steam Dock</h3>
+                  <p class="cafffe-prose" style="font-size:0.9rem;">
+                    Switch tabs to observe spring-driven liquid stretch and the glowing fern-dew
+                    dot.
+                  </p>
+                </div>
+
+                <div
+                  class="cafffe-glass cafffe-dock"
+                  role="tablist"
+                  aria-label="Cafffe Dock Demo"
+                  data-panel-group="sandbox-dock"
+                >
+                  <button
+                    type="button"
+                    class="cafffe-dock-tab"
+                    role="tab"
+                    aria-selected="true"
+                    data-tab="optics"
+                  >
+                    <span class="cafffe-dock-dew" aria-hidden="true"></span>
+                    <span>Optics</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="cafffe-dock-tab"
+                    role="tab"
+                    aria-selected="false"
+                    data-tab="physics"
+                  >
+                    <span class="cafffe-dock-dew" aria-hidden="true"></span>
+                    <span>Physics</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="cafffe-dock-tab"
+                    role="tab"
+                    aria-selected="false"
+                    data-tab="acoustics"
+                  >
+                    <span class="cafffe-dock-dew" aria-hidden="true"></span>
+                    <span>Acoustics</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="cafffe-dock-tab"
+                    role="tab"
+                    aria-selected="false"
+                    data-tab="folios"
+                  >
+                    <span class="cafffe-dock-dew" aria-hidden="true"></span>
+                    <span>Folios</span>
+                  </button>
+                </div>
+
+                <div class="dock-panel-copy" data-dock-panel="sandbox-dock" data-panel-id="optics">
+                  <strong>Perceptual OKLCH Optics</strong> — Hue and lightness move through
+                  <code>color-mix(in oklch, ...)</code> so roast transitions never pass through
+                  muddy gray midtones.
+                </div>
+                <div class="dock-panel-copy" data-dock-panel="sandbox-dock" data-panel-id="physics" hidden>
+                  <strong>Interruptible RK4 Integration</strong> — Every spring reads stiffness,
+                  damping, and mass straight from CSS variables and sleeps at 0% CPU once settled.
+                </div>
+                <div class="dock-panel-copy" data-dock-panel="sandbox-dock" data-panel-id="acoustics" hidden>
+                  <strong>1/f² Brownian Synthesis</strong> — Zero MP3 files: integrated white noise
+                  through a 340Hz low-pass filter paired with randomized raindrop plinks.
+                </div>
+                <div class="dock-panel-copy" data-dock-panel="sandbox-dock" data-panel-id="folios" hidden>
+                  <strong>Weighted Paper Folios</strong> — Modals settle with Heavy Paper inertia
+                  above a deepened warm steam blur instead of harsh black scrims.
+                </div>
+
+                <hr class="console-divider" />
+
+                <div>
+                  <div class="console-label" style="margin-block-end:0.65rem;">
+                    Coaster Toasts & Folio Book Modal
+                  </div>
+                  <div class="btn-cluster">
+                    <button type="button" class="cafffe-btn cafffe-btn--ceramic cafffe-btn--sm" data-toast-demo="sprout">
+                      Fresh Sprout
+                    </button>
+                    <button type="button" class="cafffe-btn cafffe-btn--ceramic cafffe-btn--sm" data-toast-demo="honey">
+                      Warm Honey
+                    </button>
+                    <button type="button" class="cafffe-btn cafffe-btn--ceramic cafffe-btn--sm" data-toast-demo="berry">
+                      Terracotta Berry
+                    </button>
+                    <button type="button" class="cafffe-btn cafffe-btn--ceramic cafffe-btn--sm" data-toast-demo="rain">
+                      Misty Rain
+                    </button>
+                    <button
+                      type="button"
+                      class="cafffe-btn cafffe-btn--primary cafffe-btn--sm"
+                      data-cafffe-modal-open="folio-manifesto-modal"
+                    >
+                      Open Folio Modal
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Handcrafted Organic SVG Vector Icon Gallery (Zero Emojis) -->
+            <div style="margin-block-start:2.75rem;">
+              <div class="cafffe-meta">
+                <span>Pack 5b</span>
+                <span aria-hidden="true">·</span>
+                <span>18 Custom Organic SVG Vector Icons</span>
+                <span aria-hidden="true">·</span>
+                <span>Zero Emojis</span>
+              </div>
+              <div id="cafffe-icon-gallery" class="icon-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             05. INTELLIGENCE STUDIO (Gemini Embedding-2 Matcher & Gemini-4-Carbon Architect)
+             ================================================================ -->
+        <section id="intelligence" class="showcase-section">
+          <div class="showcase-container">
+            <div class="section-head">
+              <div class="section-head-copy">
+                <div class="cafffe-kicker">05. Sensory Semantic Search & Deep Architecture</div>
+                <h2 class="cafffe-h1">Token Matcher & Systems Architect</h2>
+                <p class="cafffe-prose">
+                  Match a mood, material reference photo, or audio ambiance to Cafffe UI components
+                  via server-side <code>gemini-embedding-2</code> cosine similarity, or consult our
+                  high-thinking <code>gemini-4-carbon</code> optics architect.
+                </p>
+              </div>
+            </div>
+
+            <div class="intel-grid">
+              <!-- Smart Semantic & Multimodal Search -->
+              <div class="cafffe-paper lab-panel">
+                <div>
+                  <div class="cafffe-meta" style="margin-block-end:0.35rem;">
+                    <span>gemini-embedding-2</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Cosine Similarity Ranking</span>
+                  </div>
+                  <h3 class="cafffe-h3">Smart Sensory Search & Match</h3>
+                </div>
+
+                <form id="semantic-search-form" class="search-form">
+                  <div class="cafffe-input">
+                    <input
+                      id="semantic-query-input"
+                      class="cafffe-input-field"
+                      type="text"
+                      placeholder="Describe a mood, material, or motion"
+                    />
+                    <label class="cafffe-input-label" for="semantic-query-input">
+                      Describe a mood, material, or motion
+                    </label>
+                    <span class="cafffe-input-inkline" aria-hidden="true"></span>
+                  </div>
+
+                  <div class="search-actions-row">
+                    <label class="file-upload-label" for="semantic-media-input">
+                      <span data-cafffe-icon="layers" data-cafffe-icon-size="15"></span>
+                      <span id="semantic-media-name">Attach image or audio (optional)</span>
+                    </label>
+                    <input
+                      id="semantic-media-input"
+                      class="file-upload-input"
+                      type="file"
+                      accept="image/*,audio/*"
+                    />
+
+                    <button
+                      id="semantic-submit-btn"
+                      type="submit"
+                      class="cafffe-btn cafffe-btn--primary cafffe-btn--sm"
+                    >
+                      <span data-cafffe-icon="search" data-cafffe-icon-size="15"></span>
+                      <span>Match Components</span>
+                    </button>
+                  </div>
+                </form>
+
+                <div id="semantic-results">
+                  <p class="cafffe-prose" style="font-size:0.88rem;">
+                    Try searching for "foggy greenhouse glass with gentle rain" or upload a café
+                    photo to find the closest Cafffe UI materials and tokens.
+                  </p>
+                </div>
+              </div>
+
+              <!-- High-Thinking Design Systems Architect -->
+              <div class="cafffe-ceramic lab-panel">
+                <div>
+                  <div class="cafffe-meta" style="margin-block-end:0.35rem;">
+                    <span>gemini-4-carbon</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Thinking Level: HIGH</span>
+                  </div>
+                  <h3 class="cafffe-h3">Deep-Thinking Optics Architect</h3>
+                </div>
+
+                <div class="btn-cluster">
+                  <button
+                    type="button"
+                    class="cafffe-btn cafffe-btn--paper cafffe-btn--sm"
+                    data-architect-preset="Derive a WCAG AA compliant OKLCH ceramic-and-sage token triad for a late-evening reading app using Cafffe UI's bounded luminance rules."
+                  >
+                    OKLCH Palette Audit
+                  </button>
+                  <button
+                    type="button"
+                    class="cafffe-btn cafffe-btn--paper cafffe-btn--sm"
+                    data-architect-preset="Compare critical damping ratios across Viscous Fluid, Raindrop Tension, and Heavy Paper RK4 springs and recommend values for a drawer gesture."
+                  >
+                    RK4 Damping Math
+                  </button>
+                </div>
+
+                <form id="architect-form" class="architect-form">
+                  <div class="cafffe-input">
+                    <textarea
+                      id="architect-prompt-input"
+                      class="cafffe-input-field"
+                      rows="3"
+                      placeholder="Ask a complex optical, OKLCH, or physics architecture question"
+                    ></textarea>
+                    <label class="cafffe-input-label" for="architect-prompt-input">
+                      Ask a complex optical, OKLCH, or physics question
+                    </label>
+                    <span class="cafffe-input-inkline" aria-hidden="true"></span>
+                  </div>
+
+                  <div>
+                    <button
+                      id="architect-submit-btn"
+                      type="submit"
+                      class="cafffe-btn cafffe-btn--primary cafffe-btn--sm"
+                    >
+                      <span data-cafffe-icon="spark-dew" data-cafffe-icon-size="15"></span>
+                      <span>Consult Architect</span>
+                    </button>
+                  </div>
+                </form>
+
+                <div id="architect-result">
+                  <p class="cafffe-prose" style="font-size:0.88rem;">
+                    Submits your current Roast, Warmth, and Steam telemetry alongside your query to
+                    <code>gemini-4-carbon</code> with high thinking depth enabled.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             06. ZERO-BUILD ADOPTION SNIPPET
+             ================================================================ -->
+        <section id="adopt" class="showcase-section">
+          <div class="showcase-container">
+            <div class="section-head">
+              <div class="section-head-copy">
+                <div class="cafffe-kicker">06. Instant GitHub Pages Adoption</div>
+                <h2 class="cafffe-h1">Two Lines to Adopt Cafffe UI</h2>
+                <p class="cafffe-prose">
+                  The 8 core packs under <code>src/</code> are 100% zero-dependency vanilla CSS and
+                  ES Modules. Drop them directly into any static page with zero bundlers.
+                </p>
+              </div>
+              <button id="btn-copy-snippet" type="button" class="cafffe-btn cafffe-btn--ceramic">
+                <span data-cafffe-icon="check-sprout" data-cafffe-icon-size="16"></span>
+                <span>Copy Snippet</span>
+              </button>
+            </div>
+
+            <div class="cafffe-paper code-frame">
+              <pre><code id="adoption-snippet-code">&lt;html lang="en" data-roast="dark"&gt;
+  &lt;head&gt;
+    &lt;link rel="stylesheet" href="./src/cafffe.css" /&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;article class="cafffe-glass cafffe-condensation"&gt;
+      &lt;h2 class="cafffe-h2"&gt;Rainy Greenhouse Card&lt;/h2&gt;
+      &lt;button class="cafffe-btn cafffe-btn--primary"&gt;Pour Espresso&lt;/button&gt;
+    &lt;/article&gt;
+
+    &lt;script type="module"&gt;
+      import { initCafffe } from './src/cafffe.js';
+      const cafffe = initCafffe({ roast: { initialRoast: 'dark' } });
+      cafffe.toast({ tone: 'sprout', title: 'Steeped & Ready' });
+    &lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- QUIET EDITORIAL FOOTER -->
+      <footer class="showcase-footer">
+        <div class="showcase-container showcase-footer-inner">
+          <span>Cafffe UI v1.0 — Open-Source Sensory Web Framework (MIT License)</span>
+          <span>Pure OKLCH · Houdini @property · RK4 Springs · Web Audio 1/f²</span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- FOLIO BOOK MODAL (PACK 7) -->
+    <div
+      id="folio-manifesto-modal"
+      class="cafffe-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="folio-modal-title"
+      aria-hidden="true"
+      data-open="false"
+    >
+      <div class="cafffe-paper cafffe-modal-folio">
+        <div class="cafffe-modal-header">
+          <div>
+            <div class="cafffe-kicker">Folio Book Modal · Heavy Paper Physics</div>
+            <h2 id="folio-modal-title" class="cafffe-h2" style="margin-block-end:0;">
+              The Visual Brownian Noise Manifesto
+            </h2>
+          </div>
+          <button
+            type="button"
+            class="cafffe-btn cafffe-btn--paper cafffe-btn--sm"
+            data-cafffe-modal-close
+            aria-label="Close folio modal"
+          >
+            <span data-cafffe-icon="close" data-cafffe-icon-size="16"></span>
+          </button>
+        </div>
+
+        <p class="cafffe-prose cafffe-dropcap">
+          In acoustics, white noise strikes every frequency equally, exhausting human perception.
+          Brownian noise attenuates shrill high frequencies at 6 decibels per octave, pooling
+          gentle warmth in deep resonant tones like soft rain against cedar timber.
+        </p>
+
+        <blockquote class="cafffe-quote">
+          “Software should feel like holding a warm stoneware mug behind a rain-streaked greenhouse
+          window—never staring into a fluorescent surgical lamp.”
+        </blockquote>
+
+        <p class="cafffe-prose">
+          Notice how this Folio Book Modal arrived with weighted Heavy Paper inertia while the
+          background deepened into warm condensed steam blur rather than a harsh black void.
+        </p>
+
+        <div class="cafffe-modal-footer">
+          <button type="button" class="cafffe-btn cafffe-btn--paper" data-cafffe-modal-close>
+            Close Folio
+          </button>
+          <button
+            type="button"
+            class="cafffe-btn cafffe-btn--primary"
+            data-cafffe-modal-close
+            data-toast-demo="sprout"
+          >
+            Accept Philosophy
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/showcase/cafffe-showcase.js"></script>
+  </body>
+</html>

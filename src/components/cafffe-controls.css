@@ -1,0 +1,577 @@
+/**
+ * Cafffe UI (v1.0) — PACK 6a: Tactile Control Styles
+ *   1. Crema Press Button   (.cafffe-btn + variants: primary, ceramic, glass, paper)
+ *   2. Raindrop Gooey Toggle (.cafffe-toggle with SVG surface-tension morphing)
+ *   3. Pour-Over Slider     (.cafffe-slider glass tube, animated mocha/fern liquid, snap notches)
+ *   4. Paper Ink Input      (.cafffe-input cotton paper field, center-bleed underline, floating label)
+ *   5. Segmented Switcher   (.cafffe-segment for Roast & Direction controls)
+ */
+
+@layer cafffe.controls {
+  /* ========================================================================
+     1. CREMA PRESS BUTTON (.cafffe-btn)
+     ======================================================================== */
+  .cafffe-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-block-size: 2.75rem;
+    padding-block: 0.625rem;
+    padding-inline: 1.35rem;
+    border-radius: var(--cafffe-radius-md);
+    border: 1px solid var(--cafffe-border);
+    font-family: var(--cafffe-font-sans);
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+    overflow: hidden;
+    user-select: none;
+    touch-action: manipulation;
+    text-decoration: none;
+    transform: translate3d(0, 0, 0) scale(var(--cafffe-btn-scale, 1));
+    transition:
+      background-color var(--cafffe-duration-micro) var(--cafffe-ease-viscous),
+      border-color var(--cafffe-duration-micro) var(--cafffe-ease-viscous),
+      box-shadow var(--cafffe-duration-micro) var(--cafffe-ease-viscous),
+      color var(--cafffe-duration-micro) var(--cafffe-ease-viscous);
+  }
+
+  .cafffe-btn--sm {
+    min-block-size: 2.35rem;
+    padding-block: 0.45rem;
+    padding-inline: 0.95rem;
+    font-size: 0.84rem;
+    border-radius: var(--cafffe-radius-sm);
+  }
+
+  .cafffe-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Variant A: Primary (Botanical Sunlit Leaf) */
+  .cafffe-btn--primary {
+    background: linear-gradient(
+      145deg,
+      color-mix(in oklch, var(--cafffe-leaf) 92%, var(--cafffe-crema-soft)) 0%,
+      var(--cafffe-leaf) 62%,
+      var(--cafffe-leaf-deep) 100%
+    );
+    color: var(--cafffe-leaf-ink);
+    border-color: color-mix(in oklch, var(--cafffe-leaf) 65%, var(--cafffe-ink) 18%);
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklch, var(--cafffe-ink) 24%, transparent),
+      0 10px 24px -10px var(--cafffe-leaf-subsurface),
+      0 3px 8px -3px var(--cafffe-shadow-contact);
+  }
+
+  .cafffe-btn--primary:hover:not(:disabled) {
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklch, var(--cafffe-ink) 32%, transparent),
+      0 14px 32px -10px var(--cafffe-leaf-subsurface),
+      0 4px 12px -3px var(--cafffe-shadow-contact);
+  }
+
+  /* Variant B: Ceramic Mocha */
+  .cafffe-btn--ceramic {
+    background: var(--cafffe-ceramic-surface);
+    color: var(--cafffe-ink);
+    border-color: color-mix(in oklch, var(--cafffe-ceramic-highlight) 65%, transparent);
+    box-shadow:
+      inset 0 2px 2px var(--cafffe-ceramic-highlight),
+      inset 0 -2px 4px color-mix(in oklch, var(--cafffe-ceramic-shadow) 45%, transparent),
+      0 8px 20px -10px var(--cafffe-ceramic-shadow);
+  }
+
+  .cafffe-btn--ceramic:hover:not(:disabled) {
+    background: color-mix(in oklch, var(--cafffe-ceramic-surface) 88%, var(--cafffe-crema) 12%);
+    border-color: var(--cafffe-border-strong);
+  }
+
+  /* Variant C: Frosted Steam Glass */
+  .cafffe-btn--glass {
+    background: var(--cafffe-glass-tint);
+    color: var(--cafffe-ink);
+    border-color: var(--cafffe-glass-rim-soft);
+    backdrop-filter: blur(calc(4px + var(--cafffe-steam) * 10px));
+    -webkit-backdrop-filter: blur(calc(4px + var(--cafffe-steam) * 10px));
+    box-shadow:
+      inset 0 1px 0 var(--cafffe-glass-rim),
+      0 8px 22px -12px var(--cafffe-shadow-ambient);
+  }
+
+  .cafffe-btn--glass:hover:not(:disabled) {
+    background: color-mix(in oklch, var(--cafffe-glass-tint) 82%, var(--cafffe-ink) 8%);
+    border-color: var(--cafffe-glass-rim);
+  }
+
+  /* Variant D: Subtle Paper */
+  .cafffe-btn--paper {
+    background: transparent;
+    color: var(--cafffe-ink);
+    border-color: var(--cafffe-border);
+  }
+
+  .cafffe-btn--paper:hover:not(:disabled) {
+    background: color-mix(in oklch, var(--cafffe-paper-surface) 75%, var(--cafffe-crema) 8%);
+    border-color: var(--cafffe-border-strong);
+  }
+
+  /* Milky-Caramel Crema Diffusion Cloud blooming from click (x, y) */
+  .cafffe-crema-cloud {
+    position: absolute;
+    pointer-events: none;
+    inline-size: 18px;
+    block-size: 18px;
+    margin-inline-start: -9px;
+    margin-block-start: -9px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      color-mix(in oklch, var(--cafffe-crema-soft) 72%, transparent) 0%,
+      color-mix(in oklch, var(--cafffe-crema) 40%, transparent) 44%,
+      transparent 72%
+    );
+    filter: blur(2px);
+    transform: translate3d(0, 0, 0) scale(0.2);
+    opacity: 0.92;
+    animation: cafffe-crema-bloom 780ms var(--cafffe-ease-viscous) forwards;
+    z-index: 2;
+  }
+
+  @keyframes cafffe-crema-bloom {
+    0% {
+      transform: scale(0.25);
+      opacity: 0.9;
+    }
+    45% {
+      transform: scale(7.2);
+      opacity: 0.45;
+    }
+    100% {
+      transform: scale(13.5);
+      opacity: 0;
+    }
+  }
+
+  /* ========================================================================
+     2. RAINDROP GOOEY TOGGLE (.cafffe-toggle)
+     ======================================================================== */
+  .cafffe-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    user-select: none;
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--cafffe-ink);
+    font-family: var(--cafffe-font-sans);
+    font-size: 0.92rem;
+    font-weight: 500;
+    min-block-size: 2.65rem;
+  }
+
+  .cafffe-toggle-track {
+    position: relative;
+    inline-size: 3.45rem;
+    block-size: 1.95rem;
+    border-radius: var(--cafffe-radius-pill);
+    background: color-mix(in oklch, var(--cafffe-ceramic-surface) 88%, var(--cafffe-canvas-deep));
+    border: 1px solid var(--cafffe-border-strong);
+    box-shadow:
+      inset 0 2px 5px var(--cafffe-shadow-contact),
+      inset 0 -1px 0 var(--cafffe-glass-rim-soft);
+    transition:
+      background-color 320ms var(--cafffe-ease-viscous),
+      border-color 320ms var(--cafffe-ease-viscous),
+      box-shadow 320ms var(--cafffe-ease-viscous);
+    flex-shrink: 0;
+  }
+
+  .cafffe-toggle[aria-checked="true"] .cafffe-toggle-track {
+    background: color-mix(in oklch, var(--cafffe-leaf) 42%, var(--cafffe-ceramic-surface));
+    border-color: color-mix(in oklch, var(--cafffe-leaf) 68%, var(--cafffe-border));
+    box-shadow:
+      inset 0 2px 5px color-mix(in oklch, var(--cafffe-leaf-deep) 45%, transparent),
+      0 0 20px -6px var(--cafffe-leaf-subsurface);
+  }
+
+  /* Gooey surface-tension stage filtered via SVG feGaussianBlur + feColorMatrix */
+  .cafffe-toggle-goo {
+    position: absolute;
+    inset: 0;
+    filter: url(#cafffe-goo-filter);
+    pointer-events: none;
+  }
+
+  .cafffe-toggle-anchor {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 0.48rem;
+    inline-size: 0.55rem;
+    block-size: 0.55rem;
+    border-radius: 50%;
+    background: var(--cafffe-crema-soft);
+    transform: translate3d(0, -50%, 0) scale(var(--cafffe-anchor-scale, 0.55));
+    opacity: 0.85;
+  }
+
+  .cafffe-toggle-anchor--end {
+    inset-inline-start: auto;
+    inset-inline-end: 0.48rem;
+    background: var(--cafffe-leaf);
+  }
+
+  .cafffe-toggle-thumb {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 0.24rem;
+    inline-size: 1.42rem;
+    block-size: 1.42rem;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 34% 30%,
+      var(--cafffe-crema-soft) 0%,
+      var(--cafffe-crema) 72%,
+      color-mix(in oklch, var(--cafffe-crema) 72%, var(--cafffe-canvas-deep)) 100%
+    );
+    transform: translate3d(var(--cafffe-thumb-x, 0px), -50%, 0)
+      scaleX(var(--cafffe-thumb-sx, 1))
+      scaleY(var(--cafffe-thumb-sy, 1));
+    will-change: transform;
+  }
+
+  .cafffe-toggle[aria-checked="true"] .cafffe-toggle-thumb {
+    background: radial-gradient(
+      circle at 34% 30%,
+      color-mix(in oklch, var(--cafffe-leaf) 76%, var(--cafffe-crema-soft)) 0%,
+      var(--cafffe-leaf) 78%,
+      var(--cafffe-leaf-deep) 100%
+    );
+  }
+
+  /* Crisp specular highlight floating above the gooey filter so the droplet gleams */
+  .cafffe-toggle-sheen {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 0.54rem;
+    inline-size: 0.42rem;
+    block-size: 0.26rem;
+    border-radius: 50%;
+    background: color-mix(in oklch, var(--cafffe-ink) 55%, transparent);
+    transform: translate3d(var(--cafffe-thumb-x, 0px), -145%, 0) rotate(-18deg);
+    pointer-events: none;
+  }
+
+  /* ========================================================================
+     3. POUR-OVER SLIDER (.cafffe-slider)
+     ======================================================================== */
+  .cafffe-slider {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    inline-size: 100%;
+  }
+
+  .cafffe-slider-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .cafffe-slider-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--cafffe-ink);
+  }
+
+  .cafffe-slider-readout {
+    font-family: var(--cafffe-font-mono);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--cafffe-crema);
+  }
+
+  .cafffe-slider-stage {
+    position: relative;
+    block-size: 2.35rem;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    touch-action: none;
+  }
+
+  .cafffe-slider-tube {
+    position: relative;
+    inline-size: 100%;
+    block-size: 0.72rem;
+    border-radius: var(--cafffe-radius-pill);
+    background: color-mix(in oklch, var(--cafffe-glass-tint) 85%, var(--cafffe-canvas-deep));
+    border: 1px solid var(--cafffe-glass-rim-soft);
+    box-shadow:
+      inset 0 2px 4px var(--cafffe-shadow-contact),
+      inset 0 -1px 0 var(--cafffe-glass-rim);
+    overflow: hidden;
+  }
+
+  .cafffe-slider-liquid {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: calc(var(--cafffe-slider-pct, 50) * 1%);
+    border-radius: inherit;
+    background: linear-gradient(
+      90deg,
+      var(--cafffe-crema) 0%,
+      color-mix(in oklch, var(--cafffe-crema) 55%, var(--cafffe-leaf)) 64%,
+      var(--cafffe-leaf) 100%
+    );
+    box-shadow: inset 0 1px 2px color-mix(in oklch, var(--cafffe-ink) 30%, transparent);
+    transition: background 280ms var(--cafffe-ease-viscous);
+  }
+
+  .cafffe-slider[data-variant="mocha"] .cafffe-slider-liquid {
+    background: linear-gradient(
+      90deg,
+      color-mix(in oklch, var(--cafffe-crema) 65%, var(--cafffe-canvas-deep)) 0%,
+      var(--cafffe-crema) 68%,
+      var(--cafffe-crema-soft) 100%
+    );
+  }
+
+  /* Magnetic snap notch ticks */
+  .cafffe-slider-notches {
+    position: absolute;
+    inset-inline: 0.5rem;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+
+  .cafffe-slider-notch {
+    inline-size: 2px;
+    block-size: 0.35rem;
+    border-radius: 1px;
+    background: color-mix(in oklch, var(--cafffe-ink) 26%, transparent);
+  }
+
+  .cafffe-slider-handle {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: calc(var(--cafffe-slider-pct, 50) * 1%);
+    inline-size: 1.38rem;
+    block-size: 1.38rem;
+    border-radius: 50%;
+    background: var(--cafffe-ceramic-surface);
+    border: 2px solid var(--cafffe-leaf);
+    box-shadow:
+      inset 0 1px 2px var(--cafffe-ceramic-highlight),
+      0 4px 12px -2px var(--cafffe-shadow-contact);
+    transform: translate3d(-50%, -50%, 0);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  [dir="rtl"] .cafffe-slider-handle {
+    transform: translate3d(50%, -50%, 0);
+  }
+
+  /* Floating droplet value readout shown while dragging or focused */
+  .cafffe-slider-droplet {
+    position: absolute;
+    inset-block-end: calc(100% + 0.35rem);
+    inset-inline-start: calc(var(--cafffe-slider-pct, 50) * 1%);
+    transform: translate3d(-50%, 6px, 0) scale(0.86);
+    opacity: 0;
+    pointer-events: none;
+    padding-block: 0.22rem;
+    padding-inline: 0.55rem;
+    border-radius: 0.85rem 0.85rem 0.85rem 0.2rem;
+    background: var(--cafffe-ceramic-surface);
+    border: 1px solid var(--cafffe-border-strong);
+    color: var(--cafffe-ink);
+    font-family: var(--cafffe-font-mono);
+    font-size: 0.74rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    box-shadow: 0 8px 18px -6px var(--cafffe-shadow-contact);
+    transition:
+      opacity 180ms var(--cafffe-ease-viscous),
+      transform 180ms var(--cafffe-ease-viscous);
+  }
+
+  [dir="rtl"] .cafffe-slider-droplet {
+    transform: translate3d(50%, 6px, 0) scale(0.86);
+  }
+
+  .cafffe-slider[data-dragging="true"] .cafffe-slider-droplet,
+  .cafffe-slider:focus-within .cafffe-slider-droplet {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+
+  [dir="rtl"] .cafffe-slider[data-dragging="true"] .cafffe-slider-droplet,
+  [dir="rtl"] .cafffe-slider:focus-within .cafffe-slider-droplet {
+    transform: translate3d(50%, 0, 0) scale(1);
+  }
+
+  .cafffe-slider-native {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+    z-index: 3;
+  }
+
+  /* ========================================================================
+     4. PAPER INK INPUT (.cafffe-input)
+     ======================================================================== */
+  .cafffe-input {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    inline-size: 100%;
+    background-color: var(--cafffe-paper-surface);
+    border: 1px solid var(--cafffe-paper-edge);
+    border-radius: var(--cafffe-radius-md);
+    padding-block-start: 1.35rem;
+    padding-block-end: 0.65rem;
+    padding-inline: 1rem;
+    transition:
+      border-color var(--cafffe-duration-micro) var(--cafffe-ease-viscous),
+      box-shadow var(--cafffe-duration-micro) var(--cafffe-ease-viscous);
+  }
+
+  .cafffe-input-field {
+    inline-size: 100%;
+    background: transparent;
+    border: 0;
+    outline: none;
+    color: var(--cafffe-ink);
+    font-family: var(--cafffe-font-sans);
+    font-size: 0.96rem;
+    line-height: 1.5;
+    padding: 0;
+    resize: vertical;
+  }
+
+  .cafffe-input-field::placeholder {
+    color: transparent;
+  }
+
+  .cafffe-input-label {
+    position: absolute;
+    inset-block-start: 1.05rem;
+    inset-inline-start: 1rem;
+    font-family: var(--cafffe-font-serif);
+    font-size: 0.98rem;
+    color: var(--cafffe-ink-subtle);
+    pointer-events: none;
+    transform-origin: start top;
+    transition:
+      transform 240ms var(--cafffe-ease-viscous),
+      color 240ms var(--cafffe-ease-viscous);
+  }
+
+  .cafffe-input[data-filled="true"] .cafffe-input-label,
+  .cafffe-input:focus-within .cafffe-input-label {
+    transform: translateY(-0.68rem) scale(0.78);
+    color: var(--cafffe-leaf);
+  }
+
+  /* Organic center-expanding ink-bleed underline */
+  .cafffe-input-inkline {
+    position: absolute;
+    inset-block-end: -1px;
+    inset-inline: 0.85rem;
+    block-size: 2px;
+    border-radius: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--cafffe-leaf) 24%,
+      var(--cafffe-crema) 50%,
+      var(--cafffe-leaf) 76%,
+      transparent 100%
+    );
+    transform: scaleX(0);
+    transform-origin: center;
+    opacity: 0;
+    transition:
+      transform 380ms var(--cafffe-ease-viscous),
+      opacity 260ms var(--cafffe-ease-viscous);
+  }
+
+  .cafffe-input:focus-within {
+    border-color: color-mix(in oklch, var(--cafffe-leaf) 48%, var(--cafffe-paper-edge));
+    box-shadow: 0 10px 24px -14px var(--cafffe-leaf-subsurface);
+  }
+
+  .cafffe-input:focus-within .cafffe-input-inkline {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+
+  /* ========================================================================
+     5. SEGMENTED ROAST & DIRECTION SWITCHER (.cafffe-segment)
+     ======================================================================== */
+  .cafffe-segment {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.28rem;
+    border-radius: var(--cafffe-radius-md);
+    background: color-mix(in oklch, var(--cafffe-canvas-deep) 68%, var(--cafffe-ceramic-surface));
+    border: 1px solid var(--cafffe-border);
+  }
+
+  .cafffe-segment-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-block-size: 2.25rem;
+    padding-block: 0.35rem;
+    padding-inline: 0.85rem;
+    border: 0;
+    border-radius: calc(var(--cafffe-radius-md) - 0.28rem);
+    background: transparent;
+    color: var(--cafffe-ink-muted);
+    font-family: var(--cafffe-font-sans);
+    font-size: 0.84rem;
+    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition:
+      background-color 220ms var(--cafffe-ease-viscous),
+      color 220ms var(--cafffe-ease-viscous),
+      box-shadow 220ms var(--cafffe-ease-viscous);
+  }
+
+  .cafffe-segment-btn:hover {
+    color: var(--cafffe-ink);
+  }
+
+  .cafffe-segment-btn[aria-pressed="true"],
+  .cafffe-segment-btn[data-active="true"] {
+    background: var(--cafffe-ceramic-surface);
+    color: var(--cafffe-ink);
+    box-shadow:
+      inset 0 1px 0 var(--cafffe-ceramic-highlight),
+      0 3px 10px -4px var(--cafffe-shadow-contact);
+  }
+}

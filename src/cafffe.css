@@ -1,0 +1,10 @@
+/**
+ * Cafffe UI (v1.0) — Unified Zero-Dependency Stylesheet Entry Point
+ * Import this single file to adopt all 8 packs of Cafffe UI.
+ */
+
+@import "./core/cafffe-tokens.css";
+@import "./core/cafffe-materials.css";
+@import "./core/cafffe-glyphs.css";
+@import "./components/cafffe-controls.css";
+@import "./components/cafffe-layout.css";

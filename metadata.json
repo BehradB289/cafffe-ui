@@ -1,0 +1,6 @@
+{
+  "name": "Cafffe UI — Sensory Web Framework",
+  "description": "Zero-dependency sensory UI framework built on Visual Brownian Noise, OKLCH roast profiles, RK4 spring physics, procedural acoustics, and a 3D tactile material conservatory.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

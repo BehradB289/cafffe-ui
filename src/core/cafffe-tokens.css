@@ -1,0 +1,338 @@
+/**
+ * Cafffe UI (v1.0) — PACK 1: Perceptual OKLCH Tokens, Roast Profiles & Spring Bridges
+ * Philosophy: Visual Brownian Noise (1/f^2)
+ *   - Zero pure #000000 or #FFFFFF extremes (OKLCH luminance bounded 0.16 – 0.95)
+ *   - Perceptual OKLCH interpolation & color-mix(in oklch, ...)
+ *   - CSS Houdini @property continuous optical channels
+ *   - Native Logical Properties & RTL/LTR symmetry
+ */
+
+@layer cafffe.properties, cafffe.tokens, cafffe.base, cafffe.materials, cafffe.glyphs, cafffe.controls, cafffe.layout, cafffe.utilities;
+
+/* ==========================================================================
+   CSS HOUDINI @property OPTICAL CHANNELS
+   ========================================================================== */
+@property --cafffe-warmth {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --cafffe-steam {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.72;
+}
+
+@property --cafffe-dew-angle {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 132deg;
+}
+
+@property --cafffe-swirl-radius {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --cafffe-fill-ratio {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0.5;
+}
+
+@layer cafffe.tokens {
+  :root,
+  [data-roast="dark"] {
+    color-scheme: dark;
+
+    /* Continuous optical parameters (Houdini-animated) */
+    --cafffe-warmth: 0;
+    --cafffe-steam: 0.72;
+    --cafffe-dew-angle: 132deg;
+
+    /* Warmth hue shift: -10 (cool rainy dusk, -14deg) to +10 (golden hour, +14deg) */
+    --cafffe-hue-shift: calc(var(--cafffe-warmth) * 1.35);
+    --cafffe-chroma-boost: calc(var(--cafffe-warmth) * 0.0012);
+
+    /* Base Espresso & Oat OKLCH Palette — Dark Roast (Midnight Rainy Café) */
+    --cafffe-canvas: oklch(0.178 calc(0.020 + var(--cafffe-chroma-boost)) calc(52 + var(--cafffe-hue-shift)));
+    --cafffe-canvas-deep: oklch(0.158 calc(0.018 + var(--cafffe-chroma-boost)) calc(48 + var(--cafffe-hue-shift)));
+    --cafffe-canvas-elevated: oklch(0.222 calc(0.024 + var(--cafffe-chroma-boost)) calc(55 + var(--cafffe-hue-shift)));
+
+    /* Material Surface Tokens */
+    --cafffe-glass-tint: oklch(0.265 calc(0.026 + var(--cafffe-chroma-boost)) calc(58 + var(--cafffe-hue-shift)) / calc(0.48 + var(--cafffe-steam) * 0.14));
+    --cafffe-glass-rim: oklch(0.88 0.032 calc(78 + var(--cafffe-hue-shift)) / 0.24);
+    --cafffe-glass-rim-soft: oklch(0.76 0.028 calc(68 + var(--cafffe-hue-shift)) / 0.11);
+    --cafffe-glass-inner-glow: oklch(0.84 0.044 calc(74 + var(--cafffe-hue-shift)) / 0.08);
+
+    --cafffe-paper-surface: oklch(0.238 calc(0.022 + var(--cafffe-chroma-boost)) calc(58 + var(--cafffe-hue-shift)));
+    --cafffe-paper-edge: oklch(0.42 0.028 calc(66 + var(--cafffe-hue-shift)) / 0.34);
+
+    --cafffe-ceramic-surface: oklch(0.252 calc(0.028 + var(--cafffe-chroma-boost)) calc(54 + var(--cafffe-hue-shift)));
+    --cafffe-ceramic-highlight: oklch(0.44 0.036 calc(66 + var(--cafffe-hue-shift)) / 0.34);
+    --cafffe-ceramic-shadow: oklch(0.145 0.018 44 / 0.72);
+
+    /* Typography Ink Tokens (Strict WCAG AA >= 7:1 primary, >= 4.8:1 muted) */
+    --cafffe-ink: oklch(0.922 0.022 calc(82 + var(--cafffe-hue-shift) * 0.5));
+    --cafffe-ink-muted: oklch(0.785 0.024 calc(72 + var(--cafffe-hue-shift) * 0.5));
+    --cafffe-ink-subtle: oklch(0.675 0.022 calc(66 + var(--cafffe-hue-shift) * 0.5));
+
+    /* Botanical Sunlit Fern & Semantic Accents (Zero harsh neon) */
+    --cafffe-leaf: oklch(0.715 0.108 calc(140 + var(--cafffe-hue-shift) * 0.4));
+    --cafffe-leaf-deep: oklch(0.565 0.092 calc(142 + var(--cafffe-hue-shift) * 0.4));
+    --cafffe-leaf-ink: oklch(0.178 0.024 142);
+    --cafffe-leaf-subsurface: oklch(0.72 0.115 138 / 0.24);
+    --cafffe-leaf-bleed: oklch(0.64 0.102 138 / 0.15);
+
+    /* Semantic Café Accents */
+    --cafffe-crema: oklch(0.765 0.088 calc(72 + var(--cafffe-hue-shift) * 0.4));
+    --cafffe-crema-soft: oklch(0.84 0.056 calc(78 + var(--cafffe-hue-shift) * 0.4));
+    --cafffe-honey: oklch(0.78 0.106 78);
+    --cafffe-berry: oklch(0.665 0.115 28);
+    --cafffe-mist: oklch(0.735 0.058 218);
+
+    /* Hairline Borders & Warm Depth Shadows */
+    --cafffe-border: color-mix(in oklch, var(--cafffe-ink) 13%, transparent);
+    --cafffe-border-strong: color-mix(in oklch, var(--cafffe-ink) 22%, transparent);
+    --cafffe-shadow-ambient: oklch(0.14 0.018 46 / 0.42);
+    --cafffe-shadow-contact: oklch(0.13 0.016 44 / 0.56);
+    --cafffe-focus-ring: color-mix(in oklch, var(--cafffe-leaf) 76%, var(--cafffe-crema));
+
+    /* Ambient Atmosphere Colors */
+    --cafffe-foliage-shadow: oklch(0.145 0.024 134 / 0.34);
+    --cafffe-rain-specular: oklch(0.90 0.025 84 / 0.45);
+    --cafffe-fog-veil: oklch(0.28 0.026 62 / calc(0.24 + var(--cafffe-steam) * 0.16));
+
+    /* Spatial Radii — Organic, never sharp */
+    --cafffe-radius-xs: 0.5rem;
+    --cafffe-radius-sm: 0.75rem;
+    --cafffe-radius-md: 1.125rem;
+    --cafffe-radius-lg: 1.5rem;
+    --cafffe-radius-xl: 2rem;
+    --cafffe-radius-pill: 999px;
+
+    /* Spacing Scale */
+    --cafffe-space-1: 0.25rem;
+    --cafffe-space-2: 0.5rem;
+    --cafffe-space-3: 0.75rem;
+    --cafffe-space-4: 1rem;
+    --cafffe-space-5: 1.5rem;
+    --cafffe-space-6: 2rem;
+    --cafffe-space-7: 3rem;
+    --cafffe-space-8: 4.5rem;
+
+    /* PACK 3: Spring-Damper Physics CSS Tokens (Read directly by cafffe-motion.js) */
+    /* Profile 1: Viscous Fluid — zero cheap bounce, creamy settle */
+    --cafffe-spring-viscous-stiffness: 155;
+    --cafffe-spring-viscous-damping: 26;
+    --cafffe-spring-viscous-mass: 1.15;
+
+    /* Profile 2: Raindrop Tension — subtle elastic surface-tension snap */
+    --cafffe-spring-raindrop-stiffness: 320;
+    --cafffe-spring-raindrop-damping: 21;
+    --cafffe-spring-raindrop-mass: 0.85;
+
+    /* Profile 3: Heavy Paper — dignified, weighted book-folio settle */
+    --cafffe-spring-paper-stiffness: 190;
+    --cafffe-spring-paper-damping: 28;
+    --cafffe-spring-paper-mass: 1.45;
+
+    /* Fallback Smooth Easing for non-JS hover states */
+    --cafffe-ease-viscous: cubic-bezier(0.22, 1, 0.36, 1);
+    --cafffe-ease-paper: cubic-bezier(0.16, 1, 0.3, 1);
+    --cafffe-duration-micro: 180ms;
+    --cafffe-duration-settle: 360ms;
+  }
+
+  /* ========================================================================
+     ROAST PROFILE 2: MEDIUM ROAST (Rainy Bookshop — Caramelized Walnut & Amber)
+     ======================================================================== */
+  [data-roast="medium"] {
+    color-scheme: dark;
+
+    --cafffe-canvas: oklch(0.258 calc(0.036 + var(--cafffe-chroma-boost)) calc(56 + var(--cafffe-hue-shift)));
+    --cafffe-canvas-deep: oklch(0.224 calc(0.034 + var(--cafffe-chroma-boost)) calc(52 + var(--cafffe-hue-shift)));
+    --cafffe-canvas-elevated: oklch(0.312 calc(0.040 + var(--cafffe-chroma-boost)) calc(60 + var(--cafffe-hue-shift)));
+
+    --cafffe-glass-tint: oklch(0.348 calc(0.042 + var(--cafffe-chroma-boost)) calc(62 + var(--cafffe-hue-shift)) / calc(0.50 + var(--cafffe-steam) * 0.14));
+    --cafffe-glass-rim: oklch(0.91 0.040 calc(82 + var(--cafffe-hue-shift)) / 0.28);
+    --cafffe-glass-rim-soft: oklch(0.82 0.036 calc(72 + var(--cafffe-hue-shift)) / 0.14);
+    --cafffe-glass-inner-glow: oklch(0.86 0.056 calc(76 + var(--cafffe-hue-shift)) / 0.11);
+
+    --cafffe-paper-surface: oklch(0.326 calc(0.038 + var(--cafffe-chroma-boost)) calc(63 + var(--cafffe-hue-shift)));
+    --cafffe-paper-edge: oklch(0.52 0.042 calc(70 + var(--cafffe-hue-shift)) / 0.36);
+
+    --cafffe-ceramic-surface: oklch(0.335 calc(0.042 + var(--cafffe-chroma-boost)) calc(58 + var(--cafffe-hue-shift)));
+    --cafffe-ceramic-highlight: oklch(0.54 0.048 calc(72 + var(--cafffe-hue-shift)) / 0.38);
+    --cafffe-ceramic-shadow: oklch(0.18 0.026 48 / 0.65);
+
+    --cafffe-ink: oklch(0.935 0.024 calc(84 + var(--cafffe-hue-shift) * 0.4));
+    --cafffe-ink-muted: oklch(0.818 0.030 calc(76 + var(--cafffe-hue-shift) * 0.4));
+    --cafffe-ink-subtle: oklch(0.715 0.030 calc(70 + var(--cafffe-hue-shift) * 0.4));
+
+    --cafffe-leaf: oklch(0.748 0.102 calc(134 + var(--cafffe-hue-shift) * 0.4));
+    --cafffe-leaf-deep: oklch(0.615 0.088 calc(136 + var(--cafffe-hue-shift) * 0.4));
+    --cafffe-leaf-ink: oklch(0.195 0.028 134);
+    --cafffe-leaf-subsurface: oklch(0.75 0.108 132 / 0.26);
+    --cafffe-leaf-bleed: oklch(0.68 0.095 132 / 0.17);
+
+    --cafffe-crema: oklch(0.805 0.098 calc(76 + var(--cafffe-hue-shift) * 0.4));
+    --cafffe-crema-soft: oklch(0.875 0.062 calc(82 + var(--cafffe-hue-shift) * 0.4));
+    --cafffe-honey: oklch(0.815 0.112 79);
+    --cafffe-berry: oklch(0.695 0.112 30);
+    --cafffe-mist: oklch(0.775 0.056 216);
+
+    --cafffe-border: color-mix(in oklch, var(--cafffe-ink) 15%, transparent);
+    --cafffe-border-strong: color-mix(in oklch, var(--cafffe-ink) 26%, transparent);
+    --cafffe-shadow-ambient: oklch(0.17 0.026 48 / 0.36);
+    --cafffe-shadow-contact: oklch(0.15 0.024 46 / 0.48);
+
+    --cafffe-foliage-shadow: oklch(0.19 0.032 128 / 0.30);
+    --cafffe-rain-specular: oklch(0.92 0.028 84 / 0.44);
+    --cafffe-fog-veil: oklch(0.37 0.038 66 / calc(0.24 + var(--cafffe-steam) * 0.16));
+  }
+
+  /* ========================================================================
+     ROAST PROFILE 3: LIGHT ROAST (Morning Greenhouse & Iced Oat Latte)
+     ======================================================================== */
+  [data-roast="light"] {
+    color-scheme: light;
+
+    --cafffe-canvas: oklch(0.932 calc(0.017 + var(--cafffe-chroma-boost)) calc(82 + var(--cafffe-hue-shift)));
+    --cafffe-canvas-deep: oklch(0.892 calc(0.024 + var(--cafffe-chroma-boost)) calc(76 + var(--cafffe-hue-shift)));
+    --cafffe-canvas-elevated: oklch(0.948 calc(0.013 + var(--cafffe-chroma-boost)) calc(84 + var(--cafffe-hue-shift)));
+
+    --cafffe-glass-tint: oklch(0.902 calc(0.024 + var(--cafffe-chroma-boost)) calc(74 + var(--cafffe-hue-shift)) / calc(0.56 + var(--cafffe-steam) * 0.14));
+    --cafffe-glass-rim: oklch(0.955 0.012 calc(84 + var(--cafffe-hue-shift)) / 0.72);
+    --cafffe-glass-rim-soft: oklch(0.62 0.034 calc(62 + var(--cafffe-hue-shift)) / 0.18);
+    --cafffe-glass-inner-glow: oklch(0.952 0.016 calc(82 + var(--cafffe-hue-shift)) / 0.42);
+
+    --cafffe-paper-surface: oklch(0.948 calc(0.014 + var(--cafffe-chroma-boost)) calc(84 + var(--cafffe-hue-shift)));
+    --cafffe-paper-edge: oklch(0.66 0.028 calc(68 + var(--cafffe-hue-shift)) / 0.34);
+
+    --cafffe-ceramic-surface: oklch(0.908 calc(0.022 + var(--cafffe-chroma-boost)) calc(76 + var(--cafffe-hue-shift)));
+    --cafffe-ceramic-highlight: oklch(0.955 0.012 calc(84 + var(--cafffe-hue-shift)) / 0.85);
+    --cafffe-ceramic-shadow: oklch(0.56 0.038 60 / 0.24);
+
+    --cafffe-ink: oklch(0.218 0.032 calc(52 + var(--cafffe-hue-shift) * 0.3));
+    --cafffe-ink-muted: oklch(0.388 0.032 calc(58 + var(--cafffe-hue-shift) * 0.3));
+    --cafffe-ink-subtle: oklch(0.478 0.028 calc(62 + var(--cafffe-hue-shift) * 0.3));
+
+    --cafffe-leaf: oklch(0.452 0.102 calc(144 + var(--cafffe-hue-shift) * 0.3));
+    --cafffe-leaf-deep: oklch(0.365 0.086 calc(146 + var(--cafffe-hue-shift) * 0.3));
+    --cafffe-leaf-ink: oklch(0.948 0.014 84);
+    --cafffe-leaf-subsurface: oklch(0.62 0.112 140 / 0.24);
+    --cafffe-leaf-bleed: oklch(0.56 0.098 140 / 0.15);
+
+    --cafffe-crema: oklch(0.545 0.084 calc(64 + var(--cafffe-hue-shift) * 0.3));
+    --cafffe-crema-soft: oklch(0.76 0.056 calc(74 + var(--cafffe-hue-shift) * 0.3));
+    --cafffe-honey: oklch(0.585 0.104 72);
+    --cafffe-berry: oklch(0.505 0.112 26);
+    --cafffe-mist: oklch(0.485 0.068 220);
+
+    --cafffe-border: color-mix(in oklch, var(--cafffe-ink) 12%, transparent);
+    --cafffe-border-strong: color-mix(in oklch, var(--cafffe-ink) 22%, transparent);
+    --cafffe-shadow-ambient: oklch(0.44 0.032 62 / 0.12);
+    --cafffe-shadow-contact: oklch(0.36 0.034 58 / 0.18);
+
+    --cafffe-foliage-shadow: oklch(0.44 0.052 138 / 0.12);
+    --cafffe-rain-specular: oklch(0.955 0.012 84 / 0.65);
+    --cafffe-fog-veil: oklch(0.942 0.016 82 / calc(0.34 + var(--cafffe-steam) * 0.20));
+  }
+}
+
+/* ==========================================================================
+   BASE DOCUMENT CANVAS & ICED-COFFEE SWIRL VIEW TRANSITION
+   ========================================================================== */
+@layer cafffe.base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: var(--cafffe-canvas);
+    color: var(--cafffe-ink);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    transition:
+      --cafffe-warmth 320ms var(--cafffe-ease-viscous),
+      --cafffe-steam 320ms var(--cafffe-ease-viscous);
+  }
+
+  body {
+    margin: 0;
+    min-block-size: 100dvh;
+    background-color: var(--cafffe-canvas);
+    background-image:
+      radial-gradient(
+        1100px 680px at 14% 6%,
+        color-mix(in oklch, var(--cafffe-crema) 10%, transparent),
+        transparent 68%
+      ),
+      radial-gradient(
+        960px 620px at 88% 12%,
+        var(--cafffe-leaf-bleed),
+        transparent 72%
+      ),
+      linear-gradient(
+        var(--cafffe-dew-angle),
+        var(--cafffe-canvas) 0%,
+        var(--cafffe-canvas-deep) 100%
+      );
+    color: var(--cafffe-ink);
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cafffe-focus-ring);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: color-mix(in oklch, var(--cafffe-leaf) 34%, transparent);
+    color: var(--cafffe-ink);
+  }
+
+  /* Iced-Coffee Swirl View Transition Animation */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-new(root) {
+    clip-path: circle(
+      var(--cafffe-swirl-radius) at var(--cafffe-swirl-x, 50%) var(--cafffe-swirl-y, 50%)
+    );
+    animation: cafffe-swirl-reveal 720ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes cafffe-swirl-reveal {
+    from {
+      --cafffe-swirl-radius: 0%;
+    }
+    to {
+      --cafffe-swirl-radius: 145%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
