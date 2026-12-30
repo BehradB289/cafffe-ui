@@ -1,250 +1,320 @@
-# Cafffe UI (v1.1)
+<div align="center">
 
-**A Zero-Dependency, Zero-Build Sensory UI Toolkit built on Visual Brownian Noise ($1/f^2$), Bounded OKLCH Optics, RK4 Spring Physics, and Native LTR/RTL Accessibility.**
+# ☕ Cafffe UI
 
-Created by **Behrad B2** · Open-Source under the **MIT License**.
+### A coffee-inspired, zero-dependency CSS + JavaScript theme pack & component kit
+
+**Visual Brownian Noise · Bounded OKLCH optics · RK4 spring motion · Native LTR/RTL**
+
+Created by **[Behrad B2 (BehradB289)](https://github.com/BehradB289)**
+
+[![Live Demo](https://img.shields.io/badge/▶_LIVE_DEMO-Open_Showcase-6F4E37?style=for-the-badge)](https://behradb289.github.io/cafffe-ui/)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/BehradB289/cafffe-ui)
+[![License: MIT](https://img.shields.io/badge/License-MIT_with_Attribution-C8A165?style=for-the-badge)](./LICENSE)
+
+[![Version](https://img.shields.io/badge/version-1.1.0-6F4E37?style=flat-square)](./package.json)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-2E7D32?style=flat-square)](#quick-start)
+[![Zero Build](https://img.shields.io/badge/build-not_required-2E7D32?style=flat-square)](#quick-start)
+[![RTL Ready](https://img.shields.io/badge/RTL-Persian_%2B_English-1565C0?style=flat-square)](#-فارسی)
+[![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-live-222222?style=flat-square&logo=githubpages&logoColor=white)](https://behradb289.github.io/cafffe-ui/)
+
+**[English](#english)** · **[فارسی](#-فارسی)** · **[Live Demo](https://behradb289.github.io/cafffe-ui/)** · **[Examples](#examples)** · **[License](#license--attribution)**
+
+</div>
 
 ---
 
-## Live Demos (GitHub Pages)
+## English
 
-- **Main Interactive Showcase & Production UI Kit:** `https://behradb289.github.io/cafffe-ui/`
-- **Real-World School Management Admin Panel (Persian · RTL):** `https://behradb289.github.io/cafffe-ui/examples/school-fa.html`
-- **Real-World School Management Admin Panel (English · LTR):** `https://behradb289.github.io/cafffe-ui/examples/school-en.html`
+Cafffe UI is a ready-to-use **theme pack**: drop one CSS file and one JS module into any page — no framework, no bundler, no build step — and get a complete, warm, tactile interface with buttons, cards, forms, tables, modals, toasts, navigation, and more. It works in plain HTML and also as an npm-style package (`import 'cafffe-ui/css'`).
 
-> Every path in `index.html` and `examples/*.html` is strictly relative (`./src/...` and `../src/...`), so deploying from the `main` branch root (`/`) on GitHub Pages works immediately with zero bundlers or CI build steps.
+### ✨ Highlights
 
----
+- **Zero dependencies, zero build** — plain CSS + native ES modules.
+- **Three roasts** — `dark`, `medium`, and `light` themes via `data-roast` on `<html>`.
+- **Four tactile materials** — Thermal Steam Glass (`.cafffe-glass`), Cotton Book Paper (`.cafffe-paper`), Warm Matte Ceramic (`.cafffe-ceramic`), Botanical Subsurface Leaf (`.cafffe-leaf-glow`).
+- **No harsh extremes** — no pure `#000`/`#FFF`; luminance is bounded in perceptual OKLCH with WCAG AA contrast.
+- **Spring physics motion** — interruptible RK4 spring-damper animation that sleeps at 0% idle CPU.
+- **Opt-in sensory effects** — rain audio, glass raindrops, foliage shadows, and a 3D conservatory are **off by default**; Auto-Lite trims effects on mobile/low-power devices and respects `prefers-reduced-motion`.
+- **Native RTL + LTR** — first-class Persian (RTL) and English (LTR), logical CSS properties throughout.
 
-## Core Philosophy: Visual Brownian Noise ($1/f^2$)
+### 🚀 Live demo
 
-1. **Zero Harsh Extremes:** Pure `#000000` and pure `#FFFFFF` are excluded. Luminance stays organically bounded in perceptual OKLCH (`L ≈ 0.16–0.95`) while enforcing WCAG AA text and interactive contrast across all three roasts (`dark`, `medium`, `light`).
-2. **Four Tactile Materials:** *Thermal Steam Glass* (`.cafffe-glass`), *Cotton Book Paper* (`.cafffe-paper`), *Warm Matte Ceramic* (`.cafffe-ceramic`), and *Botanical Subsurface Leaf* (`.cafffe-leaf-glow`).
-3. **Interruptible RK4 Spring Motion:** Continuous 4th-order Runge-Kutta spring-damper physics (`viscous-fluid`, `raindrop-tension`, `heavy-paper`) that sleeps automatically at 0% idle CPU once settled.
-4. **Opt-In Sensory Effects & Auto-Lite:** Rain audio, glass raindrops, foliage shadows, and the 3D Conservatory are **OFF by default** (0% idle CPU/GPU). On mobile or low-power devices (`< 768px`, `<= 4` CPU cores, `<= 4 GB` RAM, or `Save-Data`), Auto-Lite trims blur and animation cadence automatically and always respects `prefers-reduced-motion`.
+| Demo | Link |
+| --- | --- |
+| ☕ Main interactive showcase & UI kit | https://behradb289.github.io/cafffe-ui/ |
+| 🎓 School admin panel — Persian · RTL | https://behradb289.github.io/cafffe-ui/examples/school-fa.html |
+| 🎓 School admin panel — English · LTR | https://behradb289.github.io/cafffe-ui/examples/school-en.html |
 
----
+### ⚡ Quick start
 
-## Quick Start (Zero Build Step)
-
-Drop two lines into any HTML file—no `npm`, no React, no Tailwind, no build step:
+#### Option 1 — CDN (copy-paste, nothing to install)
 
 ```html
 <!doctype html>
-<html lang="fa" dir="rtl" data-roast="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="./src/cafffe.css" />
-  </head>
-  <body>
-    <main class="cafffe-paper" style="max-inline-size:48rem;margin:2rem auto;padding:1.5rem;">
-      <h1 class="cafffe-h1">خوش آمدید به Cafffe UI</h1>
-      <button type="button" class="cafffe-btn cafffe-btn--primary">ثبت اطلاعات</button>
-    </main>
-
-    <script type="module">
-      import { initCafffe } from './src/cafffe.js';
-
-      // Audio, raindrops, foliage, and 3D stay OFF by default until opted in
-      const cafffe = initCafffe({
-        roast: { initialRoast: 'dark' },
-        atmosphere: { rain: false, foliage: false, breath: false },
-      });
-
-      cafffe.toast({ tone: 'sprout', title: 'آماده استفاده', description: 'بدون وابستگی و بدون بیلد.' });
-    </script>
-  </body>
+<html lang="en" dir="ltr" data-roast="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/BehradB289/cafffe-ui@main/src/cafffe.css" />
+</head>
+<body>
+  <main class="cafffe-paper" style="max-inline-size:48rem;margin:2rem auto;padding:1.5rem;">
+    <h1 class="cafffe-h1">Welcome to Cafffe UI ☕</h1>
+    <button type="button" class="cafffe-btn cafffe-btn--primary">Get started</button>
+  </main>
+  <script type="module">
+    import { initCafffe } from 'https://cdn.jsdelivr.net/gh/BehradB289/cafffe-ui@main/src/cafffe.js';
+    const cafffe = initCafffe({ roast: { initialRoast: 'dark' } });
+    cafffe.toast({ tone: 'sprout', title: 'Ready', description: 'Zero dependencies, zero build.' });
+  </script>
+</body>
 </html>
 ```
 
----
+#### Option 2 — Install from GitHub (npm / pnpm / bun / yarn)
 
-## Module Size & Performance Cost
-
-All byte counts below are measured directly from the unminified source files (zero external dependencies):
-
-| Module | File Path | Raw Size | Default State | Runtime CPU / GPU Cost | Auto-Lite / Reduced Motion |
-| --- | --- | ---: | --- | --- | --- |
-| Unified CSS Entry | `src/cafffe.css` | 0.4 KB | Active | Static CSS | — |
-| Perceptual OKLCH Tokens | `src/core/cafffe-tokens.css` | 14.0 KB | Active | 0% idle | Instant transitions when reduced |
-| 4 Tactile Materials | `src/core/cafffe-materials.css` | 7.5 KB | Active | Static / low blur | Auto-Lite trims heavy `backdrop-filter` |
-| Editorial & RTL Typography | `src/core/cafffe-glyphs.css` | 5.4 KB | Active | 0% idle | Native Persian/RTL cursive fallback |
-| Tactile Controls CSS | `src/components/cafffe-controls.css` | 17.2 KB | Active | Event-driven only | Respects `prefers-reduced-motion` |
-| Spatial Layout CSS | `src/components/cafffe-layout.css` | 10.4 KB | Active | Event-driven only | Instant folio open when reduced |
-| Production UI Kit CSS | `src/components/cafffe-ui.css` | 26.5 KB | Active | 0% idle | Disables shimmer/blur in lite/reduced |
-| Unified JS Entry | `src/cafffe.js` | 3.3 KB | Active | Boot-time only | — |
-| Roast & Circadian Engine | `src/engine/cafffe-roast.js` | 7.4 KB | Active | Event-driven only | Instant switch when reduced |
-| RK4 Spring Engine | `src/engine/cafffe-motion.js` | 9.5 KB | Active | **0% idle** (sleeps at rest) | Snaps cleanly when reduced |
-| 31 Organic SVG Icons | `src/engine/cafffe-icons.js` | 7.0 KB | Active | 0% idle (inline SVG) | — |
-| Controls / Layout / UI JS | `src/components/cafffe-*.js` | 38.3 KB | Active | Event-driven only | Full keyboard & ARIA support |
-| **Opt-In Atmosphere Engine** | `src/engine/cafffe-atmosphere.js` | 16.8 KB | **OFF by default** | **0% idle** (lazy canvas) | Auto-Lite: 6 drops, 1x DPR, ~18fps |
-| **Opt-In Web Audio Rain** | `src/engine/cafffe-acoustics.js` | 11.9 KB | **OFF by default** | **0% idle** (no AudioContext) | Created only on user click |
-| **Opt-In 3D Conservatory** | `src/showcase/cafffe-3d-studio.js` | 37.7 KB | **OFF by default** | **0% idle** (lazy import) | Stop button frees WebGL GPU memory |
-
-**Core Framework Subtotal (always-on UI without opt-in sensory engines):** `81.4 KB` CSS + `65.6 KB` JS raw (~`28 KB` total gzipped).
-
----
-
-## Component Catalog
-
-| Component | Primary Class / Attribute | Keyboard & Accessibility | States & Features |
-| --- | --- | --- | --- |
-| **Data Table** | `.cafffe-table-wrap`, `.cafffe-table`, `.cafffe-sort-btn` | `aria-sort`, focusable header sort buttons | Sticky header, numeric alignment, RTL/LTR logical borders, Skeleton/Empty/Error |
-| **Form Controls** | `.cafffe-field`, `.cafffe-control`, `.cafffe-select`, `.cafffe-textarea` | `<label>`, `aria-describedby`, `role="alert"` | Helper text, `data-invalid="true"` error ring & message, `validateFormValues()` |
-| **Checkbox & Radio** | `.cafffe-checkbox`, `.cafffe-radio`, `.cafffe-choice-group` | Native `<input>` Tab/Space/Arrows | Custom organic tick & ceramic fill, WCAG AA focus ring |
-| **Dropdown Menu** | `[data-cafffe-dropdown]`, `.cafffe-menu`, `.cafffe-menu-item` | `ArrowUp`/`Down`, `Home`/`End`, `Escape`, `aria-expanded` | Auto-close on outside click/Escape, danger item variant |
-| **Tabs** | `[data-cafffe-tabs]`, `.cafffe-tablist`, `.cafffe-tab` | `ArrowLeft`/`Right` (RTL-aware), `Home`/`End`, roving `tabindex` | RK4 Viscous Fluid spring indicator |
-| **Accordion** | `[data-cafffe-accordion]`, `.cafffe-accordion-item` | `aria-expanded`, `aria-controls`, `role="region"` | Smooth CSS grid height animation, single or multi-open |
-| **Badges** | `.cafffe-badge`, `.cafffe-badge--sprout/honey/berry/rain` | Semantic status text + optional dot | Soft bounded OKLCH tones with AA contrast |
-| **Avatars** | `.cafffe-avatar`, `.cafffe-avatar-group` | `data-status="online\|away\|busy"` | Small/default/large sizes, overlapping ceramic stack |
-| **Progress Bars** | `.cafffe-progress`, `.cafffe-progress-bar` | `role="progressbar"`, `aria-valuenow` | Determinate & indeterminate, Leaf/Honey/Berry tones |
-| **Universal States** | `.cafffe-spinner`, `.cafffe-skeleton`, `.cafffe-alert`, `.cafffe-empty` | `role="status"`, `role="alert"`, `aria-busy` | Brownian warm shimmer skeleton, retryable error banner, empty card |
-| **Tactile Primitives** | `.cafffe-btn`, `.cafffe-toggle`, `.cafffe-slider`, `.cafffe-segment` | `role="switch"`, native `<input type="range">` | Crema diffusion ripple, gooey raindrop toggle, magnetic snap slider |
-| **Spatial & Overlays** | `.cafffe-dock`, `.cafffe-modal-backdrop`, `cafffe.toast()` | Focus trap + `Escape` on modal, `aria-live` toasts | Heavy Paper Folio Modal, stackable Coaster Toasts |
-
----
-
-## Component Usage Examples
-
-### 1. Sticky Sortable Data Table
-
-```html
-<div class="cafffe-table-wrap">
-  <table class="cafffe-table">
-    <thead>
-      <tr>
-        <th aria-sort="ascending">
-          <button type="button" class="cafffe-sort-btn">Name</button>
-        </th>
-        <th>Status</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Sara Rezaei</td>
-        <td><span class="cafffe-badge cafffe-badge--sprout">Active</span></td>
-      </tr>
-    </tbody>
-  </table>
-</div>
+```bash
+npm install github:BehradB289/cafffe-ui
+# or: pnpm add github:BehradB289/cafffe-ui
+# or: bun add github:BehradB289/cafffe-ui
 ```
 
 ```js
-import { sortTableRows } from './src/cafffe.js';
-const sorted = sortTableRows(rows, 'gpa', 'desc', 'fa');
+import 'cafffe-ui/css';              // or: import 'cafffe-ui/style.css'
+import { initCafffe } from 'cafffe-ui';
+
+const cafffe = initCafffe({ roast: { initialRoast: 'medium' } });
 ```
 
-### 2. Accessible Form Field (Input, Select, Checkbox, Radio, Textarea, Helper & Error)
+Package entry points are declared in [`package.json`](./package.json): `.` → `src/cafffe.js`, `./css` and `./style.css` → `src/cafffe.css`, plus `main` / `module` / `style` / `unpkg` fields.
+
+#### Option 3 — Clone & copy the theme pack
+
+```bash
+git clone https://github.com/BehradB289/cafffe-ui.git
+```
+
+Copy the `src/` folder into your project, then:
 
 ```html
-<div class="cafffe-field" data-invalid="true">
-  <label class="cafffe-label" for="student-name">
-    Full Name <span class="cafffe-required">*</span>
-  </label>
-  <input id="student-name" class="cafffe-control" type="text" aria-describedby="name-help name-err" />
-  <span id="name-help" class="cafffe-helper">Enter legal student name.</span>
-  <span id="name-err" class="cafffe-error-msg" role="alert">Please enter at least 3 characters.</span>
-</div>
-
-<select class="cafffe-select" aria-label="Grade">
-  <option value="12">Grade 12</option>
-</select>
-
-<label class="cafffe-checkbox"><input type="checkbox" checked /><span>Library Pass</span></label>
-<label class="cafffe-radio"><input type="radio" name="track" value="math" /><span>Mathematics</span></label>
-<textarea class="cafffe-textarea" rows="3" placeholder="Advisor notes..."></textarea>
+<link rel="stylesheet" href="./src/cafffe.css" />
+<script type="module">
+  import { initCafffe } from './src/cafffe.js';
+  initCafffe();
+</script>
 ```
 
-### 3. Dropdown Menu
+### 🎨 Using the theme pack
+
+Set the roast (theme) on `<html>` and use `cafffe-` classes anywhere:
 
 ```html
-<div class="cafffe-dropdown" data-cafffe-dropdown>
-  <button type="button" class="cafffe-btn cafffe-btn--ceramic cafffe-btn--sm" data-cafffe-dropdown-trigger aria-haspopup="menu" aria-expanded="false">
-    Actions
-  </button>
-  <div class="cafffe-menu" role="menu">
-    <button type="button" class="cafffe-menu-item" role="menuitem">Edit</button>
-    <div class="cafffe-menu-divider" role="separator"></div>
-    <button type="button" class="cafffe-menu-item cafffe-menu-item--danger" role="menuitem">Delete</button>
-  </div>
-</div>
+<html lang="fa" dir="rtl" data-roast="dark">  <!-- dark | medium | light -->
 ```
-
-### 4. Tabs (RK4 Spring Indicator + RTL Arrow Navigation)
 
 ```html
-<div class="cafffe-tabs" data-cafffe-tabs>
-  <div class="cafffe-tablist" role="tablist">
-    <span class="cafffe-tab-indicator" aria-hidden="true"></span>
-    <button type="button" class="cafffe-tab" role="tab" aria-selected="true" aria-controls="p1">Roster</button>
-    <button type="button" class="cafffe-tab" role="tab" aria-selected="false" aria-controls="p2">Enroll</button>
-  </div>
-  <section id="p1" class="cafffe-tab-panel" role="tabpanel">Roster content</section>
-  <section id="p2" class="cafffe-tab-panel" role="tabpanel" hidden>Enrollment form</section>
-</div>
+<section class="cafffe-glass">
+  <h2 class="cafffe-h2">Card title</h2>
+  <p>Warm glass surface with steam-soft shadows.</p>
+  <span class="cafffe-badge">New</span>
+  <button class="cafffe-btn cafffe-btn--primary">Save</button>
+  <button class="cafffe-btn cafffe-btn--ghost">Cancel</button>
+  <label> Name <input class="cafffe-input" placeholder="Your name" /> </label>
+</section>
 ```
 
-### 5. Accordion
+JavaScript API:
 
-```html
-<div class="cafffe-accordion" data-cafffe-accordion>
-  <div class="cafffe-accordion-item" data-open="true">
-    <button type="button" class="cafffe-accordion-trigger" aria-expanded="true" aria-controls="a1">
-      <span>Is Cafffe UI zero-dependency?</span>
-      <span class="cafffe-accordion-chevron" data-cafffe-icon="chevron-down"></span>
-    </button>
-    <div id="a1" class="cafffe-accordion-panel" role="region">
-      <div class="cafffe-accordion-body">Yes—pure vanilla CSS3 and ES Modules.</div>
-    </div>
-  </div>
-</div>
+```js
+import { initCafffe } from 'cafffe-ui'; // or from './src/cafffe.js'
+
+const cafffe = initCafffe({
+  roast: { initialRoast: 'dark' },
+  atmosphere: { rain: false, foliage: false, breath: false }, // opt-in effects
+});
+
+cafffe.toast({ tone: 'sprout', title: 'Saved', description: 'Your changes are live.' });
+cafffe.openModal('my-modal');
+cafffe.closeModal('my-modal');
+cafffe.hydrate(document); // re-hydrate dynamically added markup
+// cafffe.destroy();      // tear everything down
 ```
 
-### 6. Badges, Avatars, Progress & Universal States (Loading, Skeleton, Error, Empty)
+### 🧩 Components
 
-```html
-<span class="cafffe-badge cafffe-badge--honey">Honors</span>
-<span class="cafffe-avatar" data-status="online">BB</span>
-<span class="cafffe-spinner" role="status" aria-label="Loading"></span>
+| Area | Included |
+| --- | --- |
+| Foundations | Roasts/themes, OKLCH tokens, typography, spacing, materials (glass/paper/ceramic/leaf) |
+| Actions | Buttons (primary/ghost/danger…), icon buttons, badges, chips |
+| Forms | Inputs, selects, textareas, checkboxes, radios, switches, sliders, validation states |
+| Layout | Cards, panels, sidebar, topbar, tabs, accordion, breadcrumb, pagination |
+| Data | Tables (sortable), lists, stat cards, progress, skeleton/empty states |
+| Feedback | Toasts, alerts, modals/dialogs, tooltips, popovers, dropdowns |
+| Motion & atmosphere | RK4 springs, steam/rain/foliage effects (opt-in), Auto-Lite, reduced-motion support |
+| Icons | Built-in inline SVG icon set, hydrated automatically |
 
-<div class="cafffe-progress" role="progressbar" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100">
-  <div class="cafffe-progress-bar" style="inline-size:82%;"></div>
-</div>
+### 📚 Examples
 
-<!-- Skeleton -->
-<div class="cafffe-skeleton-stack" aria-busy="true">
-  <div class="cafffe-skeleton cafffe-skeleton--title"></div>
-  <div class="cafffe-skeleton cafffe-skeleton--row"></div>
-</div>
+Every example is a standalone page you can open live or copy:
 
-<!-- Error Alert -->
-<div class="cafffe-alert cafffe-alert--berry" role="alert">
-  <div class="cafffe-alert-body">
-    <div class="cafffe-alert-title">Sync interrupted</div>
-    <p class="cafffe-alert-desc">Please retry when back online.</p>
-  </div>
-</div>
+[Buttons](https://behradb289.github.io/cafffe-ui/examples/buttons.html) · [Cards](https://behradb289.github.io/cafffe-ui/examples/cards.html) · [Forms](https://behradb289.github.io/cafffe-ui/examples/forms.html) · [Tables](https://behradb289.github.io/cafffe-ui/examples/tables.html) · [Modals](https://behradb289.github.io/cafffe-ui/examples/modals.html) · [Toasts](https://behradb289.github.io/cafffe-ui/examples/toasts.html) · [Navigation](https://behradb289.github.io/cafffe-ui/examples/navigation.html) · [Dashboard](https://behradb289.github.io/cafffe-ui/examples/dashboard.html) · [Landing](https://behradb289.github.io/cafffe-ui/examples/landing.html) · [School FA (RTL)](https://behradb289.github.io/cafffe-ui/examples/school-fa.html) · [School EN (LTR)](https://behradb289.github.io/cafffe-ui/examples/school-en.html)
 
-<!-- Empty State -->
-<div class="cafffe-empty">
-  <div class="cafffe-empty-title">No records found</div>
-  <p class="cafffe-empty-desc">Try clearing filters or adding a new entry.</p>
-</div>
+Source: [`examples/`](./examples) · Showcase: [`index.html`](./index.html)
+
+### 🗂️ Project structure
+
+```text
+cafffe-ui/
+├── index.html          # Interactive showcase (GitHub Pages home)
+├── src/
+│   ├── cafffe.css      # Theme-pack CSS entry point
+│   ├── cafffe.js       # JS entry point: initCafffe() + controllers
+│   └── …               # Tokens, components, motion, atmosphere modules
+├── examples/           # Standalone copy-paste example pages
+├── package.json        # Package metadata, exports, files
+├── LICENSE             # MIT + attribution / AI-use notice
+└── README.md
 ```
+
+### 🛠️ Development
+
+The theme pack itself needs no build. The showcase dev server is optional:
+
+```bash
+git clone https://github.com/BehradB289/cafffe-ui.git
+cd cafffe-ui
+npm install
+npm run dev
+```
+
+GitHub Pages is published from the **`main` branch root** — every push to `main` redeploys https://behradb289.github.io/cafffe-ui/ automatically.
+
+### 📜 License & attribution
+
+Released under the **[MIT License](./LICENSE)** — free to use, copy, modify, and build on, including commercially and **with the help of AI tools**, as long as you give credit:
+
+> UI theme based on **Cafffe UI** by **Behrad B2 (BehradB289)** — https://github.com/BehradB289/cafffe-ui
+
+Keep the copyright/license notice in copies, don't claim the original work as your own, and note that the software is provided **"as is", without warranty** of any kind. See [`LICENSE`](./LICENSE) for the full text.
 
 ---
 
-## Deploying to GitHub Pages (1-Click, Root of `main`)
+<div dir="rtl" lang="fa">
 
-1. Push this repository to `https://github.com/BehradB289/cafffe-ui` on branch `main`.
-2. Open **Settings → Pages → Build and deployment**.
-3. Set **Source** to `Deploy from a branch`, **Branch** to `main`, and **Folder** to `/ (root)`.
-4. Save. Within ~30 seconds, your showcase and real-world Persian RTL / English LTR school panels are live with zero build pipeline.
+## 🇮🇷 فارسی
+
+**Cafffe UI** یک **تم‌پک (Theme Pack)** آماده و بدون وابستگی است: فقط یک فایل CSS و یک ماژول جاوااسکریپت را به هر صفحه‌ای اضافه کنید — بدون فریم‌ورک، بدون باندلر و بدون مرحلهٔ بیلد — و یک رابط کاربری کامل و گرم با دکمه‌ها، کارت‌ها، فرم‌ها، جدول‌ها، مودال‌ها، توست‌ها و ناوبری داشته باشید. هم در HTML ساده کار می‌کند و هم به‌صورت پکیج (`import 'cafffe-ui/css'`).
+
+### ✨ ویژگی‌ها
+
+- **بدون وابستگی و بدون بیلد** — CSS خالص + ماژول‌های بومی ES.
+- **سه تم (رُست)** — `dark`، `medium` و `light` با ویژگی `data-roast` روی `<html>`.
+- **چهار متریال لمسی** — شیشهٔ بخار (`.cafffe-glass`)، کاغذ پنبه‌ای (`.cafffe-paper`)، سرامیک مات گرم (`.cafffe-ceramic`) و برگ گیاهی (`.cafffe-leaf-glow`).
+- **بدون رنگ‌های تند** — بدون سیاه/سفید خالص؛ روشنایی در فضای OKLCH محدود شده و کنتراست WCAG AA رعایت می‌شود.
+- **حرکت فنری RK4** — انیمیشن فنری قابل‌قطع که در حالت سکون ۰٪ CPU مصرف می‌کند.
+- **افکت‌های حسی اختیاری** — صدای باران، قطره‌های روی شیشه، سایهٔ برگ‌ها و گلخانهٔ سه‌بعدی به‌صورت پیش‌فرض **خاموش‌اند**؛ حالت Auto-Lite روی موبایل/دستگاه‌های ضعیف افکت‌ها را کم می‌کند و به `prefers-reduced-motion` احترام می‌گذارد.
+- **راست‌به‌چپ و چپ‌به‌راست بومی** — پشتیبانی درجه‌یک از فارسی (RTL) و انگلیسی (LTR).
+
+### 🚀 دمو زنده
+
+- ☕ نمایش تعاملی اصلی: https://behradb289.github.io/cafffe-ui/
+- 🎓 پنل مدیریت مدرسه — فارسی · RTL: https://behradb289.github.io/cafffe-ui/examples/school-fa.html
+- 🎓 پنل مدیریت مدرسه — انگلیسی · LTR: https://behradb289.github.io/cafffe-ui/examples/school-en.html
+
+### ⚡ شروع سریع
+
+**روش ۱ — CDN (کپی‌پیست، بدون نصب):**
+
+</div>
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/BehradB289/cafffe-ui@main/src/cafffe.css" />
+<script type="module">
+  import { initCafffe } from 'https://cdn.jsdelivr.net/gh/BehradB289/cafffe-ui@main/src/cafffe.js';
+  const cafffe = initCafffe({ roast: { initialRoast: 'dark' } });
+  cafffe.toast({ tone: 'sprout', title: 'آماده است', description: 'بدون وابستگی و بدون بیلد.' });
+</script>
+```
+
+<div dir="rtl" lang="fa">
+
+**روش ۲ — نصب از گیت‌هاب:**
+
+</div>
+
+```bash
+npm install github:BehradB289/cafffe-ui
+```
+
+```js
+import 'cafffe-ui/css';
+import { initCafffe } from 'cafffe-ui';
+const cafffe = initCafffe({ roast: { initialRoast: 'medium' } });
+```
+
+<div dir="rtl" lang="fa">
+
+**روش ۳ — کلون و کپی تم‌پک:** ریپو را کلون کنید، پوشهٔ `src/` را داخل پروژه‌تان کپی کنید و فایل‌های `./src/cafffe.css` و `./src/cafffe.js` را مثل مثال بالا وصل کنید.
+
+### 🎨 استفاده از تم‌پک
+
+تم را روی `<html>` تنظیم کنید و از کلاس‌های `cafffe-` در هر جای صفحه استفاده کنید:
+
+</div>
+
+```html
+<html lang="fa" dir="rtl" data-roast="dark">  <!-- dark | medium | light -->
+
+<section class="cafffe-glass">
+  <h2 class="cafffe-h2">عنوان کارت</h2>
+  <span class="cafffe-badge">جدید</span>
+  <button class="cafffe-btn cafffe-btn--primary">ذخیره</button>
+  <button class="cafffe-btn cafffe-btn--ghost">انصراف</button>
+  <label> نام <input class="cafffe-input" placeholder="نام شما" /> </label>
+</section>
+```
+
+<div dir="rtl" lang="fa">
+
+### 🧩 کامپوننت‌ها
+
+| بخش | شامل |
+| --- | --- |
+| پایه‌ها | تم‌ها/رُست‌ها، توکن‌های OKLCH، تایپوگرافی، فاصله‌گذاری، متریال‌ها |
+| اکشن‌ها | دکمه‌ها، دکمهٔ آیکونی، بج و چیپ |
+| فرم‌ها | اینپوت، سلکت، تکست‌اریا، چک‌باکس، رادیو، سوییچ، اسلایدر، اعتبارسنجی |
+| چیدمان | کارت، پنل، سایدبار، تاپ‌بار، تب، آکاردئون، بردکرامب، صفحه‌بندی |
+| داده | جدول قابل‌مرتب‌سازی، لیست، کارت آمار، پروگرس، حالت خالی/اسکلتون |
+| بازخورد | توست، آلرت، مودال/دیالوگ، تول‌تیپ، پاپ‌اور، دراپ‌داون |
+| حرکت و فضا | فنر RK4، افکت بخار/باران/برگ (اختیاری)، Auto-Lite، کاهش حرکت |
+| آیکون‌ها | ست آیکون SVG داخلی با هیدریشن خودکار |
+
+### 📚 مثال‌ها
+
+همهٔ مثال‌ها صفحه‌های مستقل و آمادهٔ کپی هستند: [دکمه‌ها](https://behradb289.github.io/cafffe-ui/examples/buttons.html) · [کارت‌ها](https://behradb289.github.io/cafffe-ui/examples/cards.html) · [فرم‌ها](https://behradb289.github.io/cafffe-ui/examples/forms.html) · [جدول‌ها](https://behradb289.github.io/cafffe-ui/examples/tables.html) · [مودال‌ها](https://behradb289.github.io/cafffe-ui/examples/modals.html) · [توست‌ها](https://behradb289.github.io/cafffe-ui/examples/toasts.html) · [ناوبری](https://behradb289.github.io/cafffe-ui/examples/navigation.html) · [داشبورد](https://behradb289.github.io/cafffe-ui/examples/dashboard.html) · [لندینگ](https://behradb289.github.io/cafffe-ui/examples/landing.html) · [مدرسه فارسی](https://behradb289.github.io/cafffe-ui/examples/school-fa.html) · [مدرسه انگلیسی](https://behradb289.github.io/cafffe-ui/examples/school-en.html)
+
+### 🛠️ توسعه
+
+خود تم‌پک نیازی به بیلد ندارد؛ سرور توسعهٔ نمایش اختیاری است: `npm install` و سپس `npm run dev`. گیت‌هاب پیجز از **ریشهٔ شاخهٔ `main`** منتشر می‌شود و با هر پوش به `main` به‌صورت خودکار به‌روزرسانی می‌شود.
+
+### 📜 مجوز و ذکر منبع
+
+تحت **[مجوز MIT](./LICENSE)** منتشر شده است — استفاده، کپی، تغییر و ساخت اثر جدید، حتی تجاری و **با کمک ابزارهای هوش مصنوعی**، آزاد است؛ فقط لطفاً منبع را ذکر کنید:
+
+> UI theme based on **Cafffe UI** by **Behrad B2 (BehradB289)** — https://github.com/BehradB289/cafffe-ui
+
+اعلان کپی‌رایت/مجوز را در کپی‌ها نگه دارید، اثر اصلی را به نام خودتان ثبت نکنید، و توجه داشته باشید که نرم‌افزار **«همان‌طور که هست» و بدون هیچ ضمانتی** ارائه می‌شود. متن کامل در [`LICENSE`](./LICENSE) است.
+
+</div>
 
 ---
 
-## License & Attribution
+<div align="center">
 
-Released under the **MIT License** — Copyright © 2026 **Behrad B2**.
-You are free to use, modify, distribute, and build commercial or open-source projects with Cafffe UI provided the copyright notice (`Behrad B2`) and license text in [`LICENSE`](./LICENSE) are preserved.
+Made with ☕ by **[Behrad B2 (BehradB289)](https://github.com/BehradB289)**
+
+[![Live Demo](https://img.shields.io/badge/▶_LIVE_DEMO-behradb289.github.io-6F4E37?style=for-the-badge)](https://behradb289.github.io/cafffe-ui/)
+[![Star on GitHub](https://img.shields.io/badge/⭐_Star_on-GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/BehradB289/cafffe-ui)
+
+</div>
