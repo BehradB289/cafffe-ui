@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-roast="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cafffe Science Academy — School Admin Panel (LTR)</title>
+    <meta
+      name="description"
+      content="Production café-themed school management admin dashboard built with zero-dependency Cafffe UI (English LTR counterpart to the Persian RTL example)."
+    />
+    <link rel="stylesheet" href="../src/cafffe.css" />
+    <link rel="stylesheet" href="./school-app.css" />
+  </head>
+  <body>
+    <div id="school-backdrop" class="school-backdrop" data-open="false" aria-hidden="true"></div>
+
+    <div class="school-app">
+      <!-- Persistent Sidebar (Drawer on Mobile) -->
+      <aside id="school-sidebar" class="school-sidebar" data-open="false" aria-label="Academy navigation">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+          <a href="../index.html" class="school-brand" style="border:0;padding:0;flex:1;">
+            <span class="school-brand-mark" data-cafffe-icon="school" data-cafffe-icon-size="20"></span>
+            <span>
+              <span class="school-brand-title" style="display:block;">Cafffe Academy</span>
+              <span class="school-brand-sub">Admin Panel · Term 2026</span>
+            </span>
+          </a>
+          <button
+            id="school-menu-close"
+            type="button"
+            class="cafffe-btn cafffe-btn--paper cafffe-btn--sm school-menu-toggle"
+            aria-label="Close navigation"
+          >
+            <span data-cafffe-icon="close" data-cafffe-icon-size="16"></span>
+          </button>
+        </div>
+
+        <nav class="school-nav" aria-label="Dashboard sections">
+          <div class="school-nav-label">Academic Desk</div>
+          <button type="button" class="school-nav-btn" data-sidebar-tab="panel-roster" aria-current="page">
+            <span class="school-nav-btn-start">
+              <span data-cafffe-icon="users" data-cafffe-icon-size="17"></span>
+              <span>Student Ledger</span>
+            </span>
+            <span id="nav-student-count" class="cafffe-badge cafffe-badge--sprout">6</span>
+          </button>
+          <button type="button" class="school-nav-btn" data-sidebar-tab="panel-enroll" aria-current="false">
+            <span class="school-nav-btn-start">
+              <span data-cafffe-icon="plus" data-cafffe-icon-size="17"></span>
+              <span>Enroll Student</span>
+            </span>
+          </button>
+          <button type="button" class="school-nav-btn" data-sidebar-tab="panel-departments" aria-current="false">
+            <span class="school-nav-btn-start">
+              <span data-cafffe-icon="open-book" data-cafffe-icon-size="17"></span>
+              <span>Departments & FAQ</span>
+            </span>
+          </button>
+        </nav>
+
+        <nav class="school-nav" aria-label="Cafffe UI links">
+          <div class="school-nav-label">Cafffe UI Framework</div>
+          <a href="./school-fa.html" class="school-nav-btn">
+            <span class="school-nav-btn-start">
+              <span data-cafffe-icon="compass" data-cafffe-icon-size="17"></span>
+              <span>نسخه فارسی (RTL)</span>
+            </span>
+          </a>
+          <a href="../index.html" class="school-nav-btn">
+            <span class="school-nav-btn-start">
+              <span data-cafffe-icon="espresso-cup" data-cafffe-icon-size="17"></span>
+              <span>Back to Showcase</span>
+            </span>
+          </a>
+        </nav>
+
+        <!-- Opt-in Sensory Controls (OFF by default) -->
+        <div class="school-sidebar-footer">
+          <div class="cafffe-paper school-sensory-box">
+            <div class="school-sensory-title">Opt-In Atmosphere (Off by Default)</div>
+            <button
+              id="school-toggle-rain"
+              type="button"
+              class="cafffe-toggle"
+              role="switch"
+              aria-checked="false"
+            >
+              <span class="cafffe-toggle-track">
+                <span class="cafffe-toggle-goo">
+                  <span class="cafffe-toggle-anchor"></span>
+                  <span class="cafffe-toggle-anchor cafffe-toggle-anchor--end"></span>
+                  <span class="cafffe-toggle-thumb"></span>
+                </span>
+                <span class="cafffe-toggle-sheen"></span>
+              </span>
+              <span>Glass Raindrops</span>
+            </button>
+
+            <button
+              id="school-btn-audio"
+              type="button"
+              class="cafffe-btn cafffe-btn--ceramic cafffe-btn--sm"
+              aria-pressed="false"
+              style="inline-size:100%;"
+            >
+              Rain Audio Off
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <div class="school-main">
+        <header class="school-topbar">
+          <div class="school-topbar-start">
+            <button
+              id="school-menu-open"
+              type="button"
+              class="cafffe-btn cafffe-btn--ceramic cafffe-btn--sm school-menu-toggle"
+              aria-label="Open academy navigation"
+              aria-expanded="false"
+            >
+              <span data-cafffe-icon="menu" data-cafffe-icon-size="18"></span>
+            </button>
+            <div>
+              <h1 class="school-topbar-title">Cafffe Science Academy Dashboard</h1>
+              <div class="school-topbar-sub">Visual Brownian Noise · Bounded OKLCH · Zero Build Step</div>
+            </div>
+          </div>
+
+          <div class="school-topbar-actions">
+            <div class="cafffe-segment" role="group" aria-label="Select roast theme">
+              <button type="button" class="cafffe-segment-btn" data-roast-btn="dark" aria-pressed="true">Dark</button>
+              <button type="button" class="cafffe-segment-btn" data-roast-btn="medium" aria-pressed="false">Medium</button>
+              <button type="button" class="cafffe-segment-btn" data-roast-btn="light" aria-pressed="false">Light</button>
+            </div>
+            <a href="./school-fa.html" class="cafffe-btn cafffe-btn--paper cafffe-btn--sm">فارسی · RTL</a>
+          </div>
+        </header>
+
+        <main class="school-content">
+          <!-- KPI Stat Cards -->
+          <section class="school-stats-grid" aria-label="Academy KPIs">
+            <article class="cafffe-paper school-stat-card">
+              <div class="school-stat-head">
+                <span>Total Students</span>
+                <span class="cafffe-badge cafffe-badge--sprout">Spring Term</span>
+              </div>
+              <div id="stat-total-students" class="school-stat-value">6</div>
+              <div class="school-stat-foot">Grades 10, 11, and 12</div>
+            </article>
+
+            <article class="cafffe-ceramic school-stat-card">
+              <div class="school-stat-head">
+                <span>Honors Scholars</span>
+                <span class="cafffe-badge cafffe-badge--honey">GPA 19+</span>
+              </div>
+              <div id="stat-honors-count" class="school-stat-value">3</div>
+              <div class="school-stat-foot">Eligible for library fellowship</div>
+            </article>
+
+            <article class="cafffe-paper school-stat-card">
+              <div class="school-stat-head">
+                <span>Average GPA</span>
+                <span class="cafffe-badge cafffe-badge--rain">Out of 20</span>
+              </div>
+              <div id="stat-avg-gpa" class="school-stat-value">18.38</div>
+              <div class="cafffe-progress" aria-label="Average GPA progress">
+                <div id="stat-gpa-bar" class="cafffe-progress-bar" style="inline-size:91.9%;"></div>
+              </div>
+            </article>
+
+            <article class="cafffe-ceramic school-stat-card">
+              <div class="school-stat-head">
+                <span>Attendance Rate</span>
+                <span class="cafffe-badge cafffe-badge--sprout">Steady</span>
+              </div>
+              <div id="stat-avg-attendance" class="school-stat-value">93%</div>
+              <div class="cafffe-progress cafffe-progress--honey" aria-label="Attendance progress">
+                <div id="stat-attendance-bar" class="cafffe-progress-bar" style="inline-size:93%;"></div>
+              </div>
+            </article>
+          </section>
+
+          <!-- Main Tabs -->
+          <div class="cafffe-tabs" data-cafffe-tabs>
+            <div class="cafffe-tablist" role="tablist" aria-label="Admin sections">
+              <span class="cafffe-tab-indicator" aria-hidden="true"></span>
+              <button type="button" class="cafffe-tab" role="tab" aria-selected="true" aria-controls="panel-roster" id="tab-roster">
+                <span data-cafffe-icon="users" data-cafffe-icon-size="16"></span>
+                <span>Student Roster</span>
+              </button>
+              <button type="button" class="cafffe-tab" role="tab" aria-selected="false" aria-controls="panel-enroll" id="tab-enroll">
+                <span data-cafffe-icon="plus" data-cafffe-icon-size="16"></span>
+                <span>Enroll Student</span>
+              </button>
+              <button type="button" class="cafffe-tab" role="tab" aria-selected="false" aria-controls="panel-departments" id="tab-departments">
+                <span data-cafffe-icon="open-book" data-cafffe-icon-size="16"></span>
+                <span>Departments & FAQ</span>
+              </button>
+            </div>
+
+            <!-- Tab 1: Sticky Sortable Data Table -->
+            <section id="panel-roster" class="cafffe-tab-panel" role="tabpanel" aria-labelledby="tab-roster">
+              <div class="cafffe-paper school-panel">
+                <div class="school-toolbar">
+                  <div class="school-filter-group">
+                    <div class="school-search-box">
+                      <span class="school-search-icon" data-cafffe-icon="search" data-cafffe-icon-size="16"></span>
+                      <input
+                        id="student-search-input"
+                        type="search"
+                        class="cafffe-control"
+                        placeholder="Search by student name, ID, or track..."
+                        aria-label="Search students"
+                      />
+                    </div>
+
+                    <select id="student-grade-filter" class="cafffe-select" style="inline-size:auto;min-inline-size:8.5rem;" aria-label="Filter by grade">
+                      <option value="all">All Grades</option>
+                      <option value="10">Grade 10</option>
+                      <option value="11">Grade 11</option>
+                      <option value="12">Grade 12</option>
+                    </select>
+
+                    <select id="student-status-filter" class="cafffe-select" style="inline-size:auto;min-inline-size:9.5rem;" aria-label="Filter by status">
+                      <option value="all">All Statuses</option>
+                      <option value="honors">Honors</option>
+                      <option value="active">Active</option>
+                      <option value="review">Advisor Review</option>
+                    </select>
+                  </div>
+
+                  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;">
+                    <span id="roster-count-badge" class="cafffe-badge cafffe-badge--neutral">6 students</span>
+                    <div class="cafffe-segment" role="group" aria-label="Preview table states">
+                      <button type="button" class="cafffe-segment-btn" data-roster-state="ready" aria-pressed="true">Live</button>
+                      <button type="button" class="cafffe-segment-btn" data-roster-state="loading" aria-pressed="false">Skeleton</button>
+                      <button type="button" class="cafffe-segment-btn" data-roster-state="empty" aria-pressed="false">Empty</button>
+                      <button type="button" class="cafffe-segment-btn" data-roster-state="error" aria-pressed="false">Error</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="students-state-host" hidden></div>
+
+                <div id="students-table-wrap" class="cafffe-table-wrap">
+                  <table class="cafffe-table">
+                    <thead>
+                      <tr>
+                        <th data-student-sort="name" aria-sort="none">
+                          <button type="button" class="cafffe-sort-btn">
+                            <span>Student</span>
+                            <span class="cafffe-sort-icon" data-cafffe-icon="sort" data-cafffe-icon-size="14"></span>
+                          </button>
+                        </th>
+                        <th data-student-sort="grade" aria-sort="none">
+                          <button type="button" class="cafffe-sort-btn">
+                            <span>Grade</span>
+                            <span class="cafffe-sort-icon" data-cafffe-icon="sort" data-cafffe-icon-size="14"></span>
+                          </button>
+                        </th>
+                        <th data-student-sort="track" aria-sort="none">
+                          <button type="button" class="cafffe-sort-btn">
+                            <span>Track</span>
+                            <span class="cafffe-sort-icon" data-cafffe-icon="sort" data-cafffe-icon-size="14"></span>
+                          </button>
+                        </th>
+                        <th data-student-sort="gpa" aria-sort="descending">
+                          <button type="button" class="cafffe-sort-btn">
+                            <span>GPA</span>
+                            <span class="cafffe-sort-icon" data-cafffe-icon="sort" data-cafffe-icon-size="14"></span>
+                          </button>
+                        </th>
+                        <th data-student-sort="attendance" aria-sort="none">
+                          <button type="button" class="cafffe-sort-btn">
+                            <span>Attendance</span>
+                            <span class="cafffe-sort-icon" data-cafffe-icon="sort" data-cafffe-icon-size="14"></span>
+                          </button>
+                        </th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="students-table-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
+            <!-- Tab 2: Full Validated Enrollment Form -->
+            <section id="panel-enroll" class="cafffe-tab-panel" role="tabpanel" aria-labelledby="tab-enroll" hidden>
+              <div class="cafffe-paper school-panel">
+                <div>
+                  <h2 class="cafffe-h2" style="margin-block-end:0.35rem;">Enroll New Student</h2>
+                  <p class="cafffe-prose">
+                    Every field supports keyboard navigation, WCAG AA contrast across all three roasts, and inline validation alerts.
+                  </p>
+                </div>
+
+                <div id="add-student-alert" class="cafffe-alert cafffe-alert--berry" role="alert" hidden>
+                  <span class="cafffe-alert-icon" data-cafffe-icon="alert" data-cafffe-icon-size="18"></span>
+                  <div class="cafffe-alert-body">
+                    <div class="cafffe-alert-title">Please resolve form errors</div>
+                    <p class="cafffe-alert-desc">One or more required fields are incomplete or outside valid bounds.</p>
+                  </div>
+                </div>
+
+                <form id="add-student-form" class="school-form-grid" novalidate>
+                  <div class="cafffe-field" data-field="fullName">
+                    <label class="cafffe-label" for="en-fullName">
+                      Full Name <span class="cafffe-required" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      id="en-fullName"
+                      name="fullName"
+                      type="text"
+                      class="cafffe-control"
+                      placeholder="e.g. Yasaman Amiri"
+                      aria-describedby="en-fullName-help en-fullName-err"
+                    />
+                    <span id="en-fullName-help" class="cafffe-helper">Student legal name as listed in academy records</span>
+                    <span id="en-fullName-err" class="cafffe-error-msg" data-error-for="fullName" role="alert" hidden></span>
+                  </div>
+
+                  <div class="cafffe-field" data-field="gpa">
+                    <label class="cafffe-label" for="en-gpa">
+                      Previous Term GPA <span class="cafffe-required" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      id="en-gpa"
+                      name="gpa"
+                      type="number"
+                      step="0.05"
+                      min="0"
+                      max="20"
+                      class="cafffe-control"
+                      placeholder="e.g. 19.25"
+                      aria-describedby="en-gpa-help en-gpa-err"
+                    />
+                    <span id="en-gpa-help" class="cafffe-helper">GPA 19.00 or higher automatically grants Honors status.</span>
+                    <span id="en-gpa-err" class="cafffe-error-msg" data-error-for="gpa" role="alert" hidden></span>
+                  </div>
+
+                  <div class="cafffe-field" data-field="grade">
+                    <label class="cafffe-label" for="en-grade">
+                      Grade Level <span class="cafffe-required" aria-hidden="true">*</span>
+                    </label>
+                    <select id="en-grade" name="grade" class="cafffe-select" aria-describedby="en-grade-err">
+                      <option value="">Select grade...</option>
+                      <option value="10">Grade 10</option>
+                      <option value="11">Grade 11</option>
+                      <option value="12">Grade 12</option>
+                    </select>
+                    <span id="en-grade-err" class="cafffe-error-msg" data-error-for="grade" role="alert" hidden></span>
+                  </div>
+
+                  <fieldset class="cafffe-field" data-field="track" style="border:0;padding:0;margin:0;">
+                    <legend class="cafffe-label" style="margin-block-end:0.45rem;">
+                      Academic Track <span class="cafffe-required" aria-hidden="true">*</span>
+                    </legend>
+                    <div class="cafffe-choice-group cafffe-choice-group--inline">
+                      <label class="cafffe-radio">
+                        <input type="radio" name="track" value="math" />
+                        <span>Mathematics</span>
+                      </label>
+                      <label class="cafffe-radio">
+                        <input type="radio" name="track" value="science" />
+                        <span>Sciences</span>
+                      </label>
+                      <label class="cafffe-radio">
+                        <input type="radio" name="track" value="humanities" />
+                        <span>Humanities</span>
+                      </label>
+                    </div>
+                    <span class="cafffe-error-msg" data-error-for="track" role="alert" hidden></span>
+                  </fieldset>
+
+                  <div class="cafffe-field school-form-full">
+                    <span class="cafffe-label">Campus Facilities & Privileges</span>
+                    <div class="cafffe-choice-group cafffe-choice-group--inline">
+                      <label class="cafffe-checkbox">
+                        <input type="checkbox" name="perks" value="library" checked />
+                        <span>Café Library Pass</span>
+                      </label>
+                      <label class="cafffe-checkbox">
+                        <input type="checkbox" name="perks" value="lab" />
+                        <span>Research Greenhouse Access</span>
+                      </label>
+                      <label class="cafffe-checkbox">
+                        <input type="checkbox" name="perks" value="scholarship" />
+                        <span>Merit Fellowship Review</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="cafffe-field school-form-full" data-field="notes">
+                    <label class="cafffe-label" for="en-notes">
+                      Advisor Notes <span class="cafffe-required" aria-hidden="true">*</span>
+                    </label>
+                    <textarea
+                      id="en-notes"
+                      name="notes"
+                      class="cafffe-textarea"
+                      rows="3"
+                      placeholder="Research interests, mentorship goals, or academic distinctions..."
+                      aria-describedby="en-notes-err"
+                    ></textarea>
+                    <span id="en-notes-err" class="cafffe-error-msg" data-error-for="notes" role="alert" hidden></span>
+                  </div>
+
+                  <div class="school-form-full" style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+                    <button type="submit" class="cafffe-btn cafffe-btn--primary">
+                      <span data-cafffe-icon="check-sprout" data-cafffe-icon-size="16"></span>
+                      <span>Enroll in Ledger</span>
+                    </button>
+                    <button type="reset" class="cafffe-btn cafffe-btn--paper">Reset Form</button>
+                  </div>
+                </form>
+              </div>
+            </section>
+
+            <!-- Tab 3: Departments & Accordion -->
+            <section id="panel-departments" class="cafffe-tab-panel" role="tabpanel" aria-labelledby="tab-departments" hidden>
+              <div style="display:flex;flex-direction:column;gap:1.25rem;">
+                <div class="school-dept-grid">
+                  <article class="cafffe-paper school-dept-card">
+                    <div class="school-dept-head">
+                      <h3 class="cafffe-h3" style="margin:0;">Mathematics Dept.</h3>
+                      <span class="cafffe-badge cafffe-badge--sprout">88% Syllabus</span>
+                    </div>
+                    <div class="cafffe-progress">
+                      <div class="cafffe-progress-bar" style="inline-size:88%;"></div>
+                    </div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;">
+                      <div class="cafffe-avatar-group">
+                        <span class="cafffe-avatar cafffe-avatar--sm">SR</span>
+                        <span class="cafffe-avatar cafffe-avatar--sm">PH</span>
+                        <span class="cafffe-avatar cafffe-avatar--sm">+4</span>
+                      </div>
+                      <span class="cafffe-meta">Algorithms Lab</span>
+                    </div>
+                  </article>
+
+                  <article class="cafffe-ceramic school-dept-card">
+                    <div class="school-dept-head">
+                      <h3 class="cafffe-h3" style="margin:0;">Natural Sciences</h3>
+                      <span class="cafffe-badge cafffe-badge--honey">76% Syllabus</span>
+                    </div>
+                    <div class="cafffe-progress cafffe-progress--honey">
+                      <div class="cafffe-progress-bar" style="inline-size:76%;"></div>
+                    </div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;">
+                      <div class="cafffe-avatar-group">
+                        <span class="cafffe-avatar cafffe-avatar--sm">AM</span>
+                        <span class="cafffe-avatar cafffe-avatar--sm">MS</span>
+                      </div>
+                      <span class="cafffe-meta">Botany Conservatory</span>
+                    </div>
+                  </article>
+
+                  <article class="cafffe-paper school-dept-card">
+                    <div class="school-dept-head">
+                      <h3 class="cafffe-h3" style="margin:0;">Humanities</h3>
+                      <span class="cafffe-badge cafffe-badge--rain">Syncing Grades</span>
+                    </div>
+                    <div class="cafffe-progress cafffe-progress--indeterminate" aria-label="Syncing grades">
+                      <div class="cafffe-progress-bar"></div>
+                    </div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;">
+                      <div class="cafffe-avatar-group">
+                        <span class="cafffe-avatar cafffe-avatar--sm">NK</span>
+                        <span class="cafffe-avatar cafffe-avatar--sm">KN</span>
+                      </div>
+                      <span class="cafffe-meta">Literary Folio</span>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="cafffe-accordion" data-cafffe-accordion>
+                  <div class="cafffe-accordion-item" data-open="true">
+                    <button type="button" class="cafffe-accordion-trigger" aria-expanded="true" aria-controls="acc-en-1" id="acc-en-btn-1">
+                      <span>Why use Visual Brownian Noise for an everyday school dashboard?</span>
+                      <span class="cafffe-accordion-chevron" data-cafffe-icon="chevron-down" data-cafffe-icon-size="16"></span>
+                    </button>
+                    <div id="acc-en-1" class="cafffe-accordion-panel" role="region" aria-labelledby="acc-en-btn-1">
+                      <div class="cafffe-accordion-body">
+                        Bounding OKLCH luminance away from pure #000000 and #FFFFFF reduces screen glare during long grading and advising sessions while preserving WCAG AA text legibility across Dark, Medium, and Light roasts.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="cafffe-accordion-item" data-open="false">
+                    <button type="button" class="cafffe-accordion-trigger" aria-expanded="false" aria-controls="acc-en-2" id="acc-en-btn-2">
+                      <span>How do opt-in sensory effects and Auto-Lite protect mobile battery life?</span>
+                      <span class="cafffe-accordion-chevron" data-cafffe-icon="chevron-down" data-cafffe-icon-size="16"></span>
+                    </button>
+                    <div id="acc-en-2" class="cafffe-accordion-panel" role="region" aria-labelledby="acc-en-btn-2">
+                      <div class="cafffe-accordion-body">
+                        Rain audio, glass droplets, and 3D scenes stay completely off by default (0% idle CPU/GPU). On mobile or low-core hardware, Auto-Lite trims backdrop blur and drop cadence while respecting <code>prefers-reduced-motion</code>.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="./school-app.js"></script>
+  </body>
+</html>

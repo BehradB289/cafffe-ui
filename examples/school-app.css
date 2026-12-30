@@ -1,0 +1,439 @@
+/**
+ * Cafffe UI (v1.1) — School Management Admin Panel Layout (100% Logical CSS for Native RTL & LTR)
+ * Zero dependencies, zero build step. Works directly on GitHub Pages.
+ */
+
+@layer cafffe.utilities {
+  .school-app {
+    position: relative;
+    z-index: 2;
+    min-block-size: 100dvh;
+    display: grid;
+    grid-template-columns: 16.5rem minmax(0, 1fr);
+    background: var(--cafffe-canvas);
+  }
+
+  /* ========================================================================
+     SIDEBAR (Logical inline-start — automatically right in RTL, left in LTR)
+     ======================================================================== */
+  .school-sidebar {
+    position: sticky;
+    inset-block-start: 0;
+    block-size: 100dvh;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.35rem 1.15rem;
+    background: var(--cafffe-canvas-elevated);
+    border-inline-end: 1px solid var(--cafffe-border);
+    overflow-y: auto;
+    z-index: 50;
+  }
+
+  .school-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-block-end: 1rem;
+    border-block-end: 1px solid var(--cafffe-border);
+    text-decoration: none;
+    color: var(--cafffe-ink);
+  }
+
+  .school-brand-mark {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2.4rem;
+    block-size: 2.4rem;
+    border-radius: var(--cafffe-radius-sm);
+    background: color-mix(in oklch, var(--cafffe-leaf) 22%, var(--cafffe-ceramic-surface));
+    border: 1px solid color-mix(in oklch, var(--cafffe-leaf) 48%, var(--cafffe-border));
+    color: var(--cafffe-leaf);
+    flex-shrink: 0;
+  }
+
+  .school-brand-title {
+    font-family: var(--cafffe-font-serif);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .school-brand-sub {
+    font-size: 0.76rem;
+    color: var(--cafffe-ink-subtle);
+  }
+
+  .school-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .school-nav-label {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--cafffe-ink-subtle);
+    padding-inline: 0.65rem;
+    margin-block-end: 0.25rem;
+  }
+
+  .school-nav-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    inline-size: 100%;
+    padding-block: 0.6rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--cafffe-radius-sm);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--cafffe-ink-muted);
+    font-family: var(--cafffe-font-sans);
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-align: start;
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+      background-color 160ms ease,
+      color 160ms ease,
+      border-color 160ms ease;
+  }
+
+  .school-nav-btn:hover {
+    background: color-mix(in oklch, var(--cafffe-paper-surface) 75%, transparent);
+    color: var(--cafffe-ink);
+  }
+
+  .school-nav-btn[aria-current="page"] {
+    background: color-mix(in oklch, var(--cafffe-leaf) 16%, var(--cafffe-ceramic-surface));
+    border-color: color-mix(in oklch, var(--cafffe-leaf) 44%, var(--cafffe-border));
+    color: var(--cafffe-ink);
+    font-weight: 600;
+  }
+
+  .school-nav-btn-start {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .school-sidebar-footer {
+    margin-block-start: auto;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--cafffe-border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .school-sensory-box {
+    padding: 0.8rem 0.85rem;
+    border-radius: var(--cafffe-radius-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .school-sensory-title {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--cafffe-ink-muted);
+  }
+
+  .school-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    background: color-mix(in oklch, var(--cafffe-canvas-deep) 64%, transparent);
+  }
+
+  .school-backdrop[data-open="true"] {
+    display: block;
+  }
+
+  /* ========================================================================
+     MAIN WORKSPACE & TOP BAR
+     ======================================================================== */
+  .school-main {
+    min-inline-size: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .school-topbar {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 30;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem 1.25rem;
+    padding-block: 0.85rem;
+    padding-inline: clamp(1rem, 2.5vw, 2rem);
+    background: color-mix(in oklch, var(--cafffe-canvas) 88%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-block-end: 1px solid var(--cafffe-border);
+  }
+
+  [data-cafffe-perf="lite"] .school-topbar {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--cafffe-canvas);
+  }
+
+  .school-topbar-start {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-inline-size: 0;
+  }
+
+  .school-menu-toggle {
+    display: none;
+  }
+
+  .school-topbar-title {
+    font-family: var(--cafffe-font-serif);
+    font-size: 1.18rem;
+    font-weight: 600;
+    color: var(--cafffe-ink);
+    margin: 0;
+    line-height: 1.25;
+  }
+
+  .school-topbar-sub {
+    font-size: 0.78rem;
+    color: var(--cafffe-ink-subtle);
+  }
+
+  .school-topbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .school-content {
+    padding-block: clamp(1.25rem, 2.5vw, 2rem);
+    padding-inline: clamp(1rem, 2.5vw, 2rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-inline-size: 82rem;
+    inline-size: 100%;
+    margin-inline: auto;
+  }
+
+  /* ========================================================================
+     KPI STATS ROW
+     ======================================================================== */
+  .school-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .school-stat-card {
+    padding: 1.15rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .school-stat-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    color: var(--cafffe-ink-muted);
+  }
+
+  .school-stat-value {
+    font-family: var(--cafffe-font-serif);
+    font-size: 1.75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--cafffe-ink);
+    line-height: 1.15;
+  }
+
+  .school-stat-foot {
+    font-size: 0.78rem;
+    color: var(--cafffe-ink-subtle);
+  }
+
+  /* ========================================================================
+     PANELS, FILTERS, TABLE & FORM
+     ======================================================================== */
+  .school-panel {
+    padding: clamp(1.1rem, 2.2vw, 1.6rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .school-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+  }
+
+  .school-filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    flex: 1 1 20rem;
+  }
+
+  .school-search-box {
+    position: relative;
+    flex: 1 1 14rem;
+    min-inline-size: 12rem;
+  }
+
+  .school-search-box .cafffe-control {
+    padding-inline-start: 2.35rem;
+  }
+
+  .school-search-icon {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 0.75rem;
+    transform: translateY(-50%);
+    color: var(--cafffe-ink-subtle);
+    pointer-events: none;
+    display: inline-flex;
+  }
+
+  .school-student-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .school-student-name {
+    font-weight: 600;
+    color: var(--cafffe-ink);
+    line-height: 1.3;
+  }
+
+  .school-student-id {
+    font-family: var(--cafffe-font-mono);
+    font-size: 0.75rem;
+    color: var(--cafffe-ink-subtle);
+  }
+
+  .school-progress-cell {
+    min-inline-size: 6.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .school-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem 1.35rem;
+  }
+
+  .school-form-full {
+    grid-column: 1 / -1;
+  }
+
+  .school-dept-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .school-dept-card {
+    padding: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .school-dept-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  /* ========================================================================
+     RESPONSIVE BREAKPOINTS (Zero horizontal overflow at 390px mobile RTL/LTR)
+     ======================================================================== */
+  @media (max-width: 1120px) {
+    .school-stats-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .school-dept-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 900px) {
+    .school-app {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .school-menu-toggle {
+      display: inline-flex;
+    }
+
+    .school-sidebar {
+      position: fixed;
+      inset-block: 0;
+      inset-inline-start: 0;
+      inline-size: min(17.5rem, 84vw);
+      transform: translateX(-105%);
+      transition: transform 280ms var(--cafffe-ease-viscous);
+      box-shadow: 0 24px 56px -14px var(--cafffe-shadow-contact);
+    }
+
+    [dir="rtl"] .school-sidebar {
+      transform: translateX(105%);
+    }
+
+    .school-sidebar[data-open="true"] {
+      transform: translateX(0);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .school-stats-grid,
+    .school-form-grid,
+    .school-dept-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .school-topbar {
+      padding-inline: 0.85rem;
+    }
+
+    .school-content {
+      padding-inline: 0.85rem;
+    }
+
+    .school-filter-group {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .school-search-box {
+      min-inline-size: 0;
+      inline-size: 100%;
+    }
+  }
+}

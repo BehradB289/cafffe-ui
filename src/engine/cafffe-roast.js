@@ -38,12 +38,15 @@ export class CafffeRoastEngine {
     this.circadianTimer = null;
     this.listeners = new Set();
 
+    const docDir = this.root?.getAttribute?.('dir');
+    this.syncDirectionFromStorage = Boolean(options.syncDirectionFromStorage);
+
     this.state = {
       roast: options.initialRoast || 'dark',
       circadian: Boolean(options.circadian),
       warmth: typeof options.warmth === 'number' ? options.warmth : 0,
       steam: typeof options.steam === 'number' ? options.steam : 0.72,
-      dir: options.dir || 'ltr',
+      dir: options.dir || (docDir === 'rtl' || docDir === 'ltr' ? docDir : 'ltr'),
     };
 
     if (this.root) {
@@ -63,7 +66,9 @@ export class CafffeRoastEngine {
       if (typeof saved.circadian === 'boolean') this.state.circadian = saved.circadian;
       if (typeof saved.warmth === 'number') this.state.warmth = clamp(saved.warmth, -10, 10);
       if (typeof saved.steam === 'number') this.state.steam = clamp(saved.steam, 0, 1.5);
-      if (saved.dir === 'ltr' || saved.dir === 'rtl') this.state.dir = saved.dir;
+      if (this.syncDirectionFromStorage && (saved.dir === 'ltr' || saved.dir === 'rtl')) {
+        this.state.dir = saved.dir;
+      }
     } catch {
       // Ignore storage unavailability in sandboxed iframes
     }

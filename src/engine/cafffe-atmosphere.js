@@ -1,18 +1,78 @@
 /**
- * Cafffe UI (v1.0) — PACK 4: Living Rain, Dappled Foliage & Thermal Condensation Engine
- * Modular atmospheric controller with independent toggles:
- *   1. Dappled Botanical Shadows — slow-breathing organic leaf shadow blobs drifting across the viewport
- *   2. Ambient Glass Raindrops   — physically believable peripheral droplets with refraction highlights
- *   3. Interactive Thermal Finger-Wipe — clears a warm halo on .cafffe-condensation cards, re-condenses in ~2.5s
- *   4. Idle Living Breath        — subtle --cafffe-dew-angle specular drift when idle
+ * Cafffe UI (v1.1) — PACK 4: Optional Living Rain, Dappled Foliage & Auto-Lite Engine
+ * All ambient visual effects (rain, foliage, idle breath) are OFF by default and activate
+ * only when the user explicitly opts in. Automatically scales down on mobile / low-power
+ * devices and strictly honors prefers-reduced-motion.
  */
+
+/**
+ * Pure device-capability & motion-preference detector (unit-testable without DOM).
+ * @param {{
+ *   prefersReducedMotion?: boolean;
+ *   viewportWidth?: number;
+ *   hardwareConcurrency?: number;
+ *   deviceMemory?: number;
+ *   saveData?: boolean;
+ * }} [env]
+ */
+export function detectDeviceProfile(env) {
+  const hasWindow = typeof window !== 'undefined';
+  const nav = typeof navigator !== 'undefined' ? navigator : {};
+
+  const reducedMotion =
+    typeof env?.prefersReducedMotion === 'boolean'
+      ? env.prefersReducedMotion
+      : hasWindow &&
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const viewportWidth =
+    typeof env?.viewportWidth === 'number'
+      ? env.viewportWidth
+      : hasWindow
+        ? window.innerWidth
+        : 1440;
+
+  const hardwareConcurrency =
+    typeof env?.hardwareConcurrency === 'number'
+      ? env.hardwareConcurrency
+      : typeof nav.hardwareConcurrency === 'number'
+        ? nav.hardwareConcurrency
+        : 8;
+
+  const deviceMemory =
+    typeof env?.deviceMemory === 'number'
+      ? env.deviceMemory
+      : typeof nav.deviceMemory === 'number'
+        ? nav.deviceMemory
+        : 8;
+
+  const saveData =
+    typeof env?.saveData === 'boolean'
+      ? env.saveData
+      : Boolean(nav.connection && nav.connection.saveData);
+
+  const reasons = [];
+  if (reducedMotion) reasons.push('prefers-reduced-motion');
+  if (viewportWidth < 768) reasons.push('mobile-viewport');
+  if (hardwareConcurrency > 0 && hardwareConcurrency <= 4) reasons.push('low-cpu');
+  if (deviceMemory > 0 && deviceMemory <= 4) reasons.push('low-memory');
+  if (saveData) reasons.push('save-data');
+
+  return {
+    liteMode: reasons.length > 0,
+    reducedMotion,
+    reasons,
+  };
+}
 
 export class CafffeAtmosphereEngine {
   constructor(options = {}) {
+    // Strictly opt-in by default — 0% background CPU/GPU cost until requested.
     this.state = {
-      rain: options.rain ?? true,
-      foliage: options.foliage ?? true,
-      breath: options.breath ?? true,
+      rain: options.rain ?? false,
+      foliage: options.foliage ?? false,
+      breath: options.breath ?? false,
     };
 
     this.root = typeof document !== 'undefined' ? document.documentElement : null;
@@ -23,18 +83,23 @@ export class CafffeAtmosphereEngine {
 
     this.drops = [];
     this.rafId = null;
+    this.timerId = null;
     this.lastTime = 0;
     this.lastRainDraw = 0;
     this.lastBreathDraw = 0;
     this.elapsed = 0;
-    this.lastInteraction = performance.now();
+    this.lastInteraction = typeof performance !== 'undefined' ? performance.now() : 0;
     this.condensationCards = new Map();
     this.listeners = new Set();
+    this.deviceProfile = detectDeviceProfile();
 
     if (typeof document !== 'undefined') {
-      this._mountLayers();
+      this._syncPerfAttribute();
       this._bindEvents();
       this.refreshCondensationCards();
+      if (this.state.rain || this.state.foliage) {
+        this._ensureLayersMounted();
+      }
       this._syncLoop();
     }
   }
@@ -47,8 +112,22 @@ export class CafffeAtmosphereEngine {
     );
   }
 
-  _mountLayers() {
-    let existing = document.getElementById('cafffe-atmosphere-layer');
+  getDeviceProfile() {
+    this.deviceProfile = detectDeviceProfile();
+    return { ...this.deviceProfile, reasons: [...this.deviceProfile.reasons] };
+  }
+
+  _syncPerfAttribute() {
+    this.deviceProfile = detectDeviceProfile();
+    if (this.root) {
+      this.root.dataset.cafffePerf = this.deviceProfile.liteMode ? 'lite' : 'full';
+    }
+  }
+
+  _ensureLayersMounted() {
+    if (this.layerEl || typeof document === 'undefined') return;
+
+    const existing = document.getElementById('cafffe-atmosphere-layer');
     if (existing) existing.remove();
 
     const layer = document.createElement('div');
@@ -92,7 +171,8 @@ export class CafffeAtmosphereEngine {
 
   _resizeCanvas() {
     if (!this.rainCanvas || typeof window === 'undefined') return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const maxDpr = this.deviceProfile.liteMode ? 1 : 1.5;
+    const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
     const w = window.innerWidth;
     const h = window.innerHeight;
     this.rainCanvas.width = Math.max(1, Math.floor(w * dpr));
@@ -105,7 +185,7 @@ export class CafffeAtmosphereEngine {
   _seedDrops() {
     const w = typeof window !== 'undefined' ? window.innerWidth : 1440;
     const h = typeof window !== 'undefined' ? window.innerHeight : 900;
-    const count = w < 640 ? 8 : 24;
+    const count = this.deviceProfile.liteMode || w < 640 ? 6 : 20;
     this.drops = [];
     for (let i = 0; i < count; i++) {
       this.drops.push(this._makeDrop(w, h, true));
@@ -122,17 +202,17 @@ export class CafffeAtmosphereEngine {
       ? pad + Math.random() * edgeBand
       : w - pad - Math.random() * edgeBand;
 
-    const r = (isNarrow ? 1.3 : 1.6) + Math.random() * (isNarrow ? 1.8 : 2.8);
+    const r = (isNarrow ? 1.3 : 1.6) + Math.random() * (isNarrow ? 1.7 : 2.6);
     return {
       x,
       y: randomY ? Math.random() * h : -12 - Math.random() * 80,
       r,
-      vy: 14 + Math.random() * 26,
+      vy: 14 + Math.random() * 24,
       stallTimer: Math.random() * 2.4,
       stalling: Math.random() < 0.45,
       wobblePhase: Math.random() * Math.PI * 2,
       trail: [],
-      alpha: (isNarrow ? 0.16 : 0.24) + Math.random() * (isNarrow ? 0.16 : 0.26),
+      alpha: (isNarrow ? 0.16 : 0.24) + Math.random() * (isNarrow ? 0.15 : 0.24),
     };
   }
 
@@ -142,7 +222,7 @@ export class CafffeAtmosphereEngine {
     }
     if (this.rainCanvas) {
       this.rainCanvas.style.opacity = this.state.rain ? '1' : '0';
-      if (!this.state.rain && this.rainCtx) {
+      if (!this.state.rain && this.rainCtx && typeof window !== 'undefined') {
         this.rainCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
       }
     }
@@ -151,8 +231,11 @@ export class CafffeAtmosphereEngine {
 
   _bindEvents() {
     this._onResize = () => {
-      this._resizeCanvas();
-      this._seedDrops();
+      this._syncPerfAttribute();
+      if (this.rainCanvas) {
+        this._resizeCanvas();
+        this._seedDrops();
+      }
     };
     this._onVisibility = () => {
       if (document.hidden) {
@@ -195,12 +278,13 @@ export class CafffeAtmosphereEngine {
         fogLayer,
         x: 50,
         y: 50,
-        clarity: 0, // 0 = full warm fog, 1 = fully wiped clear halo
+        clarity: 0,
         lastTouch: 0,
         hovering: false,
       };
 
       const onPointerMove = (e) => {
+        if (this.prefersReducedMotion()) return;
         const rect = card.getBoundingClientRect();
         if (rect.width <= 0 || rect.height <= 0) return;
         record.x = ((e.clientX - rect.left) / rect.width) * 100;
@@ -287,10 +371,11 @@ export class CafffeAtmosphereEngine {
     this.elapsed += dt;
 
     const now = performance.now();
+    const rainInterval = this.deviceProfile.liteMode ? 56 : 33;
 
-    // 1. Update peripheral glass raindrops at a calm ~30fps cadence
-    if (this.state.rain && this.rainCtx && now - this.lastRainDraw >= 33) {
-      const rainDt = this.lastRainDraw ? Math.min((now - this.lastRainDraw) / 1000, 0.08) : 1 / 30;
+    // 1. Update peripheral glass raindrops (auto-throttled in liteMode)
+    if (this.state.rain && this.rainCtx && now - this.lastRainDraw >= rainInterval) {
+      const rainDt = this.lastRainDraw ? Math.min((now - this.lastRainDraw) / 1000, 0.1) : 1 / 30;
       this.lastRainDraw = now;
       this._renderRain(rainDt);
     }
@@ -301,14 +386,19 @@ export class CafffeAtmosphereEngine {
         rec.clarity = Math.min(1, rec.clarity + dt * 4.2);
         this._applyCondensationStyle(rec);
       } else if (rec.clarity > 0) {
-        // Organic exponential return over ~2.5 seconds
         rec.clarity = Math.max(0, rec.clarity - dt / 2.5);
         this._applyCondensationStyle(rec);
       }
     }
 
-    // 3. Idle Living Breath: gentle specular dew-angle drift when user is truly idle (>3s)
-    if (this.state.breath && this.root && now - this.lastInteraction > 3000 && now - this.lastBreathDraw >= 900) {
+    // 3. Idle Living Breath: gentle specular dew-angle drift when opted in and idle (>3s)
+    if (
+      this.state.breath &&
+      !this.deviceProfile.liteMode &&
+      this.root &&
+      now - this.lastInteraction > 3000 &&
+      now - this.lastBreathDraw >= 900
+    ) {
       this.lastBreathDraw = now;
       const angle = 132 + Math.sin(this.elapsed * 0.35) * 7.5;
       this.root.style.setProperty('--cafffe-dew-angle', `${angle.toFixed(1)}deg`);
@@ -318,12 +408,13 @@ export class CafffeAtmosphereEngine {
       if (this._hasActiveCondensation()) {
         this.rafId = requestAnimationFrame(this._tick);
       } else {
+        const delay = this.deviceProfile.liteMode ? 72 : 48;
         this.timerId = window.setTimeout(() => {
           this.timerId = null;
           if (this._needsLoop()) {
             this.rafId = requestAnimationFrame(this._tick);
           }
-        }, 48);
+        }, delay);
       }
     }
   };
@@ -337,6 +428,7 @@ export class CafffeAtmosphereEngine {
     const isLight = this.root?.dataset.roast === 'light';
     const bodyColor = isLight ? 'rgba(128, 104, 84,' : 'rgba(236, 224, 206,';
     const highlightColor = isLight ? 'rgba(250, 246, 238,' : 'rgba(246, 238, 224,';
+    const maxTrail = this.deviceProfile.liteMode ? 3 : 7;
 
     for (let i = 0; i < this.drops.length; i++) {
       const d = this.drops[i];
@@ -350,12 +442,11 @@ export class CafffeAtmosphereEngine {
         const prevY = d.y;
         d.y += d.vy * dt;
         d.x += Math.sin(this.elapsed * 1.4 + d.wobblePhase) * 0.14;
-        if (Math.abs(d.y - prevY) > 0.25 && d.trail.length < 7) {
+        if (Math.abs(d.y - prevY) > 0.25 && d.trail.length < maxTrail) {
           d.trail.push({ x: d.x, y: d.y - d.r * 1.2, r: d.r * 0.38, a: d.alpha * 0.45 });
         }
       }
 
-      // Fade micro-trail beads
       for (let t = d.trail.length - 1; t >= 0; t--) {
         const bead = d.trail[t];
         bead.a -= dt * 0.14;
@@ -369,7 +460,6 @@ export class CafffeAtmosphereEngine {
         ctx.fill();
       }
 
-      // Draw main elliptical water droplet with subtle lower refraction caustic
       ctx.save();
       ctx.translate(d.x, d.y);
       ctx.scale(0.86, 1.18);
@@ -379,14 +469,12 @@ export class CafffeAtmosphereEngine {
       ctx.fillStyle = `${bodyColor}${(d.alpha * 0.34).toFixed(3)})`;
       ctx.fill();
 
-      // Bottom warm caustic crescent
       ctx.beginPath();
       ctx.arc(0, d.r * 0.32, d.r * 0.56, 0.15 * Math.PI, 0.85 * Math.PI);
       ctx.strokeStyle = `${highlightColor}${(d.alpha * 0.85).toFixed(3)})`;
       ctx.lineWidth = 0.9;
       ctx.stroke();
 
-      // Top-left specular dew pinpoint
       ctx.beginPath();
       ctx.arc(-d.r * 0.32, -d.r * 0.34, Math.max(0.55, d.r * 0.22), 0, Math.PI * 2);
       ctx.fillStyle = `${highlightColor}${(d.alpha * 0.92).toFixed(3)})`;
@@ -401,12 +489,14 @@ export class CafffeAtmosphereEngine {
 
   setRain(enabled) {
     this.state.rain = Boolean(enabled);
+    if (this.state.rain) this._ensureLayersMounted();
     this._applyToggles();
     this._syncLoop();
   }
 
   setFoliage(enabled) {
     this.state.foliage = Boolean(enabled);
+    if (this.state.foliage) this._ensureLayersMounted();
     this._applyToggles();
   }
 
@@ -417,7 +507,7 @@ export class CafffeAtmosphereEngine {
   }
 
   getState() {
-    return { ...this.state };
+    return { ...this.state, liteMode: this.deviceProfile.liteMode };
   }
 
   subscribe(fn) {
@@ -426,7 +516,7 @@ export class CafffeAtmosphereEngine {
   }
 
   _emit() {
-    const snap = { ...this.state };
+    const snap = this.getState();
     for (const fn of this.listeners) {
       try {
         fn(snap);
@@ -451,5 +541,9 @@ export class CafffeAtmosphereEngine {
     }
     this.condensationCards.clear();
     this.layerEl?.remove();
+    this.layerEl = null;
+    this.foliageEl = null;
+    this.rainCanvas = null;
+    this.rainCtx = null;
   }
 }

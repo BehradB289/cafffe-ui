@@ -42,6 +42,24 @@
     letter-spacing: 0.012em;
   }
 
+  /* Native Persian / RTL typography tuning (zero letter-spacing so cursive joins stay intact) */
+  :root[lang^="fa"],
+  [lang^="fa"],
+  [dir="rtl"] {
+    --cafffe-font-sans: "Vazirmatn", "IRANSans", "Dana", "Segoe UI", Tahoma, ui-sans-serif, system-ui, sans-serif;
+    --cafffe-font-serif: "Vazirmatn", "IRANSans", "B Nazanin", "Segoe UI", Tahoma, Georgia, serif;
+  }
+
+  [dir="rtl"] body,
+  [lang^="fa"] body,
+  [dir="rtl"] .cafffe-display,
+  [dir="rtl"] .cafffe-h1,
+  [dir="rtl"] .cafffe-h2,
+  [dir="rtl"] .cafffe-h3,
+  [dir="rtl"] .cafffe-kicker {
+    letter-spacing: 0;
+  }
+
   .cafffe-display,
   .cafffe-h1,
   .cafffe-h2,

@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-roast="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>دبیرستان کافه علم — پنل مدیریت مدرسه با Cafffe UI (RTL)</title>
+    <meta
+      name="description"
+      content="نمونه واقعی پنل مدیریت مدرسه با تم کافه و پشتیبانی کامل راست‌به‌چپ فارسی، ساخته‌شده با فریم‌ورک بدون وابستگی Cafffe UI."
+    />
+    <link rel="stylesheet" href="../src/cafffe.css" />
+    <link rel="stylesheet" href="./school-app.css" />
+  </head>
+  <body>
+    <div id="school-backdrop" class="school-backdrop" data-open="false" aria-hidden="true"></div>
+
+    <div class="school-app">
+      <!-- سایدبار مدیریت مدرسه -->
+      <aside id="school-sidebar" class="school-sidebar" data-open="false" aria-label="منوی اصلی مدرسه">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+          <a href="../index.html" class="school-brand" style="border:0;padding:0;flex:1;">
+            <span class="school-brand-mark" data-cafffe-icon="school" data-cafffe-icon-size="20"></span>
+            <span>
+              <span class="school-brand-title" style="display:block;">دبیرستان کافه علم</span>
+              <span class="school-brand-sub">پنل مدیریت · ترم ۱۴۰۴</span>
+            </span>
+          </a>
+          <button
+            id="school-menu-close"
+            type="button"
+            class="cafffe-btn cafffe-btn--paper cafffe-btn--sm school-menu-toggle"
+            aria-label="بستن منو"
+          >
+            <span data-cafffe-icon="close" data-cafffe-icon-size="16"></span>
+          </button>
+        </div>
+
+        <nav class="school-nav" aria-label="بخش‌های پنل">
+          <div class="school-nav-label">مدیریت آموزشی</div>
+          <button type="button" class="school-nav-btn" data-sidebar-tab="panel-roster" aria-current="page">
+            <span class="school-nav-btn-start">
+              <span data-cafffe-icon="users" data-cafffe-icon-size="17"></span>
+              <span>دفتر دانش‌آموزان</span>
+            </span>
+            <span id="nav-student-count" class="cafffe-badge cafffe-badge--sprout">۶</span>
+          </button>
+          <button type="button" class="school-nav-btn" data-sidebar-tab="panel-enroll" aria-current="false">
+            <span class="school-nav-btn-start">
+              <span data-cafffe-icon="plus" data-cafffe-icon-size="17"></span>
+              <span>ثبت دانش‌آموز جدید</span>
+            </span>
+          </button>
+          <button type="button" class="school-nav-btn" data-sidebar-tab="panel-departments" aria-current="false">
+            <span class="school-nav-btn-start">
+              <span data-cafffe-icon="open-book" data-cafffe-icon-size="17"></span>
+              <span>دپارتمان‌ها و آیین‌نامه</span>
+            </span>
+          </button>
+        </nav>
+
+        <nav class="school-nav" aria-label="پیوندهای فریم‌ورک">
+          <div class="school-nav-label">فریم‌ورک Cafffe UI</div>
+          <a href="./school-en.html" class="school-nav-btn">
+            <span class="school-nav-btn-start">
+              <span data-cafffe-icon="compass" data-cafffe-icon-size="17"></span>
+              <span>نسخه انگلیسی (LTR)</span>
+            </span>
+          </a>
+          <a href="../index.html" class="school-nav-btn">
+            <span class="school-nav-btn-start">
+              <span data-cafffe-icon="espresso-cup" data-cafffe-icon-size="17"></span>
+              <span>بازگشت به شوکیس اصلی</span>
+            </span>
+          </a>
+        </nav>
+
+        <!-- کنترل‌های حسی اختیاری (پیش‌فرض خاموش) -->
+        <div class="school-sidebar-footer">
+          <div class="cafffe-paper school-sensory-box">
+            <div class="school-sensory-title">اتمسفر اختیاری (پیش‌فرض خاموش)</div>
+            <button
+              id="school-toggle-rain"
+              type="button"
+              class="cafffe-toggle"
+              role="switch"
+              aria-checked="false"
+            >
+              <span class="cafffe-toggle-track">
+                <span class="cafffe-toggle-goo">
+                  <span class="cafffe-toggle-anchor"></span>
+                  <span class="cafffe-toggle-anchor cafffe-toggle-anchor--end"></span>
+                  <span class="cafffe-toggle-thumb"></span>
+                </span>
+                <span class="cafffe-toggle-sheen"></span>
+              </span>
+              <span>قطرات باران شیشه</span>
+            </button>
+
+            <button
+              id="school-btn-audio"
+              type="button"
+              class="cafffe-btn cafffe-btn--ceramic cafffe-btn--sm"
+              aria-pressed="false"
+              style="inline-size:100%;"
+            >
+              صدای باران خاموش
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- فضای کاری اصلی -->
+      <div class="school-main">
+        <header class="school-topbar">
+          <div class="school-topbar-start">
+            <button
+              id="school-menu-open"
+              type="button"
+              class="cafffe-btn cafffe-btn--ceramic cafffe-btn--sm school-menu-toggle"
+              aria-label="باز کردن منوی مدرسه"
+              aria-expanded="false"
+            >
+              <span data-cafffe-icon="menu" data-cafffe-icon-size="18"></span>
+            </button>
+            <div>
+              <h1 class="school-topbar-title">داشبورد مدیریت دبیرستان کافه علم</h1>
+              <div class="school-topbar-sub">نویز براونی بصری · رنگ‌های OKLCH · راست‌به‌چپ بومی</div>
+            </div>
+          </div>
+
+          <div class="school-topbar-actions">
+            <div class="cafffe-segment" role="group" aria-label="انتخاب رُست ظاهری">
+              <button type="button" class="cafffe-segment-btn" data-roast-btn="dark" aria-pressed="true">تیره</button>
+              <button type="button" class="cafffe-segment-btn" data-roast-btn="medium" aria-pressed="false">میانه</button>
+              <button type="button" class="cafffe-segment-btn" data-roast-btn="light" aria-pressed="false">روشن</button>
+            </div>
+            <a href="./school-en.html" class="cafffe-btn cafffe-btn--paper cafffe-btn--sm">EN · LTR</a>
+          </div>
+        </header>
+
+        <main class="school-content">
+          <!-- کارت‌های آمار -->
+          <section class="school-stats-grid" aria-label="شاخص‌های کلیدی مدرسه">
+            <article class="cafffe-paper school-stat-card">
+              <div class="school-stat-head">
+                <span>کل دانش‌آموزان</span>
+                <span class="cafffe-badge cafffe-badge--sprout">ترم بهار</span>
+              </div>
+              <div id="stat-total-students" class="school-stat-value">۶</div>
+              <div class="school-stat-foot">پایه‌های دهم، یازدهم و دوازدهم</div>
+            </article>
+
+            <article class="cafffe-ceramic school-stat-card">
+              <div class="school-stat-head">
+                <span>دانش‌آموزان ممتاز</span>
+                <span class="cafffe-badge cafffe-badge--honey">معدل بالای ۱۹</span>
+              </div>
+              <div id="stat-honors-count" class="school-stat-value">۳</div>
+              <div class="school-stat-foot">واجد شرایط بورسیه کتابخانه</div>
+            </article>
+
+            <article class="cafffe-paper school-stat-card">
+              <div class="school-stat-head">
+                <span>میانگین معدل کل</span>
+                <span class="cafffe-badge cafffe-badge--rain">از ۲۰</span>
+              </div>
+              <div id="stat-avg-gpa" class="school-stat-value">۱۸.۳۸</div>
+              <div class="cafffe-progress" aria-label="پیشرفت معدل کل">
+                <div id="stat-gpa-bar" class="cafffe-progress-bar" style="inline-size:91.9%;"></div>
+              </div>
+            </article>
+
+            <article class="cafffe-ceramic school-stat-card">
+              <div class="school-stat-head">
+                <span>نرخ حضور کلاسی</span>
+                <span class="cafffe-badge cafffe-badge--sprout">پایدار</span>
+              </div>
+              <div id="stat-avg-attendance" class="school-stat-value">۹۳%</div>
+              <div class="cafffe-progress cafffe-progress--honey" aria-label="نرخ حضور">
+                <div id="stat-attendance-bar" class="cafffe-progress-bar" style="inline-size:93%;"></div>
+              </div>
+            </article>
+          </section>
+
+          <!-- تب‌های اصلی پنل -->
+          <div class="cafffe-tabs" data-cafffe-tabs>
+            <div class="cafffe-tablist" role="tablist" aria-label="بخش‌های پنل مدیریت">
+              <span class="cafffe-tab-indicator" aria-hidden="true"></span>
+              <button type="button" class="cafffe-tab" role="tab" aria-selected="true" aria-controls="panel-roster" id="tab-roster">
+                <span data-cafffe-icon="users" data-cafffe-icon-size="16"></span>
+                <span>جدول دانش‌آموزان</span>
+              </button>
+              <button type="button" class="cafffe-tab" role="tab" aria-selected="false" aria-controls="panel-enroll" id="tab-enroll">
+                <span data-cafffe-icon="plus" data-cafffe-icon-size="16"></span>
+                <span>افزودن دانش‌آموز</span>
+              </button>
+              <button type="button" class="cafffe-tab" role="tab" aria-selected="false" aria-controls="panel-departments" id="tab-departments">
+                <span data-cafffe-icon="open-book" data-cafffe-icon-size="16"></span>
+                <span>دپارتمان‌ها و پرسش‌های متداول</span>
+              </button>
+            </div>
+
+            <!-- تب ۱: جدول دانش‌آموزان با هدر ثابت، جستجو، مرتب‌سازی و تست حالت‌ها -->
+            <section id="panel-roster" class="cafffe-tab-panel" role="tabpanel" aria-labelledby="tab-roster">
+              <div class="cafffe-paper school-panel">
+                <div class="school-toolbar">
+                  <div class="school-filter-group">
+                    <div class="school-search-box">
+                      <span class="school-search-icon" data-cafffe-icon="search" data-cafffe-icon-size="16"></span>
+                      <input
+                        id="student-search-input"
+                        type="search"
+                        class="cafffe-control"
+                        placeholder="جستجو بر اساس نام، کد یا رشته..."
+                        aria-label="جستجوی دانش‌آموز"
+                      />
+                    </div>
+
+                    <select id="student-grade-filter" class="cafffe-select" style="inline-size:auto;min-inline-size:8.5rem;" aria-label="فیلتر پایه تحصیلی">
+                      <option value="all">همه پایه‌ها</option>
+                      <option value="10">پایه دهم</option>
+                      <option value="11">پایه یازدهم</option>
+                      <option value="12">پایه دوازدهم</option>
+                    </select>
+
+                    <select id="student-status-filter" class="cafffe-select" style="inline-size:auto;min-inline-size:9.5rem;" aria-label="فیلتر وضعیت">
+                      <option value="all">همه وضعیت‌ها</option>
+                      <option value="honors">ممتاز</option>
+                      <option value="active">فعال</option>
+                      <option value="review">نیاز به مشاوره</option>
+                    </select>
+                  </div>
+
+                  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;">
+                    <span id="roster-count-badge" class="cafffe-badge cafffe-badge--neutral">۶ دانش‌آموز</span>
+                    <div class="cafffe-segment" role="group" aria-label="تست حالت‌های جدول">
+                      <button type="button" class="cafffe-segment-btn" data-roster-state="ready" aria-pressed="true">عادی</button>
+                      <button type="button" class="cafffe-segment-btn" data-roster-state="loading" aria-pressed="false">اسکلتون</button>
+                      <button type="button" class="cafffe-segment-btn" data-roster-state="empty" aria-pressed="false">خالی</button>
+                      <button type="button" class="cafffe-segment-btn" data-roster-state="error" aria-pressed="false">خطا</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- محل نمایش حالت‌های اسکلتون / خالی / خطا -->
+                <div id="students-state-host" hidden></div>
+
+                <!-- جدول با هدر ثابت و مرتب‌سازی کیبوردپذیر -->
+                <div id="students-table-wrap" class="cafffe-table-wrap">
+                  <table class="cafffe-table">
+                    <thead>
+                      <tr>
+                        <th data-student-sort="name" aria-sort="none">
+                          <button type="button" class="cafffe-sort-btn">
+                            <span>دانش‌آموز</span>
+                            <span class="cafffe-sort-icon" data-cafffe-icon="sort" data-cafffe-icon-size="14"></span>
+                          </button>
+                        </th>
+                        <th data-student-sort="grade" aria-sort="none">
+                          <button type="button" class="cafffe-sort-btn">
+                            <span>پایه</span>
+                            <span class="cafffe-sort-icon" data-cafffe-icon="sort" data-cafffe-icon-size="14"></span>
+                          </button>
+                        </th>
+                        <th data-student-sort="track" aria-sort="none">
+                          <button type="button" class="cafffe-sort-btn">
+                            <span>رشته</span>
+                            <span class="cafffe-sort-icon" data-cafffe-icon="sort" data-cafffe-icon-size="14"></span>
+                          </button>
+                        </th>
+                        <th data-student-sort="gpa" aria-sort="descending">
+                          <button type="button" class="cafffe-sort-btn">
+                            <span>معدل</span>
+                            <span class="cafffe-sort-icon" data-cafffe-icon="sort" data-cafffe-icon-size="14"></span>
+                          </button>
+                        </th>
+                        <th data-student-sort="attendance" aria-sort="none">
+                          <button type="button" class="cafffe-sort-btn">
+                            <span>حضور</span>
+                            <span class="cafffe-sort-icon" data-cafffe-icon="sort" data-cafffe-icon-size="14"></span>
+                          </button>
+                        </th>
+                        <th>وضعیت</th>
+                        <th>عملیات</th>
+                      </tr>
+                    </thead>
+                    <tbody id="students-table-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
+            <!-- تب ۲: فرم کامل افزودن دانش‌آموز -->
+            <section id="panel-enroll" class="cafffe-tab-panel" role="tabpanel" aria-labelledby="tab-enroll" hidden>
+              <div class="cafffe-paper school-panel">
+                <div>
+                  <h2 class="cafffe-h2" style="margin-block-end:0.35rem;">ثبت‌نام دانش‌آموز جدید</h2>
+                  <p class="cafffe-prose">
+                    همه فیلدها با کیبورد قابل پیمایش هستند و پیام‌های راهنما و خطا به‌صورت دسترس‌پذیر نمایش داده می‌شوند.
+                  </p>
+                </div>
+
+                <div id="add-student-alert" class="cafffe-alert cafffe-alert--berry" role="alert" hidden>
+                  <span class="cafffe-alert-icon" data-cafffe-icon="alert" data-cafffe-icon-size="18"></span>
+                  <div class="cafffe-alert-body">
+                    <div class="cafffe-alert-title">لطفاً خطاهای فرم را برطرف کنید</div>
+                    <p class="cafffe-alert-desc">برخی فیلدهای ضروری تکمیل نشده‌اند یا مقدار نامعتبر دارند.</p>
+                  </div>
+                </div>
+
+                <form id="add-student-form" class="school-form-grid" novalidate>
+                  <div class="cafffe-field" data-field="fullName">
+                    <label class="cafffe-label" for="fa-fullName">
+                      نام و نام خانوادگی <span class="cafffe-required" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      id="fa-fullName"
+                      name="fullName"
+                      type="text"
+                      class="cafffe-control"
+                      placeholder="مثلاً: یاسمن امیری"
+                      aria-describedby="fa-fullName-help fa-fullName-err"
+                    />
+                    <span id="fa-fullName-help" class="cafffe-helper">نام کامل دانش‌آموز مطابق دفتر ثبت‌نام</span>
+                    <span id="fa-fullName-err" class="cafffe-error-msg" data-error-for="fullName" role="alert" hidden></span>
+                  </div>
+
+                  <div class="cafffe-field" data-field="gpa">
+                    <label class="cafffe-label" for="fa-gpa">
+                      معدل ترم پیش <span class="cafffe-required" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      id="fa-gpa"
+                      name="gpa"
+                      type="number"
+                      step="0.05"
+                      min="0"
+                      max="20"
+                      class="cafffe-control"
+                      placeholder="مثلاً: 19.25"
+                      aria-describedby="fa-gpa-help fa-gpa-err"
+                    />
+                    <span id="fa-gpa-help" class="cafffe-helper">معدل ۱۹ به بالا خودکار برچسب «ممتاز» می‌گیرد.</span>
+                    <span id="fa-gpa-err" class="cafffe-error-msg" data-error-for="gpa" role="alert" hidden></span>
+                  </div>
+
+                  <div class="cafffe-field" data-field="grade">
+                    <label class="cafffe-label" for="fa-grade">
+                      پایه تحصیلی <span class="cafffe-required" aria-hidden="true">*</span>
+                    </label>
+                    <select id="fa-grade" name="grade" class="cafffe-select" aria-describedby="fa-grade-err">
+                      <option value="">انتخاب پایه...</option>
+                      <option value="10">پایه دهم</option>
+                      <option value="11">پایه یازدهم</option>
+                      <option value="12">پایه دوازدهم</option>
+                    </select>
+                    <span id="fa-grade-err" class="cafffe-error-msg" data-error-for="grade" role="alert" hidden></span>
+                  </div>
+
+                  <fieldset class="cafffe-field" data-field="track" style="border:0;padding:0;margin:0;">
+                    <legend class="cafffe-label" style="margin-block-end:0.45rem;">
+                      رشته تحصیلی <span class="cafffe-required" aria-hidden="true">*</span>
+                    </legend>
+                    <div class="cafffe-choice-group cafffe-choice-group--inline">
+                      <label class="cafffe-radio">
+                        <input type="radio" name="track" value="math" />
+                        <span>ریاضی و فیزیک</span>
+                      </label>
+                      <label class="cafffe-radio">
+                        <input type="radio" name="track" value="science" />
+                        <span>علوم تجربی</span>
+                      </label>
+                      <label class="cafffe-radio">
+                        <input type="radio" name="track" value="humanities" />
+                        <span>علوم انسانی</span>
+                      </label>
+                    </div>
+                    <span class="cafffe-error-msg" data-error-for="track" role="alert" hidden></span>
+                  </fieldset>
+
+                  <div class="cafffe-field school-form-full">
+                    <span class="cafffe-label">امکانات و عضویت‌های جانبی</span>
+                    <div class="cafffe-choice-group cafffe-choice-group--inline">
+                      <label class="cafffe-checkbox">
+                        <input type="checkbox" name="perks" value="library" checked />
+                        <span>کارت کتابخانه کافه</span>
+                      </label>
+                      <label class="cafffe-checkbox">
+                        <input type="checkbox" name="perks" value="lab" />
+                        <span>دسترسی آزمایشگاه پژوهش</span>
+                      </label>
+                      <label class="cafffe-checkbox">
+                        <input type="checkbox" name="perks" value="scholarship" />
+                        <span>درخواست بورسیه آموزشی</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="cafffe-field school-form-full" data-field="notes">
+                    <label class="cafffe-label" for="fa-notes">
+                      یادداشت مشاور آموزشی <span class="cafffe-required" aria-hidden="true">*</span>
+                    </label>
+                    <textarea
+                      id="fa-notes"
+                      name="notes"
+                      class="cafffe-textarea"
+                      rows="3"
+                      placeholder="علاقه‌مندی‌های پژوهشی، نیازهای مشاوره‌ای یا افتخارات علمی دانش‌آموز..."
+                      aria-describedby="fa-notes-err"
+                    ></textarea>
+                    <span id="fa-notes-err" class="cafffe-error-msg" data-error-for="notes" role="alert" hidden></span>
+                  </div>
+
+                  <div class="school-form-full" style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+                    <button type="submit" class="cafffe-btn cafffe-btn--primary">
+                      <span data-cafffe-icon="check-sprout" data-cafffe-icon-size="16"></span>
+                      <span>ثبت در دفتر مدرسه</span>
+                    </button>
+                    <button type="reset" class="cafffe-btn cafffe-btn--paper">پاک‌سازی فرم</button>
+                  </div>
+                </form>
+              </div>
+            </section>
+
+            <!-- تب ۳: دپارتمان‌ها، آواتارها، نوار پیشرفت و آکاردئون -->
+            <section id="panel-departments" class="cafffe-tab-panel" role="tabpanel" aria-labelledby="tab-departments" hidden>
+              <div style="display:flex;flex-direction:column;gap:1.25rem;">
+                <div class="school-dept-grid">
+                  <article class="cafffe-paper school-dept-card">
+                    <div class="school-dept-head">
+                      <h3 class="cafffe-h3" style="margin:0;">دپارتمان ریاضی</h3>
+                      <span class="cafffe-badge cafffe-badge--sprout">۸۸% تکمیل</span>
+                    </div>
+                    <div class="cafffe-progress">
+                      <div class="cafffe-progress-bar" style="inline-size:88%;"></div>
+                    </div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;">
+                      <div class="cafffe-avatar-group">
+                        <span class="cafffe-avatar cafffe-avatar--sm">س‌ر</span>
+                        <span class="cafffe-avatar cafffe-avatar--sm">پ‌ح</span>
+                        <span class="cafffe-avatar cafffe-avatar--sm">+۴</span>
+                      </div>
+                      <span class="cafffe-meta">کارگاه الگوریتم</span>
+                    </div>
+                  </article>
+
+                  <article class="cafffe-ceramic school-dept-card">
+                    <div class="school-dept-head">
+                      <h3 class="cafffe-h3" style="margin:0;">علوم آزمایشگاهی</h3>
+                      <span class="cafffe-badge cafffe-badge--honey">۷۶% تکمیل</span>
+                    </div>
+                    <div class="cafffe-progress cafffe-progress--honey">
+                      <div class="cafffe-progress-bar" style="inline-size:76%;"></div>
+                    </div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;">
+                      <div class="cafffe-avatar-group">
+                        <span class="cafffe-avatar cafffe-avatar--sm">آ‌م</span>
+                        <span class="cafffe-avatar cafffe-avatar--sm">م‌ش</span>
+                      </div>
+                      <span class="cafffe-meta">گلخانه گیاه‌شناسی</span>
+                    </div>
+                  </article>
+
+                  <article class="cafffe-paper school-dept-card">
+                    <div class="school-dept-head">
+                      <h3 class="cafffe-h3" style="margin:0;">ادبیات و تاریخ</h3>
+                      <span class="cafffe-badge cafffe-badge--rain">در حال ارزیابی</span>
+                    </div>
+                    <div class="cafffe-progress cafffe-progress--indeterminate" aria-label="در حال همگام‌سازی">
+                      <div class="cafffe-progress-bar"></div>
+                    </div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;">
+                      <div class="cafffe-avatar-group">
+                        <span class="cafffe-avatar cafffe-avatar--sm">ن‌ک</span>
+                        <span class="cafffe-avatar cafffe-avatar--sm">ک‌ن</span>
+                      </div>
+                      <span class="cafffe-meta">نشریه کتابخانه</span>
+                    </div>
+                  </article>
+                </div>
+
+                <!-- آکاردئون آیین‌نامه -->
+                <div class="cafffe-accordion" data-cafffe-accordion>
+                  <div class="cafffe-accordion-item" data-open="true">
+                    <button type="button" class="cafffe-accordion-trigger" aria-expanded="true" aria-controls="acc-fa-1" id="acc-btn-1">
+                      <span>چرا پنل دبیرستان کافه علم از نویز براونی بصری استفاده می‌کند؟</span>
+                      <span class="cafffe-accordion-chevron" data-cafffe-icon="chevron-down" data-cafffe-icon-size="16"></span>
+                    </button>
+                    <div id="acc-fa-1" class="cafffe-accordion-panel" role="region" aria-labelledby="acc-btn-1">
+                      <div class="cafffe-accordion-body">
+                        حذف سیاه خالص (#000) و سفید خالص (#FFF) در فضای OKLCH باعث کاهش خستگی چشم مشاوران و مدیران در ساعات طولانی مطالعه و ثبت نمره می‌شود، بدون آنکه کنتراست استاندارد WCAG AA قربانی شود.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="cafffe-accordion-item" data-open="false">
+                    <button type="button" class="cafffe-accordion-trigger" aria-expanded="false" aria-controls="acc-fa-2" id="acc-btn-2">
+                      <span>آیا صدا و افکت باران روی عملکرد موبایل تاثیر منفی می‌گذارد؟</span>
+                      <span class="cafffe-accordion-chevron" data-cafffe-icon="chevron-down" data-cafffe-icon-size="16"></span>
+                    </button>
+                    <div id="acc-fa-2" class="cafffe-accordion-panel" role="region" aria-labelledby="acc-btn-2">
+                      <div class="cafffe-accordion-body">
+                        خیر؛ همه افکت‌های صوتی و اتمسفری به‌صورت پیش‌فرض خاموش هستند (۰٪ مصرف پس‌زمینه) و فقط با انتخاب کاربر فعال می‌شوند. در موبایل و دستگاه‌های کم‌توان نیز حالت سبک (Auto-Lite) به‌طور خودکار فعال می‌شود.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="cafffe-accordion-item" data-open="false">
+                    <button type="button" class="cafffe-accordion-trigger" aria-expanded="false" aria-controls="acc-fa-3" id="acc-btn-3">
+                      <span>پشتیبانی راست‌به‌چپ (RTL) چگونه پیاده‌سازی شده است؟</span>
+                      <span class="cafffe-accordion-chevron" data-cafffe-icon="chevron-down" data-cafffe-icon-size="16"></span>
+                    </button>
+                    <div id="acc-fa-3" class="cafffe-accordion-panel" role="region" aria-labelledby="acc-btn-3">
+                      <div class="cafffe-accordion-body">
+                        تمامی فاصله‌گذاری‌ها، سایدبار، جدول، منوهای کشویی و انیمیشن تب‌ها با ویژگی‌های منطقی CSS (Logical Properties) نوشته شده‌اند تا با یک تغییر ساده <code>dir="rtl"</code> بدون کد اضافه کاملاً راست‌چین شوند.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="./school-app.js"></script>
+  </body>
+</html>

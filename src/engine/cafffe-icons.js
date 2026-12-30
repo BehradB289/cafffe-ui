@@ -102,6 +102,62 @@ export const CAFFFE_ICON_PATHS = Object.freeze({
     <circle cx="10.8" cy="10.8" r="6.2"/>
     <path d="M15.6 15.6l4.4 4.4"/>
   `,
+  'chevron-down': `
+    <path d="M6.5 9.2L12 14.8l5.5-5.6"/>
+  `,
+  'sort': `
+    <path d="M8.2 9.4L12 5.6l3.8 3.8"/>
+    <path d="M8.2 14.6L12 18.4l3.8-3.8"/>
+  `,
+  'plus': `
+    <path d="M12 5.2v13.6"/>
+    <path d="M5.2 12h13.6"/>
+  `,
+  'users': `
+    <circle cx="9.2" cy="8.4" r="3.1"/>
+    <path d="M3.8 18.8c.6-3.1 2.7-4.7 5.4-4.7s4.8 1.6 5.4 4.7"/>
+    <circle cx="16.4" cy="9.4" r="2.4"/>
+    <path d="M16.2 14.4c2.1.2 3.7 1.5 4.1 4.1"/>
+  `,
+  'school': `
+    <path d="M3.5 9.5L12 5l8.5 4.5L12 14 3.5 9.5Z"/>
+    <path d="M6.4 11.4v4.7c0 1.4 2.5 2.7 5.6 2.7s5.6-1.3 5.6-2.7v-4.7"/>
+    <path d="M20.5 9.5v5.5"/>
+  `,
+  'alert': `
+    <path d="M12 4.2l8.2 14.4a1.2 1.2 0 0 1-1 1.8H4.8a1.2 1.2 0 0 1-1-1.8L12 4.2Z"/>
+    <path d="M12 10.2v3.8"/>
+    <circle cx="12" cy="17.2" r="0.7" fill="currentColor"/>
+  `,
+  'menu': `
+    <path d="M4.5 7.2h15"/>
+    <path d="M4.5 12h15"/>
+    <path d="M4.5 16.8h15"/>
+  `,
+  'check': `
+    <path d="M5.6 12.6l4.2 4.2 8.6-9.2"/>
+  `,
+  'filter': `
+    <path d="M4.4 6.2h15.2l-5.7 6.4v5.1l-3.8 1.6v-6.7L4.4 6.2Z"/>
+  `,
+  'refresh': `
+    <path d="M19 11.5a7 7 0 1 0-1.9 5.3"/>
+    <path d="M19.2 6.5v5h-5"/>
+  `,
+  'more-vertical': `
+    <circle cx="12" cy="6.2" r="1.2" fill="currentColor"/>
+    <circle cx="12" cy="12" r="1.2" fill="currentColor"/>
+    <circle cx="12" cy="17.8" r="1.2" fill="currentColor"/>
+  `,
+  'trash': `
+    <path d="M5 7h14"/>
+    <path d="M9.4 7V5.2c0-.7.5-1.2 1.2-1.2h2.8c.7 0 1.2.5 1.2 1.2V7"/>
+    <path d="M7 7l.9 11.6a1.6 1.6 0 0 0 1.6 1.4h5a1.6 1.6 0 0 0 1.6-1.4L17 7"/>
+  `,
+  'edit': `
+    <path d="M4.8 19.2l3.7-.9L18.4 8.4a2 2 0 0 0-2.8-2.8L5.7 15.5l-.9 3.7Z"/>
+    <path d="M14.2 7l2.8 2.8"/>
+  `,
 });
 
 export function getIconNames() {

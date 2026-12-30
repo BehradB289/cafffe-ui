@@ -19,7 +19,7 @@ import {
   stepSpringRK4,
   sampleSpringCurve,
 } from './engine/cafffe-motion.js';
-import { CafffeAtmosphereEngine } from './engine/cafffe-atmosphere.js';
+import { CafffeAtmosphereEngine, detectDeviceProfile } from './engine/cafffe-atmosphere.js';
 import {
   CAFFFE_ICON_PATHS,
   getIconNames,
@@ -30,6 +30,11 @@ import {
 import { CafffeAcousticsEngine } from './engine/cafffe-acoustics.js';
 import { CafffeControlsController, injectGooeySVGFilter } from './components/cafffe-controls.js';
 import { CafffeLayoutController } from './components/cafffe-layout.js';
+import {
+  CafffeUIController,
+  sortTableRows,
+  validateFormValues,
+} from './components/cafffe-ui.js';
 
 export {
   CafffeRoastEngine,
@@ -42,6 +47,7 @@ export {
   stepSpringRK4,
   sampleSpringCurve,
   CafffeAtmosphereEngine,
+  detectDeviceProfile,
   CAFFFE_ICON_PATHS,
   getIconNames,
   renderIconSVG,
@@ -51,10 +57,15 @@ export {
   CafffeControlsController,
   injectGooeySVGFilter,
   CafffeLayoutController,
+  CafffeUIController,
+  sortTableRows,
+  validateFormValues,
 };
 
 /**
  * Initialize a complete Cafffe UI runtime instance on the document.
+ * By default, audio and atmosphere effects are OFF (zero background CPU/GPU cost)
+ * until explicitly enabled by the user.
  * @param {Object} [options]
  */
 export function initCafffe(options = {}) {
@@ -64,11 +75,13 @@ export function initCafffe(options = {}) {
   const atmosphere = new CafffeAtmosphereEngine(options.atmosphere);
   const controls = new CafffeControlsController({ motion, acoustics });
   const layout = new CafffeLayoutController({ motion, acoustics, atmosphere });
+  const ui = new CafffeUIController({ motion, acoustics });
 
   const hydrate = (root = document) => {
     hydrateIcons(root);
     controls.hydrate(root);
     layout.hydrate(root);
+    ui.hydrate(root);
   };
 
   if (typeof document !== 'undefined') {
@@ -76,18 +89,20 @@ export function initCafffe(options = {}) {
   }
 
   const instance = {
-    version: '1.0.0',
+    version: '1.1.0',
     roast,
     motion,
     atmosphere,
     acoustics,
     controls,
     layout,
+    ui,
     hydrate,
     toast: (opts) => layout.toast(opts),
     openModal: (id) => layout.openModal(id),
     closeModal: (id) => layout.closeModal(id),
     destroy() {
+      ui.destroy();
       controls.destroy();
       layout.destroy();
       atmosphere.destroy();

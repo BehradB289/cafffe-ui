@@ -1,7 +1,7 @@
 /**
- * Cafffe UI (v1.0) — Flagship Showcase Interactive Controller
- * Initializes all 8 zero-dependency Cafffe packs + Three.js 3D Material Conservatory
- * + Live RK4 Spring Physics Visualizer + Gemini Embedding-2 Matcher & Gemini-4-Carbon Architect.
+ * Cafffe UI (v1.1) — Flagship Showcase & Production UI Kit Controller
+ * Initializes all 9 zero-dependency Cafffe packs with audio, atmosphere, and 3D strictly
+ * opt-in (OFF by default) for instant load & 0% idle background CPU/GPU cost.
  */
 
 import {
@@ -9,17 +9,18 @@ import {
   getIconNames,
   renderIconSVG,
   sampleSpringCurve,
+  sortTableRows,
+  validateFormValues,
 } from '../cafffe.js';
-import { Cafffe3DConservatory } from './cafffe-3d-studio.js';
 
 const cafffe = initCafffe({
   roast: { initialRoast: 'dark', warmth: 0, steam: 0.72 },
-  atmosphere: { rain: true, foliage: true, breath: true },
+  atmosphere: { rain: false, foliage: false, breath: false },
   acoustics: { ambienceVolume: 0.42, foleyVolume: 0.55 },
 });
 
 /* ==========================================================================
-   1. HERO SENSORY CONSOLE (ROAST, WARMTH, STEAM, ATMOSPHERE, RTL, AUDIO)
+   1. HERO SENSORY CONSOLE (ROAST, WARMTH, STEAM, OPT-IN ATMOSPHERE, RTL, AUDIO)
    ========================================================================== */
 const roastButtons = Array.from(document.querySelectorAll('[data-roast-btn]'));
 const dirButtons = Array.from(document.querySelectorAll('[data-dir-btn]'));
@@ -30,8 +31,16 @@ const foliageToggle = document.getElementById('toggle-foliage');
 const audioToggleBtn = document.getElementById('btn-audio-toggle');
 const ambienceSlider = document.getElementById('slider-ambience');
 const foleySlider = document.getElementById('slider-foley');
+const perfModeReadout = document.getElementById('cafffe-perf-readout');
 
 let studio3d = null;
+
+if (perfModeReadout) {
+  const profile = cafffe.atmosphere.getDeviceProfile();
+  perfModeReadout.textContent = profile.liteMode
+    ? `Auto-Lite Active (${profile.reasons.join(', ')})`
+    : 'Opt-In Idle · 0% Background CPU/GPU';
+}
 
 function syncHeroControls(state) {
   roastButtons.forEach((btn) => {
@@ -129,26 +138,63 @@ foleySlider?.addEventListener('input', () => {
 });
 
 /* ==========================================================================
-   2. THREE.JS 3D TACTILE MATERIAL CONSERVATORY
+   2. OPT-IN 3D TACTILE MATERIAL CONSERVATORY (LAZY-LOADED ON USER CLICK)
    ========================================================================== */
 const studioMount = document.getElementById('studio-3d-mount');
+const studioGate = document.getElementById('studio-3d-gate');
+const studioLaunchBtn = document.getElementById('btn-launch-3d');
+const studioStopBtn = document.getElementById('btn-stop-3d');
+const studioCaption = document.getElementById('studio-3d-caption');
 const studioDockWrap = document.getElementById('studio-3d-dock-wrap');
 const studioCollapseBtn = document.getElementById('studio-3d-collapse');
 const studioExplodeInput = document.getElementById('studio-3d-explode');
 const studioPresetBtns = Array.from(document.querySelectorAll('[data-camera-preset]'));
+const studioStatusMsg = document.getElementById('studio-3d-status');
 
-if (studioMount) {
+async function launch3DConservatory() {
+  if (!studioMount || studio3d) return;
+  if (studioLaunchBtn) studioLaunchBtn.disabled = true;
+  if (studioStatusMsg) studioStatusMsg.textContent = 'Loading optional WebGL Conservatory...';
+
   try {
+    const mod = await import('./cafffe-3d-studio.js');
     const rState = cafffe.roast.getState();
-    studio3d = new Cafffe3DConservatory(studioMount, {
+    studio3d = new mod.Cafffe3DConservatory(studioMount, {
       initialRoast: rState.roast,
       warmth: rState.warmth,
       steam: rState.steam,
     });
-  } catch (err) {
-    studioMount.innerHTML = `<div style="display:grid;place-items:center;height:100%;padding:2rem;text-align:center;color:var(--cafffe-ink-muted);">WebGL conservatory unavailable in this browser context.</div>`;
+    if (studioGate) studioGate.hidden = true;
+    if (studioCaption) studioCaption.hidden = false;
+    if (studioDockWrap) studioDockWrap.hidden = false;
+    if (studioStopBtn) studioStopBtn.hidden = false;
+    cafffe.acoustics.playFoley('droplet-blip');
+  } catch {
+    if (studioStatusMsg) {
+      studioStatusMsg.textContent =
+        'Optional 3D Conservatory requires a WebGL context and Three.js module resolution (Vite dev/build). All 9 core Cafffe UI packs continue running with zero build steps.';
+    }
+  } finally {
+    if (studioLaunchBtn) studioLaunchBtn.disabled = false;
   }
 }
+
+function stop3DConservatory() {
+  if (!studio3d) return;
+  studio3d.destroy();
+  studio3d = null;
+  if (studioMount) studioMount.innerHTML = '';
+  if (studioGate) studioGate.hidden = false;
+  if (studioCaption) studioCaption.hidden = true;
+  if (studioDockWrap) studioDockWrap.hidden = true;
+  if (studioStopBtn) studioStopBtn.hidden = true;
+  if (studioStatusMsg) {
+    studioStatusMsg.textContent = '3D Conservatory stopped — GPU memory released (0% idle load).';
+  }
+}
+
+studioLaunchBtn?.addEventListener('click', launch3DConservatory);
+studioStopBtn?.addEventListener('click', stop3DConservatory);
 
 studioPresetBtns.forEach((btn) => {
   btn.addEventListener('click', () => {
@@ -164,7 +210,7 @@ studioExplodeInput?.addEventListener('input', () => {
 });
 
 function toggleStudioDock() {
-  if (!studioDockWrap || !studioCollapseBtn) return;
+  if (!studioDockWrap || !studioCollapseBtn || studioDockWrap.hidden) return;
   const collapsed = studioDockWrap.dataset.collapsed === 'true';
   studioDockWrap.dataset.collapsed = String(!collapsed);
   studioCollapseBtn.setAttribute('aria-expanded', String(collapsed));
@@ -175,14 +221,202 @@ studioCollapseBtn?.addEventListener('click', toggleStudioDock);
 window.addEventListener('keydown', (e) => {
   if (
     (e.key === 'h' || e.key === 'H') &&
-    !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)
+    !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement)
   ) {
     toggleStudioDock();
   }
 });
 
 /* ==========================================================================
-   3. LIVE RK4 SPRING PHYSICS VISUALIZER (INTERRUPTIBLE COMPARISON)
+   3. PRODUCTION UI KIT LIVE DEMO (TABLE, STATES, FORM, DROPDOWN, PROGRESS)
+   ========================================================================== */
+const KIT_ROWS = [
+  { id: 'c1', name: 'Ethiopian Yirgacheffe', roast: 'Light', score: 94, stock: 18, status: 'Ready', tone: 'sprout' },
+  { id: 'c2', name: 'Colombian Huila Washed', roast: 'Medium', score: 91, stock: 42, status: 'Brewing', tone: 'honey' },
+  { id: 'c3', name: 'Sumatra Mandheling', roast: 'Dark', score: 88, stock: 9, status: 'Low Stock', tone: 'berry' },
+  { id: 'c4', name: 'Guatemala Antigua', roast: 'Medium', score: 92, stock: 27, status: 'Ready', tone: 'sprout' },
+  { id: 'c5', name: 'Kenya Nyeri AA', roast: 'Light', score: 95, stock: 14, status: 'Seasonal', tone: 'rain' },
+];
+
+let kitSortKey = 'score';
+let kitSortDir = 'desc';
+let kitTableState = 'ready';
+
+const kitTableBody = document.getElementById('kit-table-body');
+const kitStateArea = document.getElementById('kit-table-state-area');
+const kitTableWrap = document.getElementById('kit-table-wrap');
+const kitStateButtons = Array.from(document.querySelectorAll('[data-kit-table-state]'));
+const kitSortHeaders = Array.from(document.querySelectorAll('[data-kit-sort]'));
+
+function renderKitTable() {
+  if (!kitTableBody || !kitStateArea || !kitTableWrap) return;
+
+  kitStateButtons.forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.kitTableState === kitTableState));
+  });
+
+  if (kitTableState === 'loading') {
+    kitTableWrap.hidden = true;
+    kitStateArea.hidden = false;
+    kitStateArea.innerHTML = `
+      <div class="cafffe-skeleton-stack" aria-busy="true" aria-label="Loading coffee inventory">
+        <div class="cafffe-skeleton cafffe-skeleton--title"></div>
+        <div class="cafffe-skeleton cafffe-skeleton--row"></div>
+        <div class="cafffe-skeleton cafffe-skeleton--row"></div>
+        <div class="cafffe-skeleton cafffe-skeleton--row"></div>
+      </div>
+    `;
+    return;
+  }
+
+  if (kitTableState === 'empty') {
+    kitTableWrap.hidden = true;
+    kitStateArea.hidden = false;
+    kitStateArea.innerHTML = `
+      <div class="cafffe-empty">
+        <div class="cafffe-empty-icon">${renderIconSVG('espresso-cup', { size: 22 })}</div>
+        <div class="cafffe-empty-title">No roasts match your filter</div>
+        <p class="cafffe-empty-desc">Clear filters or add a new single-origin lot to populate the ledger.</p>
+        <button type="button" class="cafffe-btn cafffe-btn--primary cafffe-btn--sm" id="btn-kit-reset-state">Restore Rows</button>
+      </div>
+    `;
+    document.getElementById('btn-kit-reset-state')?.addEventListener('click', () => {
+      kitTableState = 'ready';
+      renderKitTable();
+    });
+    return;
+  }
+
+  if (kitTableState === 'error') {
+    kitTableWrap.hidden = true;
+    kitStateArea.hidden = false;
+    kitStateArea.innerHTML = `
+      <div class="cafffe-alert cafffe-alert--berry" role="alert">
+        <span class="cafffe-alert-icon">${renderIconSVG('alert', { size: 18 })}</span>
+        <div class="cafffe-alert-body">
+          <div class="cafffe-alert-title">Could not sync harvest ledger</div>
+          <p class="cafffe-alert-desc">Network timeout while loading inventory records. Your local edits are preserved.</p>
+        </div>
+        <button type="button" class="cafffe-btn cafffe-btn--ceramic cafffe-btn--sm" id="btn-kit-retry-state">Retry</button>
+      </div>
+    `;
+    document.getElementById('btn-kit-retry-state')?.addEventListener('click', () => {
+      kitTableState = 'ready';
+      renderKitTable();
+    });
+    return;
+  }
+
+  kitTableWrap.hidden = false;
+  kitStateArea.hidden = true;
+
+  const sorted = sortTableRows(KIT_ROWS, kitSortKey, kitSortDir);
+  kitSortHeaders.forEach((th) => {
+    const key = th.dataset.kitSort;
+    th.setAttribute('aria-sort', key === kitSortKey ? (kitSortDir === 'asc' ? 'ascending' : 'descending') : 'none');
+  });
+
+  kitTableBody.innerHTML = sorted
+    .map(
+      (row) => `
+      <tr>
+        <td><strong>${escapeHtml(row.name)}</strong></td>
+        <td>${escapeHtml(row.roast)}</td>
+        <td class="cafffe-table-num">${row.score}</td>
+        <td class="cafffe-table-num">${row.stock} kg</td>
+        <td><span class="cafffe-badge cafffe-badge--${row.tone}"><span class="cafffe-badge-dot"></span>${escapeHtml(row.status)}</span></td>
+      </tr>
+    `
+    )
+    .join('');
+}
+
+kitStateButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    kitTableState = btn.dataset.kitTableState || 'ready';
+    renderKitTable();
+  });
+});
+
+kitSortHeaders.forEach((th) => {
+  const btn = th.querySelector('button');
+  btn?.addEventListener('click', () => {
+    const key = th.dataset.kitSort;
+    if (kitSortKey === key) {
+      kitSortDir = kitSortDir === 'asc' ? 'desc' : 'asc';
+    } else {
+      kitSortKey = key;
+      kitSortDir = key === 'name' || key === 'roast' ? 'asc' : 'desc';
+    }
+    renderKitTable();
+  });
+});
+
+renderKitTable();
+
+// Production Form Validation Demo
+const kitDemoForm = document.getElementById('kit-demo-form');
+const kitFormSummary = document.getElementById('kit-form-summary');
+kitDemoForm?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const fd = new FormData(kitDemoForm);
+  const values = {
+    fullName: String(fd.get('fullName') || ''),
+    roastTier: String(fd.get('roastTier') || ''),
+    notes: String(fd.get('notes') || ''),
+    agree: fd.get('agree') === 'on',
+  };
+  const { valid, errors } = validateFormValues(values, {
+    fullName: { required: true, minLength: 3, label: 'Member name' },
+    roastTier: { required: true, label: 'Roast tier' },
+    notes: { required: true, minLength: 8, label: 'Tasting notes' },
+  });
+  if (!values.agree) {
+    errors.agree = 'Please confirm accessibility & roast standards.';
+  }
+
+  ['fullName', 'roastTier', 'notes', 'agree'].forEach((field) => {
+    const fieldEl = kitDemoForm.querySelector(`[data-field="${field}"]`);
+    const errEl = kitDemoForm.querySelector(`[data-error-for="${field}"]`);
+    const hasErr = Boolean(errors[field]);
+    if (fieldEl) fieldEl.dataset.invalid = String(hasErr);
+    if (errEl) {
+      errEl.textContent = errors[field] || '';
+      errEl.hidden = !hasErr;
+    }
+  });
+
+  if (kitFormSummary) {
+    if (valid && values.agree) {
+      kitFormSummary.innerHTML = `
+        <div class="cafffe-alert cafffe-alert--sprout" role="status">
+          <span class="cafffe-alert-icon">${renderIconSVG('check-sprout', { size: 18 })}</span>
+          <div class="cafffe-alert-body">
+            <div class="cafffe-alert-title">Profile validated cleanly</div>
+            <p class="cafffe-alert-desc">Saved ${escapeHtml(values.fullName)} under ${escapeHtml(values.roastTier)} roast.</p>
+          </div>
+        </div>
+      `;
+      cafffe.toast({ tone: 'sprout', title: 'Form Validated', description: `Added ${values.fullName}.` });
+    } else {
+      kitFormSummary.innerHTML = '';
+    }
+  }
+});
+
+// Dropdown demo action feedback
+document.querySelectorAll('[data-kit-menu-action]').forEach((item) => {
+  item.addEventListener('click', () => {
+    cafffe.toast({
+      tone: 'honey',
+      title: 'Menu Action',
+      description: `Executed "${item.dataset.kitMenuAction}" via keyboard-accessible dropdown.`,
+    });
+  });
+});
+
+/* ==========================================================================
+   4. LIVE RK4 SPRING PHYSICS VISUALIZER (INTERRUPTIBLE COMPARISON)
    ========================================================================== */
 const springCanvas = document.getElementById('spring-visualizer-canvas');
 const springTriggerBtn = document.getElementById('btn-spring-trigger');
@@ -224,13 +458,11 @@ if (springCanvas instanceof HTMLCanvasElement) {
       const y = 44 + idx * 68;
       const accent = styles.getPropertyValue(tr.hueVar).trim() || '#84b580';
 
-      // Profile label
       ctx.font = '500 12px "Optima", "Segoe UI", system-ui, sans-serif';
       ctx.fillStyle = inkMuted;
       ctx.textBaseline = 'middle';
       ctx.fillText(tr.label, padX, y);
 
-      // Subtle impulse response preview curve behind track
       const curve = sampleSpringCurve(tr.id, 1.3, 44);
       ctx.beginPath();
       curve.forEach((pt, i) => {
@@ -243,7 +475,6 @@ if (springCanvas instanceof HTMLCanvasElement) {
       ctx.lineWidth = 1.2;
       ctx.stroke();
 
-      // Main rail
       ctx.beginPath();
       ctx.moveTo(trackStart, y);
       ctx.lineTo(trackEnd, y);
@@ -252,7 +483,6 @@ if (springCanvas instanceof HTMLCanvasElement) {
       ctx.lineCap = 'round';
       ctx.stroke();
 
-      // Spring-driven tactile orb
       const orbX = trackStart + tr.pos * span;
       ctx.beginPath();
       ctx.arc(orbX, y, 11, 0, Math.PI * 2);
@@ -298,7 +528,6 @@ if (springCanvas instanceof HTMLCanvasElement) {
   });
 
   springInterruptBtn?.addEventListener('click', () => {
-    // Mid-flight redirect: reverse immediately while preserving current velocity!
     launchAll(targetSide > 0.5 ? 0.18 : 0.82);
   });
 
@@ -308,7 +537,7 @@ if (springCanvas instanceof HTMLCanvasElement) {
 }
 
 /* ==========================================================================
-   4. COASTER TOAST TRIGGERS, ICON GALLERY & COPY SNIPPET
+   5. COASTER TOAST TRIGGERS, ICON GALLERY & COPY SNIPPET
    ========================================================================== */
 const TOAST_SAMPLES = {
   sprout: {
@@ -340,10 +569,15 @@ document.querySelectorAll('[data-toast-demo]').forEach((btn) => {
   });
 });
 
-// Populate all 18 handcrafted organic SVG icons
+// Populate all 31 handcrafted organic SVG icons
 const iconGridEl = document.getElementById('cafffe-icon-gallery');
+const iconCountEl = document.getElementById('cafffe-icon-count');
+const allIconNames = getIconNames();
+if (iconCountEl) {
+  iconCountEl.textContent = `${allIconNames.length} Custom Organic SVG Vector Icons`;
+}
 if (iconGridEl) {
-  iconGridEl.innerHTML = getIconNames()
+  iconGridEl.innerHTML = allIconNames
     .map(
       (name) => `
       <div class="icon-cell">
@@ -355,7 +589,6 @@ if (iconGridEl) {
     .join('');
 }
 
-// Copy adoption snippet
 const copySnippetBtn = document.getElementById('btn-copy-snippet');
 const adoptionCodeEl = document.getElementById('adoption-snippet-code');
 copySnippetBtn?.addEventListener('click', async () => {
@@ -377,7 +610,7 @@ copySnippetBtn?.addEventListener('click', async () => {
 });
 
 /* ==========================================================================
-   5. GEMINI EMBEDDING-2 SEMANTIC & MULTIMODAL SEARCH (/api/search-match)
+   6. GEMINI EMBEDDING-2 SEMANTIC SEARCH & GEMINI-4-CARBON ARCHITECT (OPTIONAL API)
    ========================================================================== */
 const searchForm = document.getElementById('semantic-search-form');
 const searchQueryInput = document.getElementById('semantic-query-input');
@@ -477,9 +710,6 @@ searchForm?.addEventListener('submit', async (e) => {
   }
 });
 
-/* ==========================================================================
-   6. GEMINI-4-CARBON HIGH-THINKING ARCHITECT (/api/architect)
-   ========================================================================== */
 const architectForm = document.getElementById('architect-form');
 const architectPromptInput = document.getElementById('architect-prompt-input');
 const architectOutputEl = document.getElementById('architect-result');

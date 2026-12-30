@@ -229,11 +229,16 @@ async function startServer() {
     });
     app.use(vite.middlewares);
 
-    // Fallback to root index.html processed by Vite
+    // Serve matching static HTML files (e.g. /examples/school-fa.html) before falling back to index.html
     app.use('*', async (req, res, next) => {
       if (req.originalUrl.startsWith('/api/')) return next();
       try {
-        const htmlPath = path.resolve(__dirname, 'index.html');
+        const cleanPath = req.originalUrl.split('?')[0].replace(/^\/+/, '');
+        const candidate = cleanPath.endsWith('.html') ? path.resolve(__dirname, cleanPath) : '';
+        const htmlPath =
+          candidate && candidate.startsWith(__dirname) && fs.existsSync(candidate)
+            ? candidate
+            : path.resolve(__dirname, 'index.html');
         let html = fs.readFileSync(htmlPath, 'utf-8');
         html = await vite.transformIndexHtml(req.originalUrl, html);
         res.status(200).set({ 'Content-Type': 'text/html' }).end(html);

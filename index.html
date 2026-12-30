@@ -15,8 +15,8 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="stylesheet" href="/src/cafffe.css" />
-    <link rel="stylesheet" href="/src/showcase/cafffe-showcase.css" />
+    <link rel="stylesheet" href="./src/cafffe.css" />
+    <link rel="stylesheet" href="./src/showcase/cafffe-showcase.css" />
   </head>
   <body>
     <div class="showcase-shell">
@@ -26,14 +26,14 @@
           <a href="#hero" class="showcase-brand">Cafffe UI</a>
 
           <nav class="showcase-nav" aria-label="Primary sections">
+            <a href="#ui-kit">UI Kit</a>
             <a href="#materials">Materials</a>
-            <a href="#studio-3d">3D Studio</a>
             <a href="#controls">Controls</a>
-            <a href="#sandbox">Sandbox</a>
-            <a href="#intelligence">Intelligence</a>
+            <a href="#studio-3d">3D Studio</a>
+            <a href="./examples/school-fa.html">School Demo (RTL)</a>
           </nav>
 
-          <a href="#adopt" class="cafffe-btn cafffe-btn--primary cafffe-btn--sm">Get Started</a>
+          <a href="./examples/school-fa.html" class="cafffe-btn cafffe-btn--primary cafffe-btn--sm">Live School Panel</a>
         </div>
       </header>
 
@@ -63,17 +63,24 @@
               </p>
 
               <div class="hero-actions">
-                <a href="#materials" class="cafffe-btn cafffe-btn--primary">
-                  <span data-cafffe-icon="fern-leaf" data-cafffe-icon-size="18"></span>
-                  <span>Explore Materials</span>
+                <a href="#ui-kit" class="cafffe-btn cafffe-btn--primary">
+                  <span data-cafffe-icon="layers" data-cafffe-icon-size="18"></span>
+                  <span>Production UI Kit</span>
+                </a>
+                <a href="./examples/school-fa.html" class="cafffe-btn cafffe-btn--ceramic">
+                  <span data-cafffe-icon="school" data-cafffe-icon-size="18"></span>
+                  <span>School Panel (RTL فارسی)</span>
+                </a>
+                <a href="./examples/school-en.html" class="cafffe-btn cafffe-btn--paper">
+                  <span>School Panel (EN)</span>
                 </a>
                 <button
                   type="button"
-                  class="cafffe-btn cafffe-btn--ceramic"
+                  class="cafffe-btn cafffe-btn--paper"
                   data-cafffe-modal-open="folio-manifesto-modal"
                 >
                   <span data-cafffe-icon="open-book" data-cafffe-icon-size="18"></span>
-                  <span>Read Manifesto</span>
+                  <span>Manifesto</span>
                 </button>
               </div>
             </div>
@@ -178,14 +185,18 @@
 
               <hr class="console-divider" />
 
-              <!-- Living Atmosphere Toggles -->
+              <!-- Optional Living Atmosphere Toggles (OFF by default) -->
+              <div class="console-row-head">
+                <span class="console-label">Optional Atmosphere &amp; Audio (Off by Default)</span>
+                <span id="cafffe-perf-readout" class="cafffe-badge cafffe-badge--sprout">Opt-In Idle · 0% CPU/GPU</span>
+              </div>
               <div class="console-inline-controls">
                 <button
                   id="toggle-rain"
                   type="button"
                   class="cafffe-toggle"
                   role="switch"
-                  aria-checked="true"
+                  aria-checked="false"
                 >
                   <span class="cafffe-toggle-track">
                     <span class="cafffe-toggle-goo">
@@ -203,7 +214,7 @@
                   type="button"
                   class="cafffe-toggle"
                   role="switch"
-                  aria-checked="true"
+                  aria-checked="false"
                 >
                   <span class="cafffe-toggle-track">
                     <span class="cafffe-toggle-goo">
@@ -386,18 +397,264 @@
         </section>
 
         <!-- ================================================================
-             02. 3D TACTILE MATERIAL CONSERVATORY (Three.js)
+             02. PRODUCTION UI KIT (Pack 9: Table, Forms, Dropdown, Tabs, Accordion, States)
+             ================================================================ -->
+        <section id="ui-kit" class="showcase-section">
+          <div class="showcase-container">
+            <div class="section-head">
+              <div class="section-head-copy">
+                <div class="cafffe-kicker">02. Practical Everyday Components (Pack 9)</div>
+                <h2 class="cafffe-h1">Production UI Kit</h2>
+                <p class="cafffe-prose">
+                  Accessible, keyboard-navigable, WCAG AA components built with pure logical CSS for
+                  native LTR &amp; RTL apps—complete with loading skeletons, empty states, and inline
+                  validation errors.
+                </p>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+                <a href="./examples/school-fa.html" class="cafffe-btn cafffe-btn--primary cafffe-btn--sm">
+                  <span data-cafffe-icon="school" data-cafffe-icon-size="16"></span>
+                  <span>Open Persian RTL School Panel</span>
+                </a>
+                <a href="./examples/school-en.html" class="cafffe-btn cafffe-btn--ceramic cafffe-btn--sm">
+                  <span>English LTR Panel</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="kit-grid">
+              <!-- Sticky Sortable Table + Universal States -->
+              <div class="cafffe-paper lab-panel kit-span-full">
+                <div class="kit-toolbar">
+                  <div>
+                    <h3 class="cafffe-h3" style="margin-block-end:0.2rem;">
+                      Sticky-Header Sortable Data Table &amp; Universal States
+                    </h3>
+                    <div class="cafffe-meta">Click column headers to sort · Preview Skeleton, Empty, and Error states</div>
+                  </div>
+                  <div class="cafffe-segment" role="group" aria-label="Table state preview">
+                    <button type="button" class="cafffe-segment-btn" data-kit-table-state="ready" aria-pressed="true">Live</button>
+                    <button type="button" class="cafffe-segment-btn" data-kit-table-state="loading" aria-pressed="false">Skeleton</button>
+                    <button type="button" class="cafffe-segment-btn" data-kit-table-state="empty" aria-pressed="false">Empty</button>
+                    <button type="button" class="cafffe-segment-btn" data-kit-table-state="error" aria-pressed="false">Error</button>
+                  </div>
+                </div>
+
+                <div id="kit-table-state-area" hidden></div>
+
+                <div id="kit-table-wrap" class="cafffe-table-wrap" style="max-block-size:17rem;">
+                  <table class="cafffe-table">
+                    <thead>
+                      <tr>
+                        <th data-kit-sort="name" aria-sort="none">
+                          <button type="button" class="cafffe-sort-btn">
+                            <span>Single-Origin Lot</span>
+                            <span class="cafffe-sort-icon" data-cafffe-icon="sort" data-cafffe-icon-size="14"></span>
+                          </button>
+                        </th>
+                        <th data-kit-sort="roast" aria-sort="none">
+                          <button type="button" class="cafffe-sort-btn">
+                            <span>Roast</span>
+                            <span class="cafffe-sort-icon" data-cafffe-icon="sort" data-cafffe-icon-size="14"></span>
+                          </button>
+                        </th>
+                        <th data-kit-sort="score" aria-sort="descending">
+                          <button type="button" class="cafffe-sort-btn">
+                            <span>Cup Score</span>
+                            <span class="cafffe-sort-icon" data-cafffe-icon="sort" data-cafffe-icon-size="14"></span>
+                          </button>
+                        </th>
+                        <th data-kit-sort="stock" aria-sort="none">
+                          <button type="button" class="cafffe-sort-btn">
+                            <span>Stock</span>
+                            <span class="cafffe-sort-icon" data-cafffe-icon="sort" data-cafffe-icon-size="14"></span>
+                          </button>
+                        </th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="kit-table-body"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Complete Accessible Form Suite -->
+              <div class="cafffe-paper lab-panel">
+                <div>
+                  <h3 class="cafffe-h3" style="margin-block-end:0.2rem;">Complete Accessible Form Suite</h3>
+                  <div class="cafffe-meta">Input · Select · Radio · Checkbox · Textarea · Helper &amp; Inline Errors</div>
+                </div>
+
+                <form id="kit-demo-form" style="display:flex;flex-direction:column;gap:0.95rem;" novalidate>
+                  <div class="cafffe-field" data-field="fullName">
+                    <label class="cafffe-label" for="kit-name">
+                      Roaster Name <span class="cafffe-required" aria-hidden="true">*</span>
+                    </label>
+                    <input id="kit-name" name="fullName" type="text" class="cafffe-control" placeholder="e.g. Behrad B2" />
+                    <span class="cafffe-helper">Submit empty to preview accessible inline error styling.</span>
+                    <span class="cafffe-error-msg" data-error-for="fullName" role="alert" hidden></span>
+                  </div>
+
+                  <div class="cafffe-field" data-field="roastTier">
+                    <label class="cafffe-label" for="kit-roast">
+                      Roast Tier <span class="cafffe-required" aria-hidden="true">*</span>
+                    </label>
+                    <select id="kit-roast" name="roastTier" class="cafffe-select">
+                      <option value="">Choose roast profile...</option>
+                      <option value="Dark Espresso">Dark Espresso</option>
+                      <option value="Medium Mocha">Medium Mocha</option>
+                      <option value="Light Cotton">Light Cotton</option>
+                    </select>
+                    <span class="cafffe-error-msg" data-error-for="roastTier" role="alert" hidden></span>
+                  </div>
+
+                  <fieldset class="cafffe-field" style="border:0;padding:0;margin:0;">
+                    <legend class="cafffe-label" style="margin-block-end:0.4rem;">Brew Method</legend>
+                    <div class="cafffe-choice-group cafffe-choice-group--inline">
+                      <label class="cafffe-radio"><input type="radio" name="method" value="v60" checked /><span>V60 Pour-Over</span></label>
+                      <label class="cafffe-radio"><input type="radio" name="method" value="espresso" /><span>Espresso</span></label>
+                    </div>
+                  </fieldset>
+
+                  <div class="cafffe-field" data-field="notes">
+                    <label class="cafffe-label" for="kit-notes">
+                      Tasting Notes <span class="cafffe-required" aria-hidden="true">*</span>
+                    </label>
+                    <textarea id="kit-notes" name="notes" class="cafffe-textarea" rows="2" placeholder="Warm cedar, cardamom, soft rain..."></textarea>
+                    <span class="cafffe-error-msg" data-error-for="notes" role="alert" hidden></span>
+                  </div>
+
+                  <div class="cafffe-field" data-field="agree">
+                    <label class="cafffe-checkbox">
+                      <input type="checkbox" name="agree" />
+                      <span>Confirm WCAG AA contrast &amp; keyboard compliance</span>
+                    </label>
+                    <span class="cafffe-error-msg" data-error-for="agree" role="alert" hidden></span>
+                  </div>
+
+                  <div class="kit-inline-row">
+                    <button type="submit" class="cafffe-btn cafffe-btn--primary cafffe-btn--sm">Validate &amp; Submit</button>
+                    <button type="reset" class="cafffe-btn cafffe-btn--paper cafffe-btn--sm">Reset</button>
+                  </div>
+                </form>
+
+                <div id="kit-form-summary"></div>
+              </div>
+
+              <!-- Dropdown, Tabs, Accordion, Badges, Avatars & Progress -->
+              <div class="cafffe-ceramic lab-panel">
+                <div class="kit-toolbar">
+                  <div>
+                    <h3 class="cafffe-h3" style="margin-block-end:0.2rem;">Navigation, Feedback &amp; Display</h3>
+                    <div class="cafffe-meta">Dropdown · Tabs · Accordion · Badges · Avatars · Progress · Spinner</div>
+                  </div>
+
+                  <div class="cafffe-dropdown" data-cafffe-dropdown>
+                    <button type="button" class="cafffe-btn cafffe-btn--paper cafffe-btn--sm" data-cafffe-dropdown-trigger aria-haspopup="menu" aria-expanded="false">
+                      <span>Actions Menu</span>
+                      <span data-cafffe-icon="chevron-down" data-cafffe-icon-size="14"></span>
+                    </button>
+                    <div class="cafffe-menu" role="menu">
+                      <button type="button" class="cafffe-menu-item" role="menuitem" data-kit-menu-action="Export CSV">
+                        <span data-cafffe-icon="open-book" data-cafffe-icon-size="15"></span>
+                        <span>Export Ledger</span>
+                      </button>
+                      <button type="button" class="cafffe-menu-item" role="menuitem" data-kit-menu-action="Duplicate Entry">
+                        <span data-cafffe-icon="edit" data-cafffe-icon-size="15"></span>
+                        <span>Duplicate Entry</span>
+                      </button>
+                      <div class="cafffe-menu-divider" role="separator"></div>
+                      <button type="button" class="cafffe-menu-item cafffe-menu-item--danger" role="menuitem" data-kit-menu-action="Archive Lot">
+                        <span data-cafffe-icon="trash" data-cafffe-icon-size="15"></span>
+                        <span>Archive Lot</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Badges, Avatars & Spinner -->
+                <div class="kit-inline-row">
+                  <span class="cafffe-badge cafffe-badge--sprout"><span class="cafffe-badge-dot"></span>Active</span>
+                  <span class="cafffe-badge cafffe-badge--honey">Brewing</span>
+                  <span class="cafffe-badge cafffe-badge--berry">Alert</span>
+                  <span class="cafffe-badge cafffe-badge--rain">Syncing</span>
+                  <div class="cafffe-avatar-group" aria-label="Team avatars">
+                    <span class="cafffe-avatar cafffe-avatar--sm" data-status="online">BB</span>
+                    <span class="cafffe-avatar cafffe-avatar--sm">SR</span>
+                    <span class="cafffe-avatar cafffe-avatar--sm">+5</span>
+                  </div>
+                  <span class="cafffe-spinner" role="status" aria-label="Loading"></span>
+                </div>
+
+                <!-- Progress Bars -->
+                <div style="display:flex;flex-direction:column;gap:0.65rem;">
+                  <div class="cafffe-progress-head"><span>Roast Calibration</span><span>78%</span></div>
+                  <div class="cafffe-progress" role="progressbar" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100">
+                    <div class="cafffe-progress-bar" style="inline-size:78%;"></div>
+                  </div>
+                  <div class="cafffe-progress cafffe-progress--honey cafffe-progress--indeterminate" aria-label="Syncing">
+                    <div class="cafffe-progress-bar"></div>
+                  </div>
+                </div>
+
+                <!-- Tabs with RK4 Spring Indicator -->
+                <div class="cafffe-tabs" data-cafffe-tabs>
+                  <div class="cafffe-tablist" role="tablist" aria-label="Kit demo tabs">
+                    <span class="cafffe-tab-indicator" aria-hidden="true"></span>
+                    <button type="button" class="cafffe-tab" role="tab" aria-selected="true" aria-controls="kit-tab-p1" id="kit-tab-1">Overview</button>
+                    <button type="button" class="cafffe-tab" role="tab" aria-selected="false" aria-controls="kit-tab-p2" id="kit-tab-2">Keyboard</button>
+                    <button type="button" class="cafffe-tab" role="tab" aria-selected="false" aria-controls="kit-tab-p3" id="kit-tab-3">RTL Ready</button>
+                  </div>
+                  <div id="kit-tab-p1" class="cafffe-tab-panel" role="tabpanel" aria-labelledby="kit-tab-1">
+                    <p class="cafffe-prose" style="font-size:0.88rem;margin:0;">Tabs glide using the RK4 Viscous Fluid spring indicator and support ArrowLeft, ArrowRight, Home, and End keys.</p>
+                  </div>
+                  <div id="kit-tab-p2" class="cafffe-tab-panel" role="tabpanel" aria-labelledby="kit-tab-2" hidden>
+                    <p class="cafffe-prose" style="font-size:0.88rem;margin:0;">Every button, tab, menu item, and form input shows a high-contrast warm focus-visible ring.</p>
+                  </div>
+                  <div id="kit-tab-p3" class="cafffe-tab-panel" role="tabpanel" aria-labelledby="kit-tab-3" hidden>
+                    <p class="cafffe-prose" style="font-size:0.88rem;margin:0;">Flip LTR/RTL in the hero console or open the Persian School Admin Panel to verify full logical mirroring.</p>
+                  </div>
+                </div>
+
+                <!-- Accordion -->
+                <div class="cafffe-accordion" data-cafffe-accordion>
+                  <div class="cafffe-accordion-item" data-open="true">
+                    <button type="button" class="cafffe-accordion-trigger" aria-expanded="true" aria-controls="kit-acc-1" id="kit-acc-btn-1">
+                      <span>Zero-build static deployment?</span>
+                      <span class="cafffe-accordion-chevron" data-cafffe-icon="chevron-down" data-cafffe-icon-size="16"></span>
+                    </button>
+                    <div id="kit-acc-1" class="cafffe-accordion-panel" role="region" aria-labelledby="kit-acc-btn-1">
+                      <div class="cafffe-accordion-body">Import <code>./src/cafffe.css</code> and <code>./src/cafffe.js</code> directly in HTML. No Vite, Webpack, React, or npm install required.</div>
+                    </div>
+                  </div>
+                  <div class="cafffe-accordion-item" data-open="false">
+                    <button type="button" class="cafffe-accordion-trigger" aria-expanded="false" aria-controls="kit-acc-2" id="kit-acc-btn-2">
+                      <span>What happens on low-power phones?</span>
+                      <span class="cafffe-accordion-chevron" data-cafffe-icon="chevron-down" data-cafffe-icon-size="16"></span>
+                    </button>
+                    <div id="kit-acc-2" class="cafffe-accordion-panel" role="region" aria-labelledby="kit-acc-btn-2">
+                      <div class="cafffe-accordion-body">Audio, raindrops, foliage, and 3D start completely OFF. Auto-Lite automatically lowers blur &amp; drop density on narrow/low-core devices and honors <code>prefers-reduced-motion</code>.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             02b. OPT-IN 3D TACTILE MATERIAL CONSERVATORY (OFF BY DEFAULT)
              ================================================================ -->
         <section id="studio-3d" class="showcase-section">
           <div class="showcase-container">
             <div class="section-head">
               <div class="section-head-copy">
-                <div class="cafffe-kicker">02. Spatial Material Study</div>
+                <div class="cafffe-kicker">Optional Spatial Study · Off by Default</div>
                 <h2 class="cafffe-h1">3D Tactile Material Conservatory</h2>
                 <p class="cafffe-prose">
-                  Inspect our four materials in real-time PBR lighting: a wheel-thrown stoneware
-                  espresso cup, borosilicate pour-over glass with unbleached cotton paper filter,
-                  and a potted botanical fern. Syncs live with your active Roast, Warmth, and Steam.
+                  Inspect stoneware ceramic, borosilicate pour-over glass, cotton paper filter, and
+                  botanical fern in real-time PBR lighting. Lazy-loaded strictly on user click so
+                  initial page load pays 0 KB WebGL and 0% GPU cost.
                 </p>
               </div>
             </div>
@@ -405,11 +662,29 @@
             <div class="studio-3d-frame" data-testid="studio-3d-viewport">
               <div id="studio-3d-mount" class="studio-3d-canvas-host"></div>
 
-              <div class="studio-3d-caption">
+              <div id="studio-3d-gate" class="studio-3d-gate">
+                <span class="cafffe-badge cafffe-badge--honey">Optional · 0% Idle GPU Until Launched</span>
+                <h3 class="cafffe-h2" style="margin:0;">Launch 3D Material Conservatory</h3>
+                <p id="studio-3d-status" class="studio-3d-gate-copy">
+                  WebGL is paused by default to keep mobile and low-power devices cool. Click below
+                  to initialize the interactive PBR café still life.
+                </p>
+                <button id="btn-launch-3d" type="button" class="cafffe-btn cafffe-btn--primary">
+                  <span data-cafffe-icon="cube" data-cafffe-icon-size="18"></span>
+                  <span>Launch 3D Conservatory</span>
+                </button>
+              </div>
+
+              <div id="studio-3d-caption" class="studio-3d-caption" hidden>
                 Drag to orbit · Scroll to zoom · Press H to toggle controls
               </div>
 
-              <div id="studio-3d-dock-wrap" class="studio-3d-dock-wrap" data-collapsed="false">
+              <button id="btn-stop-3d" type="button" class="cafffe-btn cafffe-btn--ceramic cafffe-btn--sm studio-3d-stop-btn" hidden>
+                <span data-cafffe-icon="close" data-cafffe-icon-size="15"></span>
+                <span>Stop 3D</span>
+              </button>
+
+              <div id="studio-3d-dock-wrap" class="studio-3d-dock-wrap" data-collapsed="false" hidden>
                 <button
                   id="studio-3d-collapse"
                   type="button"
@@ -832,7 +1107,7 @@
               <div class="cafffe-meta">
                 <span>Pack 5b</span>
                 <span aria-hidden="true">·</span>
-                <span>18 Custom Organic SVG Vector Icons</span>
+                <span id="cafffe-icon-count">31 Custom Organic SVG Vector Icons</span>
                 <span aria-hidden="true">·</span>
                 <span>Zero Emojis</span>
               </div>
@@ -1026,8 +1301,8 @@
       <!-- QUIET EDITORIAL FOOTER -->
       <footer class="showcase-footer">
         <div class="showcase-container showcase-footer-inner">
-          <span>Cafffe UI v1.0 — Open-Source Sensory Web Framework (MIT License)</span>
-          <span>Pure OKLCH · Houdini @property · RK4 Springs · Web Audio 1/f²</span>
+          <span>Cafffe UI v1.1 — Created by Behrad B2 (MIT License)</span>
+          <span>Pure OKLCH · Logical RTL/LTR · RK4 Springs · Opt-In Sensory Engine</span>
         </div>
       </footer>
     </div>
@@ -1092,6 +1367,6 @@
       </div>
     </div>
 
-    <script type="module" src="/src/showcase/cafffe-showcase.js"></script>
+    <script type="module" src="./src/showcase/cafffe-showcase.js"></script>
   </body>
 </html>
