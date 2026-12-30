@@ -1,8 +1,52 @@
 {
-  "name": "react-example",
-  "private": true,
-  "version": "0.0.0",
+  "name": "cafffe-ui",
+  "version": "1.1.0",
+  "description": "Cafffe UI — a zero-dependency, coffee-inspired CSS + JavaScript theme pack and component kit by Behrad B2 (BehradB289).",
+  "author": "Behrad B2 (BehradB289) <https://github.com/BehradB289>",
+  "license": "MIT",
+  "homepage": "https://behradb289.github.io/cafffe-ui/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BehradB289/cafffe-ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/BehradB289/cafffe-ui/issues"
+  },
+  "keywords": [
+    "cafffe-ui",
+    "theme",
+    "theme-pack",
+    "css",
+    "ui-kit",
+    "components",
+    "coffee",
+    "design-system",
+    "rtl",
+    "zero-dependency"
+  ],
   "type": "module",
+  "main": "./src/cafffe.js",
+  "module": "./src/cafffe.js",
+  "style": "./src/cafffe.css",
+  "unpkg": "./src/cafffe.js",
+  "exports": {
+    ".": "./src/cafffe.js",
+    "./css": "./src/cafffe.css",
+    "./style.css": "./src/cafffe.css",
+    "./cafffe.css": "./src/cafffe.css",
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "examples",
+    "index.html",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "scripts": {
     "dev": "tsx server.ts",
     "start": "node server.ts",
@@ -11,28 +55,26 @@
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"
   },
-  "dependencies": {
+  "devDependencies": {
     "@google/genai": "^2.4.0",
     "@tailwindcss/vite": "^4.3.3",
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
     "@types/three": "^0.188.0",
     "@vitejs/plugin-react": "^6.1.1",
+    "autoprefixer": "^10.4.21",
     "dotenv": "^17.2.3",
+    "esbuild": "^0.25.0",
     "express": "^4.21.2",
     "lucide-react": "^0.546.0",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
-    "three": "^0.188.0",
-    "vite": "^8.3.0"
-  },
-  "devDependencies": {
-    "@types/node": "^22.14.0",
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
-    "autoprefixer": "^10.4.21",
-    "esbuild": "^0.25.0",
     "tailwindcss": "^4.3.3",
+    "three": "^0.188.0",
     "tsx": "^4.21.0",
     "typescript": "^7.0.2",
-    "@types/express": "^4.17.21"
+    "vite": "^8.3.0"
   }
 }
